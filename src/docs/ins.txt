@@ -1,0 +1,3164 @@
+I want to center my React app layout exactly like this: there should be a small sidebar on the left and a main content container on the right. Both should be horizontally centered in the middle of the screen with equal padding/margin all around them, so they look like they are floating in the center instead of touching the edges. The sidebar should have a fixed small width, while the main container should expand to fill the rest of the space. Use a dark background that spans the entire screen, rounded corners for both sidebar and main container, and add enough padding inside each section to make the content breathable. Please write the React TSX and TailwindCSS classes (or plain CSS if needed) to achieve this layout.
+
+And make it responsive, it should look like mobile app on mobile screens.
+
+
+components/layout/PortfolioLayout.tsx
+// src/components/layout/PortfolioLayout.tsx
+import { Outlet } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { PortfolioSidebar } from './PortfolioSidebar';
+import { PortfolioNavbar } from './PortfolioNavbar';
+import { useIsMobile } from '../../hooks/use-mobile';
+
+export function PortfolioLayout() {
+  const isMobile = useIsMobile();
+
+  return (
+    <div className="min-h-screen bg-black flex flex-col md:flex-row">
+      {!isMobile && <PortfolioSidebar />}
+
+      <div className="flex-1 flex flex-col bg-black">
+        {isMobile && <PortfolioNavbar />}
+
+        <main className="flex-1 overflow-auto bg-black">
+          <div className="h-full">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.3 }}
+              className="h-full"
+            >
+              <Outlet />
+            </motion.div>
+          </div>
+        </main>
+      </div>
+    </div>
+  );
+}
+
+
+components/layout/PotfolioNavbar.tsx
+// src/components/layout/PortfolioNavbar.tsx
+import { NavLink } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import {
+  User,
+  FileText,
+  FolderOpen,
+  PenTool,
+  MessageSquare,
+  Menu
+} from 'lucide-react';
+import { useState } from 'react';
+import profileImg from "@/assets/me.jpg";
+
+const navigationItems = [
+  {
+    name: 'About',
+    path: '/',
+    icon: User
+  },
+  {
+    name: 'Resume',
+    path: '/resume',
+    icon: FileText
+  },
+  {
+    name: 'Projects',
+    path: '/projects',
+    icon: FolderOpen
+  },
+  {
+    name: 'Blog',
+    path: '/blog',
+    icon: PenTool
+  },
+  {
+    name: 'Wall',
+    path: '/wall',
+    icon: MessageSquare
+  }
+];
+
+export function PortfolioNavbar() {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <nav className="bg-gray-900 border-b border-gray-700 sticky top-0 z-30">
+      <div className="px-4 py-3 flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2">
+            <img
+              src={profileImg}
+              alt="Samuel Tagoe"
+              className="w-8 h-8 rounded-lg object-cover"
+            />
+            <span className="font-bold text-lg text-white">Samuel Tagoe</span>
+          </div>
+          {/* <span className="font-bold text-lg text-white">Samuel Tagoe</span> */}
+        </div>
+
+        {/* <button
+          onClick={() => setIsOpen(!isOpen)}
+          className="md:hidden p-2 rounded-lg hover:bg-gray-800 text-white"
+        >
+          <Menu className="w-5 h-5" />
+        </button> */}
+
+        {/* Mobile menu */}
+        {/* {isOpen && (
+          <div className="absolute top-full left-0 right-0 bg-gray-900 border-b border-gray-700 shadow-lg md:hidden">
+            <div className="px-4 py-2 space-y-1">
+              {navigationItems.map((item) => (
+                <NavLink
+                  key={item.name}
+                  to={item.path}
+                  onClick={() => setIsOpen(false)}
+                  className={({ isActive }) =>
+                    `flex items-center gap-3 px-3 py-2 rounded-lg transition-colors ${
+                      isActive
+                        ? 'bg-cyan-600 text-white font-medium'
+                        : 'text-gray-300 hover:text-white hover:bg-gray-800'
+                    }`
+                  }
+                >
+                  <item.icon className="w-4 h-4" />
+                  <span className="text-sm font-medium">{item.name}</span>
+                </NavLink>
+              ))}
+            </div>
+          </div>
+        )} */}
+
+        {/* Desktop navigation - This will be moved to main content area */}
+        <div className="hidden md:block">
+          <a
+            href="mailto:samuel.tagoe@email.com"
+            className="px-4 py-2 bg-cyan-600 text-white rounded-lg text-sm font-medium hover:bg-cyan-700 transition-colors"
+          >
+            Get In Touch
+          </a>
+        </div>
+      </div>
+    </nav>
+  );
+}
+
+
+components/layout/PortfolioSidebar.tsx
+// src/components/layout/PortfolioSidebar.tsx
+import {
+  MapPin,
+  Mail,
+  Phone,
+  Github,
+  Linkedin,
+  MessageCircle,
+  Instagram,
+  Code2,
+  Cpu,
+  Sparkles,
+  Terminal,
+  Server,
+  Monitor
+} from 'lucide-react';
+import profileImg from "@/assets/me.jpg";
+
+const socialLinks = [
+  {
+    name: 'GitHub',
+    icon: Github,
+    url: 'https://github.com/samuel-tagoe',
+    color: 'hover:text-white hover:bg-gray-700'
+  },
+  {
+    name: 'LinkedIn',
+    icon: Linkedin,
+    url: 'https://linkedin.com/in/samuel-tagoe',
+    color: 'hover:text-blue-400 hover:bg-blue-900/20'
+  },
+  {
+    name: 'WhatsApp',
+    icon: MessageCircle,
+    url: 'https://wa.me/233123456789',
+    color: 'hover:text-green-400 hover:bg-green-900/20'
+  },
+  {
+    name: 'Instagram',
+    icon: Instagram,
+    url: 'https://instagram.com/samuel_tagoe',
+    color: 'hover:text-pink-400 hover:bg-pink-900/20'
+  }
+];
+
+const contactInfo = [
+  {
+    icon: Mail,
+    label: 'EMAIL',
+    value: 'jhaycodes999@email.com',
+    href: 'mailto:jhaycodes999@email.com'
+  },
+  {
+    icon: Phone,
+    label: 'PHONE',
+    value: '+233 54 023 7212',
+    href: 'tel:+233540237212'
+  },
+  {
+    icon: MapPin,
+    label: 'LOCATION',
+    value: 'Accra, Ghana'
+  }
+];
+
+const skills = [
+  { name: 'Frontend', icon: Monitor, level: 90 },
+  { name: 'Backend', icon: Server, level: 85 },
+  { name: 'Systems Programming', icon: Terminal, level: 75 }
+];
+
+export function PortfolioSidebar() {
+  return (
+    <aside className="w-80 bg-gradient-to-b from-gray-900 to-black h-screen sticky top-0 hidden md:block overflow-y-auto custom-scrollbar">
+      <div className="h-full flex flex-col p-6 text-white relative">
+        {/* Animated background elements */}
+        <div className="absolute inset-0 opacity-10 pointer-events-none">
+          <div className="absolute top-10 left-10 w-32 h-32 bg-cyan-500 rounded-full blur-3xl animate-pulse"></div>
+          <div className="absolute bottom-10 right-10 w-24 h-24 bg-blue-500 rounded-full blur-2xl animate-pulse delay-1000"></div>
+        </div>
+
+        {/* Profile Section */}
+        <div className="flex flex-col items-center text-center mb-8 relative z-10">
+          <div className="w-20 h-20 rounded-full bg-gradient-to-br from-cyan-500 to-blue-600 mb-4 flex items-center justify-center overflow-hidden border-2 border-cyan-400/30 shadow-lg shadow-cyan-500/10">
+            <img
+              src={profileImg}
+              alt="Samuel Tagoe"
+              className="w-full h-full object-cover"
+            />
+          </div>
+
+          <h1 className="text-xl font-bold text-white mb-1 bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">
+            Samuel Tagoe
+          </h1>
+          <p className="text-sm text-gray-300 mb-2">
+            Software Engineer
+          </p>
+          <div className="w-12 h-0.5 bg-gradient-to-r from-cyan-500 to-blue-500 mx-auto my-2 rounded-full"></div>
+        </div>
+
+        {/* Skills Progress */}
+        <div className="mb-6 relative z-10">
+          <h3 className="text-xs text-gray-400 uppercase tracking-wide mb-3 pl-2">SKILLS</h3>
+          <div className="space-y-3">
+            {skills.map((skill) => (
+              <div key={skill.name} className="flex items-center gap-3">
+                <div className="p-2 bg-cyan-900/30 rounded-lg flex-shrink-0">
+                  <skill.icon className="w-4 h-4 text-cyan-400" />
+                </div>
+
+                <div className="flex-1">
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-xs text-gray-300">{skill.name}</span>
+                    <span className="text-xs text-cyan-400">{skill.level}%</span>
+                  </div>
+                  <div className="w-full bg-gray-700 rounded-full h-1.5">
+                    <div
+                      className="bg-gradient-to-r from-cyan-500 to-blue-500 h-1.5 rounded-full transition-all duration-1000 ease-out"
+                      style={{ width: `${skill.level}%` }}
+                    ></div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Contact Info */}
+        <div className="space-y-4 mb-6 relative z-10">
+          <h3 className="text-xs text-gray-400 uppercase tracking-wide mb-3 pl-2">CONTACT</h3>
+          {contactInfo.map((item) => (
+            <div key={item.label} className="flex items-center gap-3">
+              <div className="p-2 bg-cyan-900/30 rounded-lg flex-shrink-0">
+                <item.icon className="w-4 h-4 text-cyan-400" />
+              </div>
+
+              <div className="flex-1">
+                <p className="text-xs text-gray-400 uppercase tracking-wide mb-1">
+                  {item.label}
+                </p>
+                {item.href ? (
+                  <a
+                    href={item.href}
+                    className="text-sm text-gray-200 hover:text-white transition-colors break-all"
+                  >
+                    {item.value}
+                  </a>
+                ) : (
+                  <p className="text-sm text-gray-200">{item.value}</p>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Currently Section */}
+        <div className="mb-8 relative z-10">
+          <h3 className="text-xs text-gray-400 uppercase tracking-wide mb-3 pl-2">CURRENTLY</h3>
+          <div className="flex items-center gap-3">
+            <div className="p-2 bg-cyan-900/30 rounded-lg flex-shrink-0">
+              <div className="w-4 h-4 bg-cyan-400 rounded-sm animate-pulse"></div>
+            </div>
+
+            <p className="text-sm text-gray-200 leading-tight">
+              Building innovative solutions at AlgoriX
+            </p>
+          </div>
+        </div>
+
+        {/* Social Links */}
+        <div className="mt-auto relative z-10">
+          <h3 className="text-xs text-gray-400 uppercase tracking-wide mb-3 pl-2">CONNECT</h3>
+          <div className="flex gap-2 justify-center">
+            {socialLinks.map((social) => (
+              <a
+                key={social.name}
+                href={social.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`p-3 rounded-xl bg-gray-800/50 backdrop-blur-sm transition-all duration-300 ${social.color}`}
+                title={social.name}
+              >
+                <social.icon className="w-4 h-4" />
+              </a>
+            ))}
+          </div>
+        </div>
+
+        {/* Get in Touch Button */}
+        <div className="mt-4 relative z-10">
+          <a
+            href="mailto:samuel.tagoe@email.com"
+            className="w-full bg-gradient-to-r from-cyan-600 to-blue-600 text-white px-4 py-3 rounded-xl text-sm font-medium hover:from-cyan-500 hover:to-blue-500 transition-all duration-300 flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/30"
+          >
+            <Mail className="w-4 h-4" />
+            Get In Touch
+          </a>
+        </div>
+      </div>
+    </aside>
+  );
+}
+
+
+components/layout/PortfolioTabs.tsx
+import { NavLink } from 'react-router-dom';
+import {
+  User,
+  FileText,
+  FolderOpen,
+  PenTool,
+  MessageSquare
+} from 'lucide-react';
+
+const navigationItems = [
+  { name: 'About', path: '/', icon: User },
+  { name: 'Resume', path: '/resume', icon: FileText },
+  { name: 'Projects', path: '/projects', icon: FolderOpen },
+  { name: 'Blog', path: '/blog', icon: PenTool },
+  { name: 'Wall', path: '/wall', icon: MessageSquare }
+];
+
+export function PortfolioTabs() {
+  return (
+    <div className="bg-gray-800 border-b border-gray-700 px-6 pt-6">
+      <div className="flex gap-8">
+        {navigationItems.map((item) => (
+          <NavLink
+            key={item.name}
+            to={item.path}
+            className={({ isActive }) =>
+              `flex items-center gap-2 px-4 py-3 text-sm font-medium transition-colors relative ${
+                isActive
+                  ? 'text-cyan-400 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-cyan-400'
+                  : 'text-gray-300 hover:text-white'
+              }`
+            }
+          >
+            <item.icon className="w-4 h-4" />
+            {item.name}
+          </NavLink>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+
+hooks/use-mobile.tsx
+// src/hooks/use-mobile.tsx
+import { useState, useEffect } from "react"
+
+const MOBILE_BREAKPOINT = 768
+
+export function useIsMobile() {
+  const [isMobile, setIsMobile] = useState<boolean>(false)
+
+  useEffect(() => {
+    const checkIsMobile = () => {
+      setIsMobile(window.innerWidth < MOBILE_BREAKPOINT)
+    }
+
+    checkIsMobile()
+    window.addEventListener("resize", checkIsMobile)
+
+    return () => window.removeEventListener("resize", checkIsMobile)
+  }, [])
+
+  return isMobile
+}
+
+
+hooks/use-toast.ts
+import * as React from "react"
+
+import type {
+  ToastActionElement,
+  ToastProps,
+} from "@/components/ui/toast"
+
+const TOAST_LIMIT = 1
+const TOAST_REMOVE_DELAY = 1000000
+
+type ToasterToast = ToastProps & {
+  id: string
+  title?: React.ReactNode
+  description?: React.ReactNode
+  action?: ToastActionElement
+}
+
+const actionTypes = {
+  ADD_TOAST: "ADD_TOAST",
+  UPDATE_TOAST: "UPDATE_TOAST",
+  DISMISS_TOAST: "DISMISS_TOAST",
+  REMOVE_TOAST: "REMOVE_TOAST",
+} as const
+
+let count = 0
+
+function genId() {
+  count = (count + 1) % Number.MAX_SAFE_INTEGER
+  return count.toString()
+}
+
+type ActionType = typeof actionTypes
+
+type Action =
+  | {
+      type: ActionType["ADD_TOAST"]
+      toast: ToasterToast
+    }
+  | {
+      type: ActionType["UPDATE_TOAST"]
+      toast: Partial<ToasterToast>
+    }
+  | {
+      type: ActionType["DISMISS_TOAST"]
+      toastId?: ToasterToast["id"]
+    }
+  | {
+      type: ActionType["REMOVE_TOAST"]
+      toastId?: ToasterToast["id"]
+    }
+
+interface State {
+  toasts: ToasterToast[]
+}
+
+const toastTimeouts = new Map<string, ReturnType<typeof setTimeout>>()
+
+const addToRemoveQueue = (toastId: string) => {
+  if (toastTimeouts.has(toastId)) {
+    return
+  }
+
+  const timeout = setTimeout(() => {
+    toastTimeouts.delete(toastId)
+    dispatch({
+      type: "REMOVE_TOAST",
+      toastId: toastId,
+    })
+  }, TOAST_REMOVE_DELAY)
+
+  toastTimeouts.set(toastId, timeout)
+}
+
+export const reducer = (state: State, action: Action): State => {
+  switch (action.type) {
+    case "ADD_TOAST":
+      return {
+        ...state,
+        toasts: [action.toast, ...state.toasts].slice(0, TOAST_LIMIT),
+      }
+
+    case "UPDATE_TOAST":
+      return {
+        ...state,
+        toasts: state.toasts.map((t) =>
+          t.id === action.toast.id ? { ...t, ...action.toast } : t
+        ),
+      }
+
+    case "DISMISS_TOAST": {
+      const { toastId } = action
+
+      // ! Side effects ! - This could be extracted into a dismissToast() action,
+      // but I'll keep it here for simplicity
+      if (toastId) {
+        addToRemoveQueue(toastId)
+      } else {
+        state.toasts.forEach((toast) => {
+          addToRemoveQueue(toast.id)
+        })
+      }
+
+      return {
+        ...state,
+        toasts: state.toasts.map((t) =>
+          t.id === toastId || toastId === undefined
+            ? {
+                ...t,
+                open: false,
+              }
+            : t
+        ),
+      }
+    }
+    case "REMOVE_TOAST":
+      if (action.toastId === undefined) {
+        return {
+          ...state,
+          toasts: [],
+        }
+      }
+      return {
+        ...state,
+        toasts: state.toasts.filter((t) => t.id !== action.toastId),
+      }
+  }
+}
+
+const listeners: Array<(state: State) => void> = []
+
+let memoryState: State = { toasts: [] }
+
+function dispatch(action: Action) {
+  memoryState = reducer(memoryState, action)
+  listeners.forEach((listener) => {
+    listener(memoryState)
+  })
+}
+
+type Toast = Omit<ToasterToast, "id">
+
+function toast({ ...props }: Toast) {
+  const id = genId()
+
+  const update = (props: ToasterToast) =>
+    dispatch({
+      type: "UPDATE_TOAST",
+      toast: { ...props, id },
+    })
+  const dismiss = () => dispatch({ type: "DISMISS_TOAST", toastId: id })
+
+  dispatch({
+    type: "ADD_TOAST",
+    toast: {
+      ...props,
+      id,
+      open: true,
+      onOpenChange: (open) => {
+        if (!open) dismiss()
+      },
+    },
+  })
+
+  return {
+    id: id,
+    dismiss,
+    update,
+  }
+}
+
+function useToast() {
+  const [state, setState] = React.useState<State>(memoryState)
+
+  React.useEffect(() => {
+    listeners.push(setState)
+    return () => {
+      const index = listeners.indexOf(setState)
+      if (index > -1) {
+        listeners.splice(index, 1)
+      }
+    }
+  }, [state])
+
+  return {
+    ...state,
+    toast,
+    dismiss: (toastId?: string) => dispatch({ type: "DISMISS_TOAST", toastId }),
+  }
+}
+
+export { useToast, toast }
+
+
+lib/utils.ts
+import { clsx, type ClassValue } from "clsx"
+import { twMerge } from "tailwind-merge"
+
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs))
+}
+
+pages/About.tsx
+// src/pages/About.tsx
+import { motion } from 'framer-motion';
+import { NavLink } from 'react-router-dom';
+import {
+  User,
+  FileText,
+  FolderOpen,
+  PenTool,
+  MessageSquare,
+  Code,
+  Database,
+  Monitor,
+  Cpu
+} from 'lucide-react';
+import { PortfolioTabs } from '@/components/layout/PortfolioTabs';
+
+const navigationItems = [
+  {
+    name: 'About',
+    path: '/',
+    icon: User
+  },
+  {
+    name: 'Resume',
+    path: '/resume',
+    icon: FileText
+  },
+  {
+    name: 'Projects',
+    path: '/projects',
+    icon: FolderOpen
+  },
+  {
+    name: 'Blog',
+    path: '/blog',
+    icon: PenTool
+  },
+  {
+    name: 'Wall',
+    path: '/wall',
+    icon: MessageSquare
+  }
+];
+
+const services = [
+  {
+    icon: Code,
+    title: 'Frontend Development',
+    description: 'Building fast, responsive, and accessible web applications.',
+    color: 'from-cyan-500 to-blue-500'
+  },
+  {
+    icon: Database,
+    title: 'Backend Development',
+    description: 'Building efficient server-side solutions.',
+    color: 'from-cyan-500 to-blue-500'
+  },
+  {
+    icon: Monitor,
+    title: 'Desktop App Development',
+    description: 'Creating cross-platform desktop applications.',
+    color: 'from-cyan-500 to-blue-500'
+  },
+  {
+    icon: Cpu,
+    title: 'Systems Programming',
+    description: 'Designing and programming low-level system software.',
+    color: 'from-cyan-500 to-blue-500'
+  }
+];
+
+export function About() {
+  return (
+    <div className="min-h-screen bg-gray-800 text-white">
+      {/* Navigation Tabs */}
+      <PortfolioTabs />
+
+      {/* Main Content */}
+      <div className="px-6 py-8">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="space-y-8"
+        >
+          {/* Header */}
+          <div>
+            <h1 className="text-4xl font-bold text-white mb-6">About Me</h1>
+            <div className="w-16 h-1 bg-cyan-400 mb-8"></div>
+          </div>
+
+          {/* Bio Section */}
+          <div className="space-y-6">
+            <p className="text-gray-300 leading-relaxed text-lg">
+              I am a Creative Thinker, what do I mean by that? It means I see five different ways of solving a
+              problem, and I choose the most efficient one. Writing codes has been an interesting journey
+              for me. And I'm at this part of the journey where I build softwares.
+            </p>
+            <p className="text-gray-300 leading-relaxed text-lg">
+              My expertise lies in full-stack development, enabling me to build robust web and mobile
+              applications from the ground up. I enjoy tackling complex challenges and transforming them into
+              intuitive solutions that enhance user experience. My goal is to deliver high-quality software that
+              meets business objectives and exceeds user expectations.
+            </p>
+          </div>
+
+          {/* What I Do Section */}
+          <div className="mt-12">
+            <h2 className="text-2xl font-bold text-white mb-8">What I Do</h2>
+
+            <div className="grid md:grid-cols-2 gap-6">
+              {services.map((service, index) => (
+                <motion.div
+                  key={service.title}
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  className="bg-gray-700 rounded-xl p-6 hover:bg-gray-650 transition-all duration-300 hover:shadow-lg hover:shadow-cyan-500/10"
+                >
+                  <div className="flex items-start gap-4">
+                    <div className={`p-3 rounded-lg bg-gradient-to-r ${service.color}`}>
+                      <service.icon className="w-6 h-6 text-white" />
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="text-xl font-semibold text-white mb-2">
+                        {service.title}
+                      </h3>
+                      <p className="text-gray-300 leading-relaxed">
+                        {service.description}
+                      </p>
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+
+          {/* Additional Info */}
+          <div className="mt-12 bg-gray-700 rounded-xl p-6">
+            <h3 className="text-xl font-semibold text-white mb-4">My Journey</h3>
+            <p className="text-gray-300 leading-relaxed">
+              As a 21-year-old Full-Stack Software Engineer and Systems Programmer based in Accra, Ghana,
+              I'm passionate about creating innovative technological solutions that make a real-world impact.
+              Currently pursuing my Bachelor of Technology in Computer Science Degree at Accra Technical University,
+              I'm in my 3rd year of studies. Beyond academics, I'm actively leading AlgoriX, a tech startup
+              I founded, where we focus on developing cutting-edge software solutions.
+            </p>
+          </div>
+        </motion.div>
+      </div>
+    </div>
+  );
+}
+
+
+
+pages/Blog.tsx
+import { motion } from 'framer-motion';
+import { useState } from 'react';
+import {
+  Calendar,
+  Clock,
+  ArrowRight,
+  BookOpen,
+  Tag,
+  Search,
+  Filter
+} from 'lucide-react';
+import { PortfolioTabs } from '@/components/layout/PortfolioTabs';
+
+const blogPosts = [
+  {
+    id: 1,
+    title: 'Building AlgoriX: Lessons from Creating a Trading Platform',
+    excerpt:
+      'A deep dive into the technical challenges and solutions encountered while building our algorithmic trading platform from the ground up.',
+    date: '2024-01-20',
+    readTime: '8 min read',
+    tags: ['Startup', 'FinTech', 'Node.js', 'Real-time'],
+    author: 'Samuel Tagoe',
+    image:
+      'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=400&h=250&fit=crop'
+  },
+  {
+    id: 2,
+    title: 'The Tech Startup Scene in Ghana: Opportunities and Challenges',
+    excerpt:
+      'Exploring the growing tech ecosystem in Ghana, the opportunities for young entrepreneurs, and the unique challenges we face in the African market.',
+    date: '2024-01-15',
+    readTime: '6 min read',
+    tags: ['Ghana', 'Startup Ecosystem', 'Africa Tech'],
+    author: 'Samuel Tagoe',
+    image:
+      'https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?w=400&h=250&fit=crop'
+  },
+  {
+    id: 3,
+    title: 'Full-Stack Development with React and Node.js: Best Practices',
+    excerpt:
+      'Technical insights and best practices learned from building multiple web applications using the React and Node.js ecosystem.',
+    date: '2024-01-10',
+    readTime: '12 min read',
+    tags: ['React', 'Node.js', 'Web Development'],
+    author: 'Samuel Tagoe',
+    image:
+      'https://images.unsplash.com/photo-1627398242454-45a1465c2479?w=400&h=250&fit=crop'
+  }
+];
+
+export default function Blog() {
+  const [searchTerm, setSearchTerm] = useState('');
+  const [selectedTag, setSelectedTag] = useState('all');
+
+  const allTags = ['all', ...new Set(blogPosts.flatMap((post) => post.tags))];
+
+  const filteredPosts = blogPosts.filter((post) => {
+    const matchesSearch =
+      post.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      post.excerpt.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      post.tags.some((tag) =>
+        tag.toLowerCase().includes(searchTerm.toLowerCase())
+      );
+
+    const matchesTag = selectedTag === 'all' || post.tags.includes(selectedTag);
+
+    return matchesSearch && matchesTag;
+  });
+
+  const formatDate = (dateString: string) =>
+    new Date(dateString).toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric'
+    });
+
+  return (
+    <div className="min-h-screen bg-gray-800 text-white">
+      {/* Navigation Tabs */}
+      <PortfolioTabs />
+
+      {/* Main Content */}
+      <div className="px-6 py-8">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="space-y-8"
+        >
+          {/* Header */}
+          <div>
+            <h1 className="text-4xl font-bold text-white mb-6">Blog</h1>
+            <div className="w-16 h-1 bg-cyan-400 mb-8"></div>
+          </div>
+
+          {/* Filters */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 }}
+            className="flex flex-col sm:flex-row gap-4 mb-8"
+          >
+            <div className="flex-1 relative">
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+              <input
+                type="text"
+                placeholder="Search articles..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="w-full bg-gray-700 border border-gray-600 rounded-lg px-10 py-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-cyan-500"
+              />
+            </div>
+            <div className="w-full sm:w-48">
+              <div className="relative">
+                <Filter className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+                <select
+                  value={selectedTag}
+                  onChange={(e) => setSelectedTag(e.target.value)}
+                  className="w-full bg-gray-700 border border-gray-600 rounded-lg px-10 py-3 text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 appearance-none"
+                >
+                  {allTags.map((tag) => (
+                    <option key={tag} value={tag}>
+                      {tag === 'all' ? 'All Tags' : tag}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Blog Posts */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+            className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
+          >
+            {filteredPosts.map((post, index) => (
+              <motion.article
+                key={post.id}
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                whileHover={{ y: -5 }}
+                className="bg-gray-700 rounded-xl overflow-hidden hover:bg-gray-600 transition-all duration-300 group"
+              >
+                <div className="relative overflow-hidden">
+                  <img
+                    src={post.image}
+                    alt={post.title}
+                    className="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                </div>
+
+                <div className="p-6 space-y-4">
+                  <div className="flex items-center gap-4 text-sm text-gray-400">
+                    <div className="flex items-center gap-2">
+                      <Calendar className="w-4 h-4" />
+                      <span>{formatDate(post.date)}</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Clock className="w-4 h-4" />
+                      <span>{post.readTime}</span>
+                    </div>
+                  </div>
+
+                  <h2 className="text-xl font-semibold text-white group-hover:text-cyan-400 transition-colors line-clamp-2">
+                    {post.title}
+                  </h2>
+
+                  <p className="text-gray-300 leading-relaxed line-clamp-3">
+                    {post.excerpt}
+                  </p>
+
+                  <div className="flex flex-wrap gap-2">
+                    {post.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-2 py-1 bg-cyan-600/20 text-cyan-400 rounded text-xs cursor-pointer"
+                        onClick={() => setSelectedTag(tag)}
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  <button className="w-full bg-cyan-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-cyan-700 transition-colors flex items-center justify-center gap-2 group-hover:gap-3">
+                    Read Article
+                    <ArrowRight className="w-4 h-4 transition-all" />
+                  </button>
+                </div>
+              </motion.article>
+            ))}
+          </motion.div>
+
+          {/* No Results */}
+          {filteredPosts.length === 0 && (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="text-center py-12"
+            >
+              <BookOpen className="w-12 h-12 text-gray-400 mx-auto mb-4" />
+              <h3 className="text-lg font-semibold text-white mb-2">
+                No articles found
+              </h3>
+              <p className="text-gray-400">
+                Try adjusting your search terms or filters.
+              </p>
+            </motion.div>
+          )}
+        </motion.div>
+      </div>
+    </div>
+  );
+}
+
+
+
+pages/NotFound.tsx
+import { motion } from 'framer-motion';
+import { useLocation } from "react-router-dom";
+import { useEffect } from "react";
+import { Button } from "@/components/ui/button";
+import { ArrowLeft, Home } from "lucide-react";
+
+const NotFound = () => {
+  const location = useLocation();
+
+  useEffect(() => {
+    console.error(
+      "404 Error: User attempted to access non-existent route:",
+      location.pathname
+    );
+  }, [location.pathname]);
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5 }}
+      className="min-h-screen flex items-center justify-center bg-background p-6"
+    >
+      <div className="text-center space-y-6 max-w-md">
+        <motion.div
+          initial={{ scale: 0.8 }}
+          animate={{ scale: 1 }}
+          transition={{ delay: 0.2, duration: 0.4 }}
+        >
+          <h1 className="text-8xl font-bold text-primary mb-2">404</h1>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.3, duration: 0.4 }}
+          className="space-y-3"
+        >
+          <h2 className="text-2xl font-semibold text-foreground">Page Not Found</h2>
+          <p className="text-muted-foreground">
+            Sorry, the page you're looking for doesn't exist or has been moved.
+          </p>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.4, duration: 0.4 }}
+          className="flex flex-col sm:flex-row gap-3 justify-center"
+        >
+          <Button asChild className="bg-gradient-primary hover:shadow-glow transition-smooth">
+            <a href="/">
+              <Home className="w-4 h-4 mr-2" />
+              Go Home
+            </a>
+          </Button>
+
+          <Button variant="outline" onClick={() => window.history.back()}>
+            <ArrowLeft className="w-4 h-4 mr-2" />
+            Go Back
+          </Button>
+        </motion.div>
+
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.5, duration: 0.4 }}
+          className="text-sm text-muted-foreground"
+        >
+          Lost? Check out my <a href="/projects" className="text-primary hover:underline">projects</a> or
+          say hi on the <a href="/wall" className="text-primary hover:underline">message wall</a>!
+        </motion.p>
+      </div>
+    </motion.div>
+  );
+};
+
+export default NotFound;
+
+
+
+pages/ProjectDetail.tsx
+import { motion } from 'framer-motion';
+import { useParams, useNavigate } from 'react-router-dom';
+import { useState } from 'react';
+import {
+  ArrowLeft,
+  ExternalLink,
+  Github,
+  Calendar,
+  Code,
+  Users,
+  Lightbulb,
+  Target,
+  Zap,
+  ChevronLeft,
+  ChevronRight,
+  X,
+  Clock,
+  MapPin
+} from 'lucide-react';
+import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Dialog, DialogContent } from '@/components/ui/dialog';
+
+
+import prj1a from "@/assets/prj1.1.png";
+import prj1b from "@/assets/prj1.2.png";
+import prj1c from "@/assets/prj1.3.png";
+import prj1d from "@/assets/prj1.4.png";
+import prj2a from "@/assets/prj2a.png";
+import prj2b from "@/assets/prj2b.png";
+import prj2c from "@/assets/prj2c.png";
+import prj2d from "@/assets/prj2d.png";
+
+// Extended project data with detailed information
+const projectsData = {
+  '1': {
+    id: 1,
+    name: 'AlgoriX Platform',
+    description: 'A comprehensive algorithmic trading platform with real-time data analysis and automated trading strategies.',
+    detailedDescription: `AlgoriX is a cutting-edge algorithmic trading platform designed to democratize access to sophisticated trading strategies. Built from the ground up with scalability and performance in mind, it serves both retail and institutional traders with professional-grade tools.
+
+The platform features real-time market data processing, advanced charting capabilities, strategy backtesting, and automated execution systems. Our proprietary algorithms analyze market patterns and execute trades based on predefined criteria, helping users maximize their trading potential while minimizing risk.`,
+    images: [
+      prj2a,
+      prj2b,
+      prj2c,
+      prj2d
+    ],
+    technologies: ['React', 'TypeScript', 'Node.js', 'Python', 'PostgreSQL', 'Redis', 'Docker', 'AWS'],
+    timeline: '6 months',
+    status: 'Live',
+    languages: ['TypeScript', 'Python'],
+    liveUrl: 'https://algorix-platform.demo.com',
+    githubUrl: 'https://github.com/samuel-tagoe/algorix',
+    teamSize: '6 developers',
+    challenges: [
+      'Real-time data processing with sub-millisecond latency requirements',
+      'Handling high-frequency trading algorithms with precision',
+      'Implementing robust security measures for financial data',
+      'Scaling infrastructure to handle thousands of concurrent users'
+    ],
+    solutions: [
+      'Implemented event-driven architecture with Node.js streams',
+      'Used Redis for high-speed caching and WebSocket for real-time updates',
+      'Applied comprehensive encryption and multi-factor authentication',
+      'Deployed on AWS with auto-scaling groups and load balancers'
+    ],
+    features: [
+      'Real-time market data streaming',
+      'Advanced charting and technical analysis',
+      'Strategy backtesting engine',
+      'Automated trade execution',
+      'Risk management tools',
+      'Portfolio analytics dashboard'
+    ]
+  },
+  '2': {
+    id: 2,
+    name: 'SLINT-Tech Portal',
+    description: 'Non-profit organization management system with volunteer tracking and project coordination features.',
+    detailedDescription: `SLINT-Tech Portal is a comprehensive management system designed specifically for non-profit organizations. It streamlines volunteer coordination, project management, and donor tracking in a single, intuitive platform.
+
+The system features automated volunteer matching based on skills and availability, real-time project progress tracking, and integrated communication tools that keep all stakeholders connected and informed.`,
+    images: [
+      'https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&h=500&fit=crop',
+      'https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?w=800&h=500&fit=crop'
+    ],
+    technologies: ['React', 'Firebase', 'Material-UI', 'Node.js'],
+    timeline: '4 months',
+    status: 'Built',
+    languages: ['JavaScript', 'TypeScript'],
+    githubUrl: 'https://github.com/samuel-tagoe/slint-tech-portal',
+    teamSize: '3 developers',
+    challenges: [
+      'Creating an intuitive UI for non-technical users',
+      'Managing real-time updates across multiple user roles',
+      'Ensuring data security for sensitive volunteer information'
+    ],
+    solutions: [
+      'Designed user-centric interface with extensive user testing',
+      'Implemented Firebase real-time database for instant updates',
+      'Built role-based access control with comprehensive permissions'
+    ],
+    features: [
+      'Volunteer management dashboard',
+      'Project tracking and coordination',
+      'Real-time messaging system',
+      'Donation tracking and reporting',
+      'Automated email notifications',
+      'Mobile-responsive design'
+    ]
+  },
+  '3': {
+    id: 3,
+    name: 'Dr. Ana International Dental Clinic',
+    description: 'A professional website for Dr. Ana’s clinic featuring a seamless patient booking system and an intuitive admin dashboard for managing appointments and patient messages efficiently.',
+    detailedDescription: `This project delivers a polished digital presence for Dr. Ana’s dental clinic. The platform focuses on improving patient experience by providing a simple appointment booking flow and a clean, mobile-first interface.
+
+  The admin dashboard empowers clinic staff to manage schedules, respond to inquiries, and track patient interactions in real-time. The lightweight tech stack ensures quick load times and smooth usability across all devices.`,
+    images: [
+      prj1a,
+      prj1b,
+      prj1c,
+      prj1d
+    ],
+    technologies: ['ReactJS', 'Flask', 'SQLite', 'TailwindCSS'],
+    timeline: '2 weeks',
+    status: 'Live',
+    languages: ['TypeScript', 'Python'],
+    githubUrl: 'https://github.com/samuel-tagoe/basketball-manager',
+    teamSize: '2 developers',
+    challenges: [
+      'Implementing a booking system that syncs with clinic availability',
+      'Designing a minimal UI suitable for both patients and staff',
+      'Managing real-time communication between patients and admins'
+    ],
+    solutions: [
+      'Built a custom scheduling component integrated with SQLite',
+      'Used TailwindCSS to deliver a clean and responsive interface',
+      'Integrated Flask backend for secure form handling and messaging'
+    ],
+    features: [
+      'Online appointment booking',
+      'Responsive, mobile-first UI',
+      'Admin dashboard for managing appointments',
+      'Secure patient messaging system'
+    ]
+  },
+
+  '4': {
+    id: 4,
+    name: 'AI Study Assistant',
+    description: 'Machine learning powered study companion that helps students organize notes and generate quizzes.',
+    detailedDescription: `AI Study Assistant is designed to boost learning productivity by combining machine learning with study workflows. The app allows students to upload notes or documents, which are then processed into summaries, flashcards, and quizzes.
+
+  Natural language models help generate relevant questions and explanations, while the FastAPI backend ensures low-latency data handling. This tool provides a personalized learning experience for students preparing for exams.`,
+    images: [
+      'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&h=500&fit=crop',
+      'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&h=500&fit=crop'
+    ],
+    technologies: ['Python', 'TensorFlow', 'FastAPI', 'React', 'Redis'],
+    timeline: '5 months',
+    status: 'Built',
+    languages: ['Python', 'TypeScript'],
+    githubUrl: 'https://github.com/samuel-tagoe/ai-study-assistant',
+    teamSize: '3 developers',
+    challenges: [
+      'Processing unstructured text into meaningful study material',
+      'Ensuring quiz generation maintains accuracy and relevance',
+      'Managing performance with large student datasets'
+    ],
+    solutions: [
+      'Leveraged NLP models to summarize notes and extract key points',
+      'Used TensorFlow to generate structured quiz questions',
+      'Cached results in Redis for faster repeated queries'
+    ],
+    features: [
+      'Automatic note summarization',
+      'Flashcard and quiz generation',
+      'Personalized study recommendations',
+      'Clean UI for managing subjects and topics'
+    ]
+  },
+
+  '5': {
+    id: 5,
+    name: 'Ghana Tech Events',
+    description: 'Event discovery platform for tech meetups, conferences, and workshops across Ghana.',
+    detailedDescription: `Ghana Tech Events connects developers, entrepreneurs, and tech enthusiasts by centralizing upcoming events in the local ecosystem.
+
+  Users can filter events by city, category, or date, and organizers can list their events through a streamlined submission process. The platform is optimized for performance and mobile-first access, ensuring wide accessibility.`,
+    images: [
+      'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&h=500&fit=crop',
+      'https://images.unsplash.com/photo-1531058020387-3be344556be6?w=800&h=500&fit=crop'
+    ],
+    technologies: ['Next.js', 'Prisma', 'PostgreSQL', 'TailwindCSS'],
+    timeline: '2 months',
+    status: 'Building',
+    languages: ['TypeScript'],
+    liveUrl: 'https://ghana-tech-events.demo.com',
+    githubUrl: 'https://github.com/samuel-tagoe/ghana-tech-events',
+    teamSize: '2 developers',
+    challenges: [
+      'Aggregating event data from multiple sources',
+      'Creating user-friendly filtering for large datasets',
+      'Designing a submission flow that minimizes spam'
+    ],
+    solutions: [
+      'Implemented Prisma for efficient data queries',
+      'Built dynamic filtering with Next.js SSR for performance',
+      'Added admin moderation for new event submissions'
+    ],
+    features: [
+      'Event search and filtering',
+      'Organizer submission portal',
+      'Responsive, mobile-first design',
+      'Bookmark and reminder functionality (in progress)'
+    ]
+  },
+
+  '6': {
+    id: 6,
+    name: 'Speedy',
+    description: 'Cross-platform desktop application for blazingly fast file/folder/application finder.',
+    detailedDescription: `Speedy is a lightweight desktop app designed for power users who need rapid access to files, folders, and applications. Built with Tauri and Rust, it provides near-instant search results while maintaining minimal resource usage.
+
+  The interface is sleek and unobtrusive, designed to integrate seamlessly into daily workflows.`,
+    images: [
+      'https://images.unsplash.com/photo-1518432031352-d6fc5c10da5a?w=800&h=500&fit=crop',
+      'https://images.unsplash.com/photo-1581091012184-5c4c8a0f4f5c?w=800&h=500&fit=crop'
+    ],
+    technologies: ['Tauri', 'Rust', 'SQLite', 'TailwindCSS', 'Framer Motion'],
+    timeline: '4 months',
+    status: 'Built',
+    languages: ['Rust', 'TypeScript'],
+    githubUrl: 'https://github.com/samuel-tagoe/system-monitor',
+    teamSize: '1 developer',
+    challenges: [
+      'Optimizing file search performance across OS platforms',
+      'Ensuring low memory usage despite indexing large directories',
+      'Creating a smooth, responsive UI for desktop users'
+    ],
+    solutions: [
+      'Used Rust for high-performance file system operations',
+      'Implemented SQLite for lightweight indexing',
+      'Applied Framer Motion for polished UI animations'
+    ],
+    features: [
+      'Instant file and folder search',
+      'Cross-platform compatibility (Windows, macOS, Linux)',
+      'Minimal system resource usage',
+      'Keyboard-first navigation'
+    ]
+  }
+
+};
+
+const statusColors = {
+  'Live': 'bg-green-600 text-white',
+  'Built': 'bg-cyan-600 text-white',
+  'Building': 'bg-yellow-600 text-white'
+};
+
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.2
+    }
+  }
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5 }
+  }
+};
+
+export default function ProjectDetail() {
+  const { id } = useParams<{ id: string }>();
+  const navigate = useNavigate();
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const project = id ? projectsData[id as keyof typeof projectsData] : null;
+
+  if (!project) {
+    return (
+      <div className="text-center py-12">
+        <h1 className="text-2xl font-bold text-white mb-4">Project Not Found</h1>
+        <Button onClick={() => navigate('/projects')} variant="outline">
+          <ArrowLeft className="w-4 h-4 mr-2" />
+          Back to Projects
+        </Button>
+      </div>
+    );
+  }
+
+  const nextImage = () => {
+    setCurrentImageIndex((prev) => (prev + 1) % project.images.length);
+  };
+
+  const prevImage = () => {
+    setCurrentImageIndex((prev) => (prev - 1 + project.images.length) % project.images.length);
+  };
+
+  const openModal = (index: number) => {
+    setCurrentImageIndex(index);
+    setIsModalOpen(true);
+  };
+
+  return (
+    <motion.div
+      variants={containerVariants}
+      initial="hidden"
+      animate="visible"
+      className="space-y-8 p-4 md:p-6 lg:p-8"
+    >
+      {/* Header */}
+      <motion.div variants={itemVariants} className="space-y-4">
+        <Button
+          onClick={() => navigate('/projects')}
+          variant="outline"
+          className="mb-4"
+        >
+          <ArrowLeft className="w-4 h-4 mr-2" />
+          Back to Projects
+        </Button>
+
+        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+          <div className="space-y-2 flex-1">
+            <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white">
+              {project.name}
+            </h1>
+            <p className="text-lg md:text-xl text-gray-300">
+              {project.description}
+            </p>
+          </div>
+          <Badge className={`${statusColors[project.status as keyof typeof statusColors]} self-start sm:self-auto`}>
+            {project.status}
+          </Badge>
+        </div>
+
+        {/* Quick Info */}
+        <div className="flex flex-wrap gap-4 md:gap-6 text-sm text-gray-400">
+          <div className="flex items-center gap-2">
+            <Calendar className="w-4 h-4" />
+            <span>{project.timeline}</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <Users className="w-4 h-4" />
+            <span>{project.teamSize}</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <Code className="w-4 h-4" />
+            <span>{project.languages.join(', ')}</span>
+          </div>
+        </div>
+
+        {/* Action Buttons */}
+        <div className="flex flex-col sm:flex-row gap-3">
+          {project.liveUrl && (
+            <Button asChild className="bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-400 hover:to-blue-400">
+              <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                <ExternalLink className="w-4 h-4 mr-2" />
+                View Live Site
+              </a>
+            </Button>
+          )}
+          <Button variant="outline" asChild>
+            <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
+              <Github className="w-4 h-4 mr-2" />
+              View Source Code
+            </a>
+          </Button>
+        </div>
+      </motion.div>
+
+      {/* Image Gallery */}
+      <motion.div variants={itemVariants} className="space-y-4">
+        <h2 className="text-xl md:text-2xl font-bold text-white">Project Gallery</h2>
+
+        {/* Main Image */}
+        <div className="relative group cursor-pointer" onClick={() => openModal(currentImageIndex)}>
+          <img
+            src={project.images[currentImageIndex]}
+            alt={`${project.name} screenshot ${currentImageIndex + 1}`}
+            className="w-full h-48 sm:h-64 md:h-80 lg:h-96 object-cover rounded-xl border border-gray-700"
+          />
+          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300 rounded-xl flex items-center justify-center">
+            <div className="opacity-0 group-hover:opacity-100 transition-all duration-300">
+              <Button variant="secondary" size="sm">
+                View Fullscreen
+              </Button>
+            </div>
+          </div>
+
+          {/* Navigation Arrows */}
+          {project.images.length > 1 && (
+            <>
+              <Button
+                variant="secondary"
+                size="icon"
+                className="absolute left-2 sm:left-4 top-1/2 transform -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-all duration-300"
+                onClick={(e) => { e.stopPropagation(); prevImage(); }}
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </Button>
+              <Button
+                variant="secondary"
+                size="icon"
+                className="absolute right-2 sm:right-4 top-1/2 transform -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-all duration-300"
+                onClick={(e) => { e.stopPropagation(); nextImage(); }}
+              >
+                <ChevronRight className="w-4 h-4" />
+              </Button>
+            </>
+          )}
+        </div>
+
+        {/* Thumbnail Grid */}
+        {project.images.length > 1 && (
+          <div className="flex gap-2 sm:gap-3 overflow-x-auto pb-2">
+            {project.images.map((image, index) => (
+              <img
+                key={index}
+                src={image}
+                alt={`${project.name} thumbnail ${index + 1}`}
+                className={`w-16 h-16 sm:w-20 sm:h-20 object-cover rounded-lg border-2 cursor-pointer flex-shrink-0 transition-all duration-200 ${
+                  index === currentImageIndex ? 'border-cyan-400' : 'border-gray-600 hover:border-cyan-400/50'
+                }`}
+                onClick={() => setCurrentImageIndex(index)}
+              />
+            ))}
+          </div>
+        )}
+      </motion.div>
+
+      {/* Detailed Description */}
+      <motion.div variants={itemVariants}>
+        <Card className="bg-gray-800 border-gray-700">
+          <CardHeader>
+            <h2 className="text-xl md:text-2xl font-bold text-white">About This Project</h2>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <p className="text-gray-300 leading-relaxed whitespace-pre-line">
+              {project.detailedDescription}
+            </p>
+          </CardContent>
+        </Card>
+      </motion.div>
+
+      {/* Technical Details Grid */}
+      <div className="grid md:grid-cols-2 gap-4 md:gap-6">
+        {/* Technologies */}
+        <motion.div variants={itemVariants}>
+          <Card className="bg-gray-800 border-gray-700 h-full">
+            <CardHeader>
+              <div className="flex items-center gap-3">
+                <div className="p-2 bg-cyan-600/20 rounded-lg">
+                  <Code className="w-5 h-5 text-cyan-400" />
+                </div>
+                <h3 className="text-lg md:text-xl font-semibold text-white">Technologies Used</h3>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <div className="flex flex-wrap gap-2">
+                {project.technologies.map(tech => (
+                  <Badge key={tech} variant="secondary" className="bg-cyan-600/20 text-cyan-400">
+                    {tech}
+                  </Badge>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        </motion.div>
+
+        {/* Key Features */}
+        <motion.div variants={itemVariants}>
+          <Card className="bg-gray-800 border-gray-700 h-full">
+            <CardHeader>
+              <div className="flex items-center gap-3">
+                <div className="p-2 bg-blue-600/20 rounded-lg">
+                  <Zap className="w-5 h-5 text-blue-400" />
+                </div>
+                <h3 className="text-lg md:text-xl font-semibold text-white">Key Features</h3>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <ul className="space-y-2">
+                {project.features.map((feature, index) => (
+                  <li key={index} className="flex items-start gap-2 text-sm">
+                    <div className="w-1.5 h-1.5 bg-blue-400 rounded-full mt-2 flex-shrink-0" />
+                    <span className="text-gray-300">{feature}</span>
+                  </li>
+                ))}
+              </ul>
+            </CardContent>
+          </Card>
+        </motion.div>
+
+        {/* Challenges */}
+        <motion.div variants={itemVariants}>
+          <Card className="bg-gray-800 border-gray-700 h-full">
+            <CardHeader>
+              <div className="flex items-center gap-3">
+                <div className="p-2 bg-yellow-600/20 rounded-lg">
+                  <Target className="w-5 h-5 text-yellow-400" />
+                </div>
+                <h3 className="text-lg md:text-xl font-semibold text-white">Challenges</h3>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <ul className="space-y-3">
+                {project.challenges.map((challenge, index) => (
+                  <li key={index} className="text-sm text-gray-300">
+                    <strong className="text-white">Challenge {index + 1}:</strong> {challenge}
+                  </li>
+                ))}
+              </ul>
+            </CardContent>
+          </Card>
+        </motion.div>
+
+        {/* Solutions */}
+        <motion.div variants={itemVariants}>
+          <Card className="bg-gray-800 border-gray-700 h-full">
+            <CardHeader>
+              <div className="flex items-center gap-3">
+                <div className="p-2 bg-green-600/20 rounded-lg">
+                  <Lightbulb className="w-5 h-5 text-green-400" />
+                </div>
+                <h3 className="text-lg md:text-xl font-semibold text-white">Solutions</h3>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <ul className="space-y-3">
+                {project.solutions.map((solution, index) => (
+                  <li key={index} className="text-sm text-gray-300">
+                    <strong className="text-white">Solution {index + 1}:</strong> {solution}
+                  </li>
+                ))}
+              </ul>
+            </CardContent>
+          </Card>
+        </motion.div>
+      </div>
+
+      {/* Fullscreen Image Modal */}
+      <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
+        <DialogContent className="max-w-4xl p-0 border-0 bg-transparent">
+          <div className="relative">
+            <img
+              src={project.images[currentImageIndex]}
+              alt={`${project.name} fullscreen`}
+              className="w-full h-auto max-h-[80vh] object-contain rounded-lg"
+            />
+            <Button
+              variant="secondary"
+              size="icon"
+              className="absolute top-2 right-2 bg-gray-800/80 hover:bg-gray-700/80"
+              onClick={() => setIsModalOpen(false)}
+            >
+              <X className="w-4 h-4" />
+            </Button>
+
+            {project.images.length > 1 && (
+              <>
+                <Button
+                  variant="secondary"
+                  size="icon"
+                  className="absolute left-2 top-1/2 transform -translate-y-1/2 bg-gray-800/80 hover:bg-gray-700/80"
+                  onClick={prevImage}
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </Button>
+                <Button
+                  variant="secondary"
+                  size="icon"
+                  className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-gray-800/80 hover:bg-gray-700/80"
+                  onClick={nextImage}
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </Button>
+              </>
+            )}
+          </div>
+        </DialogContent>
+      </Dialog>
+    </motion.div>
+  );
+}
+
+
+pages/Projects.tsx
+// src/pages/Projects.tsx
+import { motion } from 'framer-motion';
+import { NavLink, useNavigate } from 'react-router-dom';
+import { useState } from 'react';
+import {
+  User,
+  FileText,
+  FolderOpen,
+  PenTool,
+  MessageSquare,
+  ExternalLink,
+  Github,
+  Clock,
+  Code,
+  Eye,
+  Filter,
+  Search
+} from 'lucide-react';
+import prj1a from "@/assets/prj1.1.png";
+import prj2a from "@/assets/prj2a.png";
+import prj1c from "@/assets/prj1.3.png";
+import prj1d from "@/assets/prj1.4.png";
+
+
+const navigationItems = [
+  { name: 'About', path: '/', icon: User },
+  { name: 'Resume', path: '/resume', icon: FileText },
+  { name: 'Projects', path: '/projects', icon: FolderOpen },
+  { name: 'Blog', path: '/blog', icon: PenTool },
+  { name: 'Wall', path: '/wall', icon: MessageSquare }
+];
+
+const projects = [
+  {
+    id: 1,
+    name: 'AlgoriX Landing Page',
+    description: 'A sleek, high-performance landing page for AlgoriX, designed to showcase the platform’s algorithmic trading features with real-time analytics, strategy automation, and investor-focused messaging.',
+    image: prj2a,
+    technologies: ['React', 'Node.js', 'Python', 'PostgreSQL', 'Docker'],
+    timeline: '6 months',
+    status: 'Live',
+    languages: ['JavaScript', 'HTML/CSS'],
+    liveUrl: 'https://algorix-platform.demo.com',
+    githubUrl: 'https://github.com/samuel-tagoe/algorix'
+  },
+  {
+    id: 2,
+    name: 'SLINT-Tech Portal',
+    description: 'Non-profit organization management system with volunteer tracking and project coordination features.',
+    image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=250&fit=crop',
+    technologies: ['React', 'Firebase', 'Material-UI', 'Node.js'],
+    timeline: '4 months',
+    status: 'Live',
+    languages: ['JavaScript', 'TypeScript'],
+    githubUrl: 'https://github.com/samuel-tagoe/slint-tech-portal'
+  },
+  {
+    id: 3,
+    name: 'Dr. Ana International Dental Clinic',
+    description: 'A professional website for Dr. Ana’s clinic featuring a seamless patient booking system and an intuitive admin dashboard for managing appointments and patient messages efficiently.',
+    image: prj1a,
+    technologies: ['ReactJS', 'Flask', 'SQLite', 'TailWindCSS'],
+    timeline: '2 weeks',
+    status: 'Live',
+    languages: ['TypeScript', 'Python'],
+    githubUrl: 'https://github.com/samuel-tagoe/basketball-manager'
+  },
+  {
+    id: 4,
+    name: 'AI Study Assistant',
+    description: 'Machine learning powered study companion that helps students organize notes and generate quizzes.',
+    image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=400&h=250&fit=crop',
+    technologies: ['Python', 'TensorFlow', 'FastAPI', 'React', 'Redis'],
+    timeline: '5 months',
+    status: 'Built',
+    languages: ['Python', 'TypeScript'],
+    githubUrl: 'https://github.com/samuel-tagoe/ai-study-assistant'
+  },
+  {
+    id: 5,
+    name: 'Ghana Tech Events',
+    description: 'Event discovery platform for tech meetups, conferences, and workshops across Ghana.',
+    image: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=400&h=250&fit=crop',
+    technologies: ['Next.js', 'Prisma', 'PostgreSQL', 'Tailwind CSS'],
+    timeline: '2 months',
+    status: 'Building',
+    languages: ['TypeScript'],
+    liveUrl: 'https://ghana-tech-events.demo.com',
+    githubUrl: 'https://github.com/samuel-tagoe/ghana-tech-events'
+  },
+  {
+    id: 6,
+    name: 'Speedy',
+    description: 'Cross-platform desktop application for blazingly fast file/folder/application finder.',
+    image: 'https://images.unsplash.com/photo-1518432031352-d6fc5c10da5a?w=400&h=250&fit=crop',
+    technologies: ['Tauri', 'Rust', 'SQlite', 'TailWindCSS', 'Framer-Motion'],
+    timeline: '4 months',
+    status: 'Built',
+    languages: ['Rust', 'TypeScript'],
+    githubUrl: 'https://github.com/samuel-tagoe/system-monitor'
+  }
+];
+
+const statusColors = {
+  'Live': 'bg-green-600 text-white',
+  'Built': 'bg-cyan-600 text-white',
+  'Building': 'bg-yellow-600 text-white'
+};
+
+export default function Projects() {
+  const [searchTerm, setSearchTerm] = useState('');
+  const [statusFilter, setStatusFilter] = useState('all');
+  const navigate = useNavigate();
+
+  const filteredProjects = projects.filter(project => {
+    const matchesSearch = project.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                         project.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                         project.technologies.some(tech => tech.toLowerCase().includes(searchTerm.toLowerCase()));
+
+    const matchesStatus = statusFilter === 'all' || project.status === statusFilter;
+
+    return matchesSearch && matchesStatus;
+  });
+
+  const handleViewMore = (projectId: number) => {
+    navigate(`/projects/${projectId}`);
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-800 text-white">
+      {/* Navigation Tabs */}
+      <div className="bg-gray-800 border-b border-gray-700 px-6 pt-6">
+        <div className="flex gap-8">
+          {navigationItems.map((item) => (
+            <NavLink
+              key={item.name}
+              to={item.path}
+              className={({ isActive }) =>
+                `flex items-center gap-2 px-4 py-3 text-sm font-medium transition-colors relative ${
+                  isActive ? 'text-cyan-400' : 'text-gray-300 hover:text-white'
+                } ${isActive ? 'after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-cyan-400' : ''}`
+              }
+            >
+              <item.icon className="w-4 h-4" />
+              {item.name}
+            </NavLink>
+          ))}
+        </div>
+      </div>
+
+      {/* Main Content */}
+      <div className="px-6 py-8">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="space-y-8"
+        >
+          {/* Header */}
+          <div>
+            <h1 className="text-4xl font-bold text-white mb-6">My Projects</h1>
+            <div className="w-16 h-1 bg-cyan-400 mb-6"></div>
+            <p className="text-gray-300 leading-relaxed text-lg mb-8">
+              A collection of software solutions I've built, from web applications to desktop tools and mobile apps.
+            </p>
+          </div>
+
+          {/* Filters */}
+          <div className="flex flex-col sm:flex-row gap-4">
+            <div className="flex-1 relative">
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+              <input
+                type="text"
+                placeholder="Search projects, technologies..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="w-full bg-gray-700 border border-gray-600 rounded-lg px-10 py-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
+              />
+            </div>
+            <div className="w-full sm:w-48">
+              <select
+                value={statusFilter}
+                onChange={(e) => setStatusFilter(e.target.value)}
+                className="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
+              >
+                <option value="all">All Projects</option>
+                <option value="Live">Live</option>
+                <option value="Built">Built</option>
+                <option value="Building">Building</option>
+              </select>
+            </div>
+          </div>
+
+          {/* Projects Grid */}
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filteredProjects.map((project, index) => (
+              <motion.div
+                key={project.id}
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                whileHover={{ y: -5 }}
+                className="group"
+              >
+                <div className="bg-gray-700 rounded-xl overflow-hidden hover:bg-gray-650 transition-all duration-300 hover:shadow-lg hover:shadow-cyan-500/10 h-full">
+                  <div className="relative overflow-hidden">
+                    <img
+                      src={project.image}
+                      alt={project.name}
+                      className="w-full h-48 object-cover transition-smooth group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                    <div className="absolute top-3 right-3">
+                      <span className={`px-2 py-1 rounded-full text-xs font-medium ${statusColors[project.status as keyof typeof statusColors]}`}>
+                        {project.status}
+                      </span>
+                    </div>
+                    <div className="absolute bottom-3 left-3 flex gap-2">
+                      {project.languages.map(lang => (
+                        <span key={lang} className="px-2 py-1 bg-black/50 text-white border border-white/20 rounded text-xs">
+                          {lang}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="p-6 space-y-4">
+                    <h3 className="text-xl font-semibold text-white group-hover:text-cyan-400 transition-smooth">
+                      {project.name}
+                    </h3>
+                    <p className="text-sm text-gray-300 line-clamp-2">
+                      {project.description}
+                    </p>
+
+                    {/* Technologies */}
+                    <div className="flex flex-wrap gap-1">
+                      {project.technologies.slice(0, 3).map(tech => (
+                        <span key={tech} className="px-2 py-1 bg-gray-600 text-gray-200 rounded text-xs">
+                          {tech}
+                        </span>
+                      ))}
+                      {project.technologies.length > 3 && (
+                        <span className="px-2 py-1 bg-gray-600 text-gray-200 rounded text-xs">
+                          +{project.technologies.length - 3} more
+                        </span>
+                      )}
+                    </div>
+
+                    {/* Timeline */}
+                    <div className="flex items-center gap-2 text-sm text-gray-400">
+                      <Clock className="w-4 h-4" />
+                      <span>{project.timeline}</span>
+                    </div>
+
+                    {/* Actions */}
+                    <div className="flex gap-2 pt-2">
+                      <button
+                        onClick={() => handleViewMore(project.id)}
+                        className="flex-1 bg-cyan-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-cyan-700 transition-colors flex items-center justify-center gap-2"
+                      >
+                        <Eye className="w-4 h-4" />
+                        View More
+                      </button>
+
+                      <div className="flex gap-1">
+                        {project.liveUrl && (
+                          <a
+                            href={project.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="p-2 border border-gray-600 text-gray-300 rounded-lg hover:bg-gray-600 transition-colors"
+                          >
+                            <ExternalLink className="w-4 h-4" />
+                          </a>
+                        )}
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="p-2 border border-gray-600 text-gray-300 rounded-lg hover:bg-gray-600 transition-colors"
+                        >
+                          <Github className="w-4 h-4" />
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* No Results */}
+          {filteredProjects.length === 0 && (
+            <div className="text-center py-12">
+              <Code className="w-12 h-12 text-gray-400 mx-auto mb-4" />
+              <h3 className="text-lg font-semibold text-white mb-2">No projects found</h3>
+              <p className="text-gray-400">Try adjusting your search terms or filters.</p>
+            </div>
+          )}
+        </motion.div>
+      </div>
+    </div>
+  );
+}
+
+pages/Resume.tsx
+// src/pages/Resume.tsx
+import { motion } from 'framer-motion';
+import { NavLink } from 'react-router-dom';
+import {
+  User,
+  FileText,
+  FolderOpen,
+  PenTool,
+  MessageSquare,
+  GraduationCap,
+  Briefcase,
+  Award,
+  Calendar,
+  MapPin,
+  ExternalLink,
+  Download
+} from 'lucide-react';
+
+import {
+  SiJavascript,
+  SiTypescript,
+  SiPython,
+  SiCplusplus,
+  SiGo,
+  SiRust,
+  SiPhp,
+  SiReact,
+  SiNodedotjs,
+  SiAdonisjs,
+  SiLaravel,
+  SiMongodb,
+  SiMysql,
+  SiPostgresql,
+  SiRedis,
+  SiDocker,
+  SiLinux,
+  SiGit,
+  SiPostman,
+  SiGooglechrome,
+  SiFlask,
+  SiDjango,
+  SiSpringboot
+} from "react-icons/si";
+
+import { FaJava } from "react-icons/fa";
+import { VscVscode } from "react-icons/vsc";
+import { SQLiteIcon } from "@/components/icons/SQLiteIcon";
+import { FiberIcon } from "@/components/icons/FiberIcon";
+import { SalvoIcon } from "@/components/icons/SalvoIcon";
+
+const navigationItems = [
+  { name: 'About', path: '/', icon: User },
+  { name: 'Resume', path: '/resume', icon: FileText },
+  { name: 'Projects', path: '/projects', icon: FolderOpen },
+  { name: 'Blog', path: '/blog', icon: PenTool },
+  { name: 'Wall', path: '/wall', icon: MessageSquare }
+];
+
+const education = [
+  {
+    institution: 'Accra Technical University',
+    degree: 'Bachelor of Technology in Computer Science',
+    location: 'Accra, Ghana',
+    period: '2024 - 2027 (Expected)',
+    status: '3rd Year Student',
+    achievements: [
+      "Dean's List for Academic Excellence",
+      'Active member of Computer Science Society',
+      'Participant in multiple hackathons and coding competitions'
+    ]
+  },
+  {
+    institution: 'Amasaman Senior High Technical School (AMASTECH)',
+    degree: 'West African Senior School Certificate Examination (WASSCE)',
+    location: 'Accra, Ghana',
+    period: '2019 - 2022',
+    status: 'High School Graduate',
+    achievements: [
+      'Graduated with in General Arts program',
+      'Co-Founder of IT Club',
+      'Captain and represented school in annual basketbal competitions'
+    ]
+  },
+  {
+    institution: 'St. Peter’s Junior High School',
+    degree: 'Basic Education Certificate Examination (BECE)',
+    location: 'Accra, Ghana',
+    period: '2016 - 2019',
+    status: 'Completed Junior High',
+    achievements: [
+      'Graduated with top marks in Mathematics and ICT',
+      'Served as a school prefect',
+      'Participated in inter-school games competitions'
+    ]
+  }
+];
+
+const experience = [
+  {
+    title: 'Founder & CEO',
+    company: 'AlgoriX',
+    type: 'Tech Startup',
+    location: 'Accra, Ghana',
+    period: '2024 - Present',
+    description: 'Leading a innovative tech startup focused on algorithmic solutions and automated trading platforms.',
+    achievements: [
+      'Built and launched comprehensive trading platform serving 500+ users',
+      'Secured initial funding and established strategic partnerships',
+      'Led development team of 6 engineers across full-stack development',
+      'Implemented ML algorithms for predictive analytics and automated strategies'
+    ]
+  },
+  {
+    title: 'Software Engineer & Executive Board Member',
+    company: 'SLINT-Tech',
+    type: 'Non-Profit Org.',
+    location: 'Accra, Ghana',
+    period: '2025 - Present',
+    description: 'Contributing to technology initiatives for social impact and community development.',
+    achievements: [
+      'Developed volunteer management system reducing coordination time by 60%',
+      'Led workshops on web development for 200+ students',
+      'Architected donation tracking platform processing $50K+ in contributions',
+      'Mentored intern developers in modern web technologies'
+    ]
+  },
+  {
+    title: 'Team Captain',
+    company: 'ATU Basketball Team',
+    type: 'Sports Leadership',
+    location: 'Accra, Ghana',
+    period: '2022 - Present',
+    description: 'Leading university basketball team with focus on strategy, team coordination, and performance optimization.',
+    achievements: [
+      'Led team to regional championship finals',
+      'Implemented data-driven performance tracking system',
+      'Improved team coordination and communication strategies',
+      'Organized training schedules and team building activities'
+    ]
+  }
+];
+
+// const skills = {
+//   'Programming Languages': ['JavaScript','TypeScript', 'Python', 'C/C++', 'Java', 'Go', 'Rust', 'PHP'],
+//   'Web Technologies': ['ReactJS', 'NodeJS', 'AdonisJS', 'Laravel', 'Fiber', 'Salvo'],
+//   'Desktop Technologies': ['Tauri', 'ReactJS', 'TypeScript', 'Rust'],
+//   'Databases': ['SQL', 'MongoDB', 'Redis'],
+//   'Tools & Platforms': ['Git', 'Docker', 'Linux', 'Terminal', 'VScode', 'PostMan', 'ChromeDevTools']
+// };
+
+const skills = [
+  {
+    category: "Programming Languages",
+    items: [
+      { name: "JavaScript", icon: SiJavascript, color: "text-yellow-400" },
+      { name: "TypeScript", icon: SiTypescript, color: "text-blue-500" },
+      { name: "Python", icon: SiPython, color: "text-green-400" },
+      { name: "C/C++", icon: SiCplusplus, color: "text-blue-400" },
+      { name: "Java", icon: FaJava, color: "text-red-500" },
+      { name: "Go", icon: SiGo, color: "text-cyan-400" },
+      { name: "Rust", icon: SiRust, color: "text-orange-500" },
+      { name: "PHP", icon: SiPhp, color: "text-indigo-400" },
+    ],
+  },
+  {
+    category: "Web Technologies",
+    items: [
+      { name: "ReactJS", icon: SiReact, color: "text-cyan-400" },
+      { name: "NodeJS", icon: SiNodedotjs, color: "text-green-500" },
+      { name: "AdonisJS", icon: SiAdonisjs, color: "text-purple-500" },
+      { name: "Laravel", icon: SiLaravel, color: "text-red-500" },
+      { name: "Flask", icon: SiFlask, color: "text-gray-300" },
+      { name: "Django", icon: SiDjango, color: "text-green-600" },
+      { name: "Salvo (Rust)", icon: SalvoIcon, color: "text-orange-500" },
+      { name: "Fiber (Go)", icon: FiberIcon, color: "text-green-500" },
+      { name: "Spring Boot", icon: SiSpringboot, color: "text-green-500" },
+    ],
+  },
+  {
+    category: "Databases",
+    items: [
+      { name: "PostgreSQL", icon: SiPostgresql, color: "text-blue-500" },
+      { name: "SQLite", icon: SQLiteIcon, color: "text-gray-400" },
+      { name: "MongoDB", icon: SiMongodb, color: "text-green-500" },
+      { name: "MySQL", icon: SiMysql, color: "text-blue-400" },
+      { name: "Redis", icon: SiRedis, color: "text-red-500" },
+    ],
+  },
+  {
+    category: "Tools & Platforms",
+    items: [
+      { name: "Git", icon: SiGit, color: "text-orange-500" },
+      { name: "Docker", icon: SiDocker, color: "text-blue-400" },
+      { name: "Linux", icon: SiLinux, color: "text-yellow-500" },
+      { name: "VS Code", icon: VscVscode, color: "text-blue-500" },
+      { name: "Postman", icon: SiPostman, color: "text-orange-400" },
+      { name: "Chrome DevTools", icon: SiGooglechrome, color: "text-yellow-400" },
+    ],
+  },
+];
+
+export default function Resume() {
+  const handleDownloadResume = () => {
+    const link = document.createElement('a');
+    link.href = '/samuel-tagoe-resume.pdf';
+    link.download = 'Samuel_Tagoe_Resume.pdf';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-800 text-white">
+      {/* Navigation Tabs */}
+      <div className="bg-gray-800 border-b border-gray-700 px-6 pt-6">
+        <div className="flex gap-8">
+          {navigationItems.map((item) => (
+            <NavLink
+              key={item.name}
+              to={item.path}
+              className={({ isActive }) =>
+                `flex items-center gap-2 px-4 py-3 text-sm font-medium transition-colors relative ${
+                  isActive ? 'text-cyan-400' : 'text-gray-300 hover:text-white'
+                } ${isActive ? 'after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-cyan-400' : ''}`
+              }
+            >
+              <item.icon className="w-4 h-4" />
+              {item.name}
+            </NavLink>
+          ))}
+        </div>
+      </div>
+
+      {/* Main Content */}
+      <div className="px-6 py-8">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="space-y-8"
+        >
+          {/* Header */}
+          <div>
+            <h1 className="text-4xl font-bold text-white mb-6">Resume</h1>
+            <div className="w-16 h-1 bg-cyan-400 mb-6"></div>
+            <p className="text-gray-300 leading-relaxed text-lg mb-6">
+              My professional journey, education, and experience in software engineering and leadership.
+            </p>
+            <button
+              onClick={handleDownloadResume}
+              className="bg-gradient-to-r from-cyan-500 to-blue-500 text-white px-6 py-3 rounded-lg font-medium hover:from-cyan-400 hover:to-blue-400 transition-all duration-300 flex items-center gap-2"
+            >
+              <Download className="w-4 h-4" />
+              Download Resume
+            </button>
+          </div>
+
+          {/* Skills */}
+          <div className="space-y-6">
+            <div className="flex items-center gap-3 mb-6">
+              <div className="p-2 bg-cyan-600 rounded-lg">
+                <Award className="w-6 h-6 text-white" />
+              </div>
+              <h2 className="text-3xl font-bold text-white">Technical Skills</h2>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-6">
+              {skills.map((group) => (
+                <div key={group.category} className="bg-gray-700 rounded-xl p-6">
+                  <h3 className="text-lg font-semibold text-white mb-4">{group.category}</h3>
+                  <div className="flex flex-wrap gap-4">
+                    {group.items.map(({ name, icon: Icon, color }) => (
+                      <div key={name} className="relative group">
+                        <Icon
+                          className={`w-10 h-10 ${color} cursor-pointer transition-transform duration-200 group-hover:scale-110`}
+                        />
+                        {/* Tooltip */}
+                        <span className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-sm text-gray-200 bg-gray-800 px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">
+                          {name}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Experience */}
+          <div className="space-y-6">
+            <div className="flex items-center gap-3 mb-6">
+              <div className="p-2 bg-cyan-600 rounded-lg">
+                <Briefcase className="w-6 h-6 text-white" />
+              </div>
+              <h2 className="text-3xl font-bold text-white">Experience</h2>
+            </div>
+
+            <div className="space-y-6">
+              {experience.map((exp, index) => (
+                <div key={index} className="relative">
+                  {index < experience.length - 1 && (
+                    <div className="absolute left-6 top-16 w-0.5 h-20 bg-gradient-to-b from-cyan-500 to-blue-500 opacity-30" />
+                  )}
+
+                  <div className="bg-gray-700 rounded-xl p-6 hover:bg-gray-650 transition-all duration-300">
+                    <div className="flex items-start gap-4">
+                      <div className="w-12 h-12 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <Briefcase className="w-6 h-6 text-white" />
+                      </div>
+
+                      <div className="flex-1 space-y-3">
+                        <div className="flex items-start justify-between">
+                          <div>
+                            <h3 className="text-xl font-semibold text-white">{exp.title}</h3>
+                            <p className="text-cyan-400 font-medium">{exp.company}</p>
+                            <div className="flex items-center gap-4 text-sm text-gray-300 mt-2">
+                              <div className="flex items-center gap-1">
+                                <MapPin className="w-4 h-4" />
+                                <span>{exp.location}</span>
+                              </div>
+                              <div className="flex items-center gap-1">
+                                <Calendar className="w-4 h-4" />
+                                <span>{exp.period}</span>
+                              </div>
+                            </div>
+                          </div>
+                          <span className="px-3 py-1 bg-gray-600 text-gray-200 rounded-full text-sm">
+                            {exp.type}
+                          </span>
+                        </div>
+
+                        <p className="text-gray-300 leading-relaxed">
+                          {exp.description}
+                        </p>
+
+                        <div>
+                          <h4 className="font-semibold text-white mb-3">Key Achievements</h4>
+                          <ul className="space-y-2">
+                            {exp.achievements.map((achievement, i) => (
+                              <li key={i} className="text-gray-300 text-sm flex items-start gap-2">
+                                <Award className="w-4 h-4 text-cyan-400 mt-0.5 flex-shrink-0" />
+                                <span>{achievement}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Education */}
+          <div className="space-y-6">
+            <div className="flex items-center gap-3 mb-6">
+              <div className="p-2 bg-cyan-600 rounded-lg">
+                <GraduationCap className="w-6 h-6 text-white" />
+              </div>
+              <h2 className="text-3xl font-bold text-white">Education</h2>
+            </div>
+
+            {education.map((edu, index) => (
+              <div key={index} className="bg-gray-700 rounded-xl p-6">
+                <div className="flex items-start justify-between mb-4">
+                  <div className="space-y-2">
+                    <h3 className="text-xl font-semibold text-white">{edu.degree}</h3>
+                    <p className="text-cyan-400 font-medium">{edu.institution}</p>
+                    <div className="flex items-center gap-4 text-sm text-gray-300">
+                      <div className="flex items-center gap-1">
+                        <MapPin className="w-4 h-4" />
+                        <span>{edu.location}</span>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <Calendar className="w-4 h-4" />
+                        <span>{edu.period}</span>
+                      </div>
+                    </div>
+                  </div>
+                  <span className="px-3 py-1 bg-cyan-600 text-white rounded-full text-sm">
+                    {edu.status}
+                  </span>
+                </div>
+
+                <div className="border-t border-gray-600 pt-4">
+                  <h4 className="font-semibold text-white mb-2">Key Achievements</h4>
+                  <ul className="space-y-2">
+                    {edu.achievements.map((achievement, i) => (
+                      <li key={i} className="text-gray-300 text-sm flex items-start gap-2">
+                        <div className="w-1.5 h-1.5 bg-cyan-400 rounded-full mt-2 flex-shrink-0" />
+                        <span>{achievement}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Contact CTA */}
+          <div className="text-center">
+            <div className="bg-gray-700 rounded-xl p-8">
+              <h2 className="text-2xl font-bold text-white mb-4">Let's Work Together</h2>
+              <p className="text-gray-300 max-w-xl mx-auto mb-6">
+                I'm always open to discussing new opportunities, collaborations, or just connecting with fellow developers and entrepreneurs.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <a
+                  href="mailto:samuel.tagoe@email.com"
+                  className="px-6 py-3 bg-gradient-to-r from-cyan-500 to-blue-500 text-white rounded-lg font-medium hover:from-cyan-400 hover:to-blue-400 transition-all duration-300 inline-flex items-center justify-center gap-2"
+                >
+                  <ExternalLink className="w-4 h-4" />
+                  Get In Touch
+                </a>
+                <button
+                  onClick={handleDownloadResume}
+                  className="px-6 py-3 border border-gray-600 text-gray-200 rounded-lg font-medium hover:bg-gray-600 transition-all duration-300 inline-flex items-center justify-center gap-2"
+                >
+                  <Download className="w-4 h-4" />
+                  Download Resume
+                </button>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+      </div>
+    </div>
+  );
+}
+
+pages/Wall.tsx
+import { motion, AnimatePresence } from 'framer-motion';
+import { useState, useRef, useEffect } from 'react';
+import {
+  MessageSquare,
+  Send,
+  User,
+  Calendar,
+  Clock,
+  Mail,
+  Github,
+  Linkedin,
+  Instagram,
+  X,
+  ChevronLeft,
+  ChevronRight,
+  Heart,
+  Quote
+} from 'lucide-react';
+import { PortfolioTabs } from '@/components/layout/PortfolioTabs';
+
+interface WallMessage {
+  id: number;
+  name: string;
+  message: string;
+  timestamp: Date;
+  avatar?: string;
+}
+
+const initialMessages: WallMessage[] = [
+  {
+    id: 1,
+    name: 'Alex Thompson',
+    message: 'Really impressive portfolio! Your work on AlgoriX looks amazing. Would love to collaborate sometime.',
+    timestamp: new Date('2024-01-15T10:30:00'),
+  },
+  {
+    id: 2,
+    name: 'Priscilla Asante',
+    message: 'Hey Samuel! Saw your basketball team captain role. We should definitely connect - I run a sports tech startup.',
+    timestamp: new Date('2024-01-14T15:45:00'),
+  },
+  {
+    id: 3,
+    name: 'Kevin Osei',
+    message: 'Your work at SLINT-Tech is inspiring! Keep pushing the boundaries of tech for social good.',
+    timestamp: new Date('2024-01-13T09:15:00'),
+  },
+  {
+    id: 4,
+    name: 'Sarah Mensah',
+    message: 'Just feel like signing some 🔥 This portfolio is absolutely stunning!',
+    timestamp: new Date('2024-01-12T17:20:00'),
+  },
+  {
+    id: 5,
+    name: 'Michael Owusu',
+    message: 'Hello the portfolio is giving major inspiration! Can we collaborate on a project sometime?',
+    timestamp: new Date('2024-01-11T14:15:00'),
+  },
+  {
+    id: 6,
+    name: 'Nana Ama',
+    message: 'Boss Samuel, you do all! Nota one ♪ My gut parked beside the next 🔥 🔥',
+    timestamp: new Date('2024-01-10T11:30:00'),
+  },
+  {
+    id: 7,
+    name: 'David Ampofo',
+    message: 'With a hand reserved by God A\' will propel space app. Lawson 🔥 🔥 🔥',
+    timestamp: new Date('2024-01-09T09:45:00'),
+  },
+  {
+    id: 8,
+    name: 'Esi Coleman',
+    message: 'Proof of you harem "I actually thought I\'d be it..." I nearly like your portfolio but won\'t on your fleas... Franky this is stunning 🔥',
+    timestamp: new Date('2024-01-08T16:20:00'),
+  }
+];
+
+export default function Wall() {
+  const [messages, setMessages] = useState<WallMessage[]>(initialMessages);
+  const [newMessage, setNewMessage] = useState({ name: '', message: '' });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [selectedMessage, setSelectedMessage] = useState<number | null>(null);
+  const messageRefs = useRef<(HTMLDivElement | null)[]>([]);
+
+  const formatDate = (date: Date) => {
+    const now = new Date();
+    const diff = now.getTime() - date.getTime();
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+
+    if (days === 0) return 'Today';
+    if (days === 1) return 'Yesterday';
+    if (days < 7) return `${days} days ago`;
+
+    return date.toLocaleDateString('en-US', {
+      month: 'short',
+      day: 'numeric',
+      year: date.getFullYear() !== now.getFullYear() ? 'numeric' : undefined
+    });
+  };
+
+  const formatTime = (date: Date) => {
+    return date.toLocaleTimeString('en-US', {
+      hour: 'numeric',
+      minute: '2-digit',
+      hour12: true
+    });
+  };
+
+  const getInitials = (name: string) => {
+    return name.split(' ').map(n => n[0]).join('').toUpperCase();
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    if (!newMessage.name.trim() || !newMessage.message.trim()) {
+      alert('Please enter both your name and message.');
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    // Simulate API call
+    await new Promise(resolve => setTimeout(resolve, 1000));
+
+    const message: WallMessage = {
+      id: Date.now(),
+      name: newMessage.name.trim(),
+      message: newMessage.message.trim(),
+      timestamp: new Date(),
+    };
+
+    setMessages(prev => [message, ...prev]);
+    setNewMessage({ name: '', message: '' });
+    setIsSubmitting(false);
+  };
+
+  const openMessageModal = (id: number) => {
+    setSelectedMessage(id);
+    document.body.style.overflow = 'hidden';
+  };
+
+  const closeMessageModal = () => {
+    setSelectedMessage(null);
+    document.body.style.overflow = 'auto';
+  };
+
+  const navigateMessage = (direction: 'prev' | 'next') => {
+    if (selectedMessage === null) return;
+
+    const currentIndex = messages.findIndex(msg => msg.id === selectedMessage);
+    let newIndex;
+
+    if (direction === 'prev') {
+      newIndex = currentIndex === 0 ? messages.length - 1 : currentIndex - 1;
+    } else {
+      newIndex = currentIndex === messages.length - 1 ? 0 : currentIndex + 1;
+    }
+
+    setSelectedMessage(messages[newIndex].id);
+  };
+
+  // Handle keyboard navigation
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (selectedMessage !== null) {
+        if (e.key === 'Escape') closeMessageModal();
+        if (e.key === 'ArrowLeft') navigateMessage('prev');
+        if (e.key === 'ArrowRight') navigateMessage('next');
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selectedMessage]);
+
+  const selectedMessageData = selectedMessage !== null
+    ? messages.find(msg => msg.id === selectedMessage)
+    : null;
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-gray-900 to-black text-white">
+      {/* Navigation */}
+      <PortfolioTabs />
+
+      <div className="px-4 md:px-6 py-8 max-w-6xl mx-auto">
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="text-center mb-8"
+        >
+          <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent mb-4">
+            Sign My Wall
+          </h1>
+          <p className="text-lg text-gray-300 max-w-2xl mx-auto">
+            Leave a message, share your thoughts, or just say hi! So I know you were here.
+          </p>
+          <div className="w-20 h-1 bg-gradient-to-r from-cyan-500 to-blue-500 mx-auto mt-4 rounded-full"></div>
+        </motion.div>
+
+        {/* Compact Message Form - Side by Side Layout */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.1 }}
+          className="bg-gray-800/50 backdrop-blur-sm rounded-2xl p-5 mb-10 border border-gray-700/30 shadow-xl"
+        >
+          <div className="flex flex-col md:flex-row gap-4">
+            {/* Name Input */}
+            <div className="flex-1">
+              <label htmlFor="name" className="block text-sm font-medium text-gray-300 mb-2">
+                Your Name
+              </label>
+              <input
+                id="name"
+                type="text"
+                placeholder="Enter your name"
+                value={newMessage.name}
+                onChange={(e) => setNewMessage(prev => ({ ...prev, name: e.target.value }))}
+                disabled={isSubmitting}
+                className="w-full bg-gray-700/50 border border-gray-600/30 rounded-xl px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all text-sm"
+              />
+            </div>
+
+            {/* Message Input */}
+            <div className="flex-1">
+              <label htmlFor="message" className="block text-sm font-medium text-gray-300 mb-2">
+                Your Message
+              </label>
+              <input
+                id="message"
+                type="text"
+                placeholder="Leave your message here"
+                value={newMessage.message}
+                onChange={(e) => setNewMessage(prev => ({ ...prev, message: e.target.value }))}
+                disabled={isSubmitting}
+                className="w-full bg-gray-700/50 border border-gray-600/30 rounded-xl px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all text-sm"
+              />
+            </div>
+
+            {/* Submit Button */}
+            <div className="flex items-end">
+              <button
+                type="submit"
+                onClick={handleSubmit}
+                disabled={isSubmitting || !newMessage.name.trim() || !newMessage.message.trim()}
+                className="w-full md:w-auto bg-gradient-to-r from-cyan-600 to-blue-600 text-white px-6 py-3 rounded-xl font-medium hover:from-cyan-500 hover:to-blue-500 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/30 text-sm h-[50px]"
+              >
+                <Send className="w-4 h-4" />
+                {isSubmitting ? 'Posting...' : 'Sign'}
+              </button>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Messages Grid */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2 }}
+          className="mb-16"
+        >
+          <div className="flex items-center justify-between mb-6">
+            <h2 className="text-2xl font-bold">
+              Wall Messages <span className="text-cyan-400">({messages.length})</span>
+            </h2>
+            <div className="flex items-center gap-2 text-sm text-gray-400">
+              <Heart className="w-4 h-4 text-red-400" />
+              <span>{messages.length * 3} likes</span>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <AnimatePresence>
+              {messages.map((message, index) => (
+                <motion.div
+                  key={message.id}
+                  ref={el => messageRefs.current[index] = el}
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.9 }}
+                  transition={{ duration: 0.3, delay: index * 0.05 }}
+                  className="bg-gray-800/40 backdrop-blur-sm rounded-xl p-5 border border-gray-700/20 hover:border-cyan-500/30 cursor-pointer transition-all duration-300 hover:shadow-lg hover:shadow-cyan-500/10 group"
+                  onClick={() => openMessageModal(message.id)}
+                >
+                  <div className="flex items-start gap-3 mb-3">
+                    <div className="w-10 h-10 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-full flex items-center justify-center flex-shrink-0 text-white font-semibold text-sm">
+                      {getInitials(message.name)}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <h3 className="font-semibold text-white truncate group-hover:text-cyan-400 transition-colors">
+                        {message.name}
+                      </h3>
+                      <div className="flex items-center gap-2 text-xs text-gray-400 mt-1">
+                        <Calendar className="w-3 h-3" />
+                        <span>{formatDate(message.timestamp)}</span>
+                        <Clock className="w-3 h-3 ml-2" />
+                        <span>{formatTime(message.timestamp)}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <p className="text-gray-300 text-sm line-clamp-3 group-hover:text-gray-200 transition-colors">
+                    {message.message}
+                  </p>
+
+                  <div className="flex items-center justify-between mt-4 pt-3 border-t border-gray-700/30">
+                    <div className="flex items-center gap-1 text-xs text-gray-400">
+                      <Heart className="w-3 h-3" />
+                      <span>{Math.floor(Math.random() * 10) + 1}</span>
+                    </div>
+                    <button className="text-xs text-cyan-400 hover:text-cyan-300 transition-colors">
+                      View full message →
+                    </button>
+                  </div>
+                </motion.div>
+              ))}
+            </AnimatePresence>
+          </div>
+
+          {messages.length === 0 && (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="text-center py-16"
+            >
+              <MessageSquare className="w-16 h-16 text-gray-500 mx-auto mb-4" />
+              <h3 className="text-lg font-semibold text-white mb-2">No messages yet</h3>
+              <p className="text-gray-400">Be the first to leave a message!</p>
+            </motion.div>
+          )}
+        </motion.div>
+
+        {/* Contact Info + Socials */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3 }}
+          className="bg-gray-800/40 backdrop-blur-sm rounded-2xl p-6 md:p-8 text-center border border-gray-700/20"
+        >
+          <h2 className="text-xl font-bold text-white mb-3">Want to connect privately?</h2>
+          <p className="text-gray-300 mb-6 max-w-md mx-auto">
+            Feel free to reach out via email for collaborations, opportunities, or just to chat!
+          </p>
+          <a
+            href="mailto:samueladisi555@gmail.com"
+            className="inline-flex items-center gap-2 bg-gradient-to-r from-cyan-600 to-blue-600 text-white px-6 py-3 rounded-xl font-medium hover:from-cyan-500 hover:to-blue-500 transition-all duration-300 mb-8 shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/30"
+          >
+            <Mail className="w-4 h-4" />
+            Send Email
+          </a>
+
+          {/* Social Links */}
+          <div className="flex justify-center gap-5 pt-6 border-t border-gray-700/30">
+            <a
+              href="https://github.com/JhayCodes"
+              target="_blank"
+              className="p-3 bg-gray-700/50 rounded-xl text-gray-300 hover:text-white hover:bg-cyan-500/10 transition-all duration-300"
+              aria-label="GitHub"
+            >
+              <Github className="w-5 h-5" />
+            </a>
+            <a
+              href="https://linkedin.com/in/samueltagoe"
+              target="_blank"
+              className="p-3 bg-gray-700/50 rounded-xl text-gray-300 hover:text-white hover:bg-blue-500/10 transition-all duration-300"
+              aria-label="LinkedIn"
+            >
+              <Linkedin className="w-5 h-5" />
+            </a>
+            <a
+              href="https://instagram.com"
+              target="_blank"
+              className="p-3 bg-gray-700/50 rounded-xl text-gray-300 hover:text-white hover:bg-pink-500/10 transition-all duration-300"
+              aria-label="Instagram"
+            >
+              <Instagram className="w-5 h-5" />
+            </a>
+          </div>
+        </motion.div>
+      </div>
+
+      {/* Message Modal/Carousel */}
+      <AnimatePresence>
+        {selectedMessage !== null && selectedMessageData && (
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 bg-black/80 backdrop-blur-md z-50"
+              onClick={closeMessageModal}
+            />
+
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.9 }}
+              className="fixed inset-0 flex items-center justify-center z-50 p-4"
+              onClick={closeMessageModal}
+            >
+              <div
+                className="bg-gray-800/95 backdrop-blur-lg rounded-2xl border border-gray-700/30 shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-hidden"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="relative p-6">
+                  <button
+                    onClick={closeMessageModal}
+                    className="absolute top-4 right-4 p-2 rounded-full bg-gray-700/50 hover:bg-gray-700 transition-colors text-gray-300 hover:text-white z-10"
+                    aria-label="Close"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+
+                  <div className="flex items-start gap-4 mb-6">
+                    <div className="w-14 h-14 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-full flex items-center justify-center flex-shrink-0 text-white font-semibold text-lg">
+                      {getInitials(selectedMessageData.name)}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <h3 className="text-xl font-bold text-white mb-1">
+                        {selectedMessageData.name}
+                      </h3>
+                      <div className="flex items-center gap-3 text-sm text-gray-400">
+                        <div className="flex items-center gap-1">
+                          <Calendar className="w-4 h-4" />
+                          <span>{formatDate(selectedMessageData.timestamp)}</span>
+                        </div>
+                        <div className="flex items-center gap-1">
+                          <Clock className="w-4 h-4" />
+                          <span>{formatTime(selectedMessageData.timestamp)}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="relative">
+                    <Quote className="absolute -top-2 -left-2 w-6 h-6 text-cyan-400/30 rotate-180" />
+                    <p className="text-gray-200 text-lg leading-relaxed pl-6">
+                      {selectedMessageData.message}
+                    </p>
+                    <Quote className="absolute -bottom-2 -right-2 w-6 h-6 text-cyan-400/30" />
+                  </div>
+
+                  <div className="flex items-center justify-between mt-8 pt-6 border-t border-gray-700/30">
+                    <div className="flex items-center gap-2 text-gray-400">
+                      <Heart className="w-5 h-5 text-red-400" />
+                      <span>{Math.floor(Math.random() * 10) + 1} likes</span>
+                    </div>
+
+                    <div className="flex items-center gap-3">
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          navigateMessage('prev');
+                        }}
+                        className="p-2 rounded-full bg-gray-700/50 hover:bg-cyan-500/20 transition-colors text-gray-300 hover:text-white"
+                        aria-label="Previous message"
+                      >
+                        <ChevronLeft className="w-5 h-5" />
+                      </button>
+
+                      <span className="text-sm text-gray-400">
+                        {messages.findIndex(msg => msg.id === selectedMessage) + 1} / {messages.length}
+                      </span>
+
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          navigateMessage('next');
+                        }}
+                        className="p-2 rounded-full bg-gray-700/50 hover:bg-cyan-500/20 transition-colors text-gray-300 hover:text-white"
+                        aria-label="Next message"
+                      >
+                        <ChevronRight className="w-5 h-5" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+
+
+Index.css
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Modern Dark Portfolio Design System */
+
+@layer base {
+  :root {
+    /* Dark theme colors */
+    --background: 220 27% 8%;
+    --foreground: 0 0% 95%;
+
+    /* Card & Surface Colors */
+    --card: 220 27% 10%;
+    --card-foreground: 0 0% 95%;
+    --surface: 220 27% 12%;
+    --surface-foreground: 0 0% 95%;
+
+    /* Popover Colors */
+    --popover: 220 27% 10%;
+    --popover-foreground: 0 0% 95%;
+
+    /* Vibrant Accent Colors - Cyan/Blue theme for dark mode */
+    --primary: 189 100% 56%;
+    --primary-foreground: 220 27% 8%;
+    --primary-glow: 189 100% 66%;
+    --primary-muted: 189 100% 15%;
+
+    /* Secondary vibrant accent */
+    --secondary: 200 100% 60%;
+    --secondary-foreground: 220 27% 8%;
+    --secondary-glow: 200 100% 70%;
+    --secondary-muted: 200 100% 15%;
+
+    /* Dark grays */
+    --muted: 220 27% 15%;
+    --muted-foreground: 220 9% 65%;
+    --muted-dark: 220 27% 20%;
+
+    /* Accent variations */
+    --accent: 189 100% 56%;
+    --accent-foreground: 220 27% 8%;
+    --accent-hover: 189 100% 50%;
+
+    /* Status colors for dark theme */
+    --success: 142 76% 46%;
+    --success-foreground: 220 27% 8%;
+    --warning: 38 92% 60%;
+    --warning-foreground: 220 27% 8%;
+    --destructive: 0 84% 70%;
+    --destructive-foreground: 220 27% 8%;
+
+    /* Border and input for dark theme */
+    --border: 220 27% 20%;
+    --input: 220 27% 20%;
+    --ring: 189 100% 56%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
+    --gradient-secondary: linear-gradient(135deg, hsl(var(--secondary)), hsl(var(--secondary-glow)));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
+    --gradient-dark: linear-gradient(180deg, hsl(var(--surface)), hsl(var(--background)));
+
+    /* Shadows for dark theme */
+    --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --shadow-medium: 0 4px 16px rgba(0, 0, 0, 0.4);
+    --shadow-large: 0 8px 32px rgba(0, 0, 0, 0.5);
+    --shadow-glow: 0 0 24px hsla(var(--primary), 0.4);
+    --shadow-glow-secondary: 0 0 24px hsla(var(--secondary), 0.4);
+
+    /* Animations */
+    --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    /* Border radius */
+    --radius: 0.75rem;
+    --radius-sm: 0.5rem;
+    --radius-lg: 1rem;
+
+    /* Sidebar specific for dark theme */
+    --sidebar-background: 220 27% 6%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 189 100% 56%;
+    --sidebar-primary-foreground: 220 27% 8%;
+    --sidebar-accent: 220 27% 15%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 220 27% 20%;
+    --sidebar-ring: 189 100% 56%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-black text-foreground font-sans;
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Custom scrollbar for dark theme */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-gray-800;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-cyan-600/50 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-cyan-500/70;
+  }
+}
+
+@layer components {
+  /* Card variants for dark theme */
+  .card-elevated {
+    @apply bg-gray-800 border border-gray-700 rounded-lg shadow-[var(--shadow-soft)];
+  }
+
+  .card-floating {
+    @apply bg-gray-800 border border-gray-700 rounded-lg shadow-[var(--shadow-medium)];
+  }
+
+  .card-hero {
+    @apply bg-gray-800 border border-gray-700 rounded-xl shadow-[var(--shadow-large)];
+  }
+
+  /* Button gradients */
+  .btn-gradient {
+    @apply bg-gradient-to-r from-cyan-500 to-blue-500 text-white;
+  }
+
+  .btn-gradient-hover {
+    @apply hover:from-cyan-400 hover:to-blue-400;
+  }
+
+  /* Animations */
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  /* Link hover effects for dark theme */
+  .link-underline {
+    @apply relative after:content-[''] after:absolute after:w-full after:scale-x-0 after:h-0.5 after:bottom-0 after:left-0 after:bg-cyan-400 after:origin-bottom-right after:transition-transform after:duration-300 hover:after:scale-x-100 hover:after:origin-bottom-left;
+  }
+
+  /* Navigation active states */
+  .nav-active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: theme('colors.cyan.400');
+  }
+}
+
+@layer utilities {
+  /* Custom animations */
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 20px hsla(var(--primary), 0.4); }
+    50% { box-shadow: 0 0 40px hsla(var(--primary), 0.7); }
+  }
+
+  /* Transition utilities */
+  .transition-fast { transition: var(--transition-fast); }
+  .transition-smooth { transition: var(--transition-smooth); }
+  .transition-bounce { transition: var(--transition-bounce); }
+
+  /* Dark theme utilities */
+  .bg-dark-primary { @apply bg-gray-900; }
+  .bg-dark-secondary { @apply bg-gray-800; }
+  .bg-dark-tertiary { @apply bg-gray-700; }
+
+  .text-dark-primary { @apply text-white; }
+  .text-dark-secondary { @apply text-gray-200; }
+  .text-dark-muted { @apply text-gray-400; }
+}
+
+/* Hide scrollbar but keep scrolling */
+.custom-scrollbar {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+
+App.tsx
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { Toaster } from 'react-hot-toast';
+import { PortfolioLayout } from './components/layout/PortfolioLayout';
+import { About } from './pages/About';
+import Resume from "./pages/Resume";
+import Projects from "./pages/Projects";
+import ProjectDetail from "./pages/ProjectDetail";
+import Blog from "./pages/Blog";
+import Wall from "./pages/Wall";
+import NotFound from "./pages/NotFound";
+
+function App() {
+  return (
+    <Router>
+      <div className="App">
+        <Routes>
+          <Route path="/" element={<PortfolioLayout />}>
+            <Route index element={<About />} />
+            <Route path="resume" element={<Resume />} />
+            <Route path="projects" element={<Projects />} />
+            <Route path="projects/:id" element={<ProjectDetail />} />
+            <Route path="blog" element={<Blog />} />
+            <Route path="wall" element={<Wall />} />
+            <Route path="*" element={<NotFound />} />
+          </Route>
+        </Routes>
+        <Toaster position="top-right" />
+      </div>
+    </Router>
+  );
+}
+
+export default App;
