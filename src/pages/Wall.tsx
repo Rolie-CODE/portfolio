@@ -16,74 +16,29 @@ import {
   Heart,
   Quote
 } from 'lucide-react';
+import { getMessages, createMessage, likeMessage } from '../services/wallService';
 
+// Updated interface to match backend structure
 interface WallMessage {
   id: number;
   name: string;
   message: string;
-  timestamp: Date;
-  avatar?: string;
+  likes: number;
+  createdAt: string;
 }
 
-const initialMessages: WallMessage[] = [
-  {
-    id: 1,
-    name: 'Alex Thompson',
-    message: 'Really impressive portfolio! Your work on AlgoriX looks amazing. Would love to collaborate sometime.',
-    timestamp: new Date('2024-01-15T10:30:00'),
-  },
-  {
-    id: 2,
-    name: 'Priscilla Asante',
-    message: 'Hey Samuel! Saw your basketball team captain role. We should definitely connect - I run a sports tech startup.',
-    timestamp: new Date('2024-01-14T15:45:00'),
-  },
-  {
-    id: 3,
-    name: 'Kevin Osei',
-    message: 'Your work at SLINT-Tech is inspiring! Keep pushing the boundaries of tech for social good.',
-    timestamp: new Date('2024-01-13T09:15:00'),
-  },
-  {
-    id: 4,
-    name: 'Sarah Mensah',
-    message: 'Just feel like signing some 🔥 This portfolio is absolutely stunning!',
-    timestamp: new Date('2024-01-12T17:20:00'),
-  },
-  {
-    id: 5,
-    name: 'Michael Owusu',
-    message: 'Hello the portfolio is giving major inspiration! Can we collaborate on a project sometime?',
-    timestamp: new Date('2024-01-11T14:15:00'),
-  },
-  {
-    id: 6,
-    name: 'Nana Ama',
-    message: 'Boss Samuel, you do all! Nota one ♪ My gut parked beside the next 🔥 🔥',
-    timestamp: new Date('2024-01-10T11:30:00'),
-  },
-  {
-    id: 7,
-    name: 'David Ampofo',
-    message: 'With a hand reserved by God A\' will propel space app. Lawson 🔥 🔥 🔥',
-    timestamp: new Date('2024-01-09T09:45:00'),
-  },
-  {
-    id: 8,
-    name: 'Esi Coleman',
-    message: 'Proof of you harem "I actually thought I\'d be it..." I nearly like your portfolio but won\'t on your fleas... Franky this is stunning 🔥',
-    timestamp: new Date('2024-01-08T16:20:00'),
-  }
-];
-
 export default function Wall() {
-  const [messages, setMessages] = useState<WallMessage[]>(initialMessages);
+  const [messages, setMessages] = useState<WallMessage[]>([]);
   const [newMessage, setNewMessage] = useState({ name: '', message: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [selectedMessage, setSelectedMessage] = useState<number | null>(null);
+  const [likingMessageId, setLikingMessageId] = useState<number | null>(null);
+  const [localLikes, setLocalLikes] = useState<Record<number, boolean>>({});
   const messageRefs = useRef<(HTMLDivElement | null)[]>([]);
 
-  const formatDate = (date: Date) => {
+  // Format date for display
+  const formatDate = (dateString: string) => {
+    const date = new Date(dateString);
     const now = new Date();
     const diff = now.getTime() - date.getTime();
     const days = Math.floor(diff / (1000 * 60 * 60 * 24));
@@ -99,7 +54,9 @@ export default function Wall() {
     });
   };
 
-  const formatTime = (date: Date) => {
+  // Format time for display
+  const formatTime = (dateString: string) => {
+    const date = new Date(dateString);
     return date.toLocaleTimeString('en-US', {
       hour: 'numeric',
       minute: '2-digit',
@@ -107,10 +64,22 @@ export default function Wall() {
     });
   };
 
+  // Get initials from name for avatar
   const getInitials = (name: string) => {
     return name.split(' ').map(n => n[0]).join('').toUpperCase();
   };
 
+  // Fetch messages from API
+  const fetchMessages = async () => {
+    try {
+      const messagesData = await getMessages();
+      setMessages(messagesData);
+    } catch (error) {
+      console.error('Failed to fetch messages:', error);
+    }
+  };
+
+  // Handle form submission
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -121,31 +90,75 @@ export default function Wall() {
 
     setIsSubmitting(true);
 
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1000));
-
-    const message: WallMessage = {
-      id: Date.now(),
-      name: newMessage.name.trim(),
-      message: newMessage.message.trim(),
-      timestamp: new Date(),
-    };
-
-    setMessages(prev => [message, ...prev]);
-    setNewMessage({ name: '', message: '' });
-    setIsSubmitting(false);
+    try {
+      await createMessage(newMessage.name.trim(), newMessage.message.trim());
+      setNewMessage({ name: '', message: '' });
+      // Refresh messages after submitting
+      await fetchMessages();
+    } catch (error) {
+      console.error('Failed to post message:', error);
+      alert('Failed to post message. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
+  // Handle liking a message
+  const handleLike = async (id: number, e: React.MouseEvent) => {
+    e.stopPropagation();
+
+    // Instant local update
+    setMessages(prev =>
+      prev.map(msg =>
+        msg.id === id ? { ...msg, likes: msg.likes + (isLiked(id) ? -1 : 1) } : msg
+      )
+    );
+
+    // Toggle local like state
+    setLocalLikes(prev => ({
+      ...prev,
+      [id]: !prev[id]
+    }));
+
+    setLikingMessageId(id);
+
+    try {
+      await likeMessage(id); // fire & forget
+    } catch (error) {
+      console.error("Failed to like message:", error);
+      // Rollback if failed
+      setMessages(prev =>
+        prev.map(msg =>
+          msg.id === id ? { ...msg, likes: msg.likes + (isLiked(id) ? 1 : -1) } : msg
+        )
+      );
+      setLocalLikes(prev => ({
+        ...prev,
+        [id]: !prev[id]
+      }));
+    } finally {
+      setTimeout(() => setLikingMessageId(null), 1000);
+    }
+  };
+
+  // Check if message is liked
+  const isLiked = (messageId: number) => {
+    return localLikes[messageId] || false;
+  };
+
+  // Open message modal
   const openMessageModal = (id: number) => {
     setSelectedMessage(id);
     document.body.style.overflow = 'hidden';
   };
 
+  // Close message modal
   const closeMessageModal = () => {
     setSelectedMessage(null);
     document.body.style.overflow = 'auto';
   };
 
+  // Navigate between messages in modal
   const navigateMessage = (direction: 'prev' | 'next') => {
     if (selectedMessage === null) return;
 
@@ -175,13 +188,19 @@ export default function Wall() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [selectedMessage]);
 
+  // Fetch messages on component mount
+  useEffect(() => {
+    fetchMessages();
+  }, []);
+
+  // Get the selected message data for the modal
   const selectedMessageData = selectedMessage !== null
     ? messages.find(msg => msg.id === selectedMessage)
     : null;
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-900 to-black text-white">
-      <div className="px-4 md:px-6 py-8 max-w-6xl mx-auto">
+      <div className="px-4 md:px-6 py-8 max-w-7xl mx-auto">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -252,7 +271,7 @@ export default function Wall() {
           </div>
         </motion.div>
 
-        {/* Messages Grid */}
+        {/* Messages Grid - Brick Wall Layout */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -265,52 +284,176 @@ export default function Wall() {
             </h2>
             <div className="flex items-center gap-2 text-sm text-gray-400">
               <Heart className="w-4 h-4 text-red-400" />
-              <span>{messages.length * 3} likes</span>
+              <span>{messages.reduce((total, msg) => total + msg.likes, 0)} likes</span>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {/* Brick Wall Layout */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 masonry-grid">
             <AnimatePresence>
               {messages.map((message, index) => (
                 <motion.div
                   key={message.id}
                   ref={el => messageRefs.current[index] = el}
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
+                  initial={{ opacity: 0, scale: 0.9, y: 20 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.9 }}
-                  transition={{ duration: 0.3, delay: index * 0.05 }}
-                  className="bg-gray-800/40 backdrop-blur-sm rounded-xl p-5 border border-gray-700/20 hover:border-cyan-500/30 cursor-pointer transition-all duration-300 hover:shadow-lg hover:shadow-cyan-500/10 group"
-                  onClick={() => openMessageModal(message.id)}
+                  transition={{
+                    duration: 0.4,
+                    delay: index * 0.05,
+                    type: "spring",
+                    stiffness: 100
+                  }}
+                  className="break-inside-avoid mb-4"
+                  layout
                 >
-                  <div className="flex items-start gap-3 mb-3">
-                    <div className="w-10 h-10 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-full flex items-center justify-center flex-shrink-0 text-white font-semibold text-sm">
-                      {getInitials(message.name)}
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <h3 className="font-semibold text-white truncate group-hover:text-cyan-400 transition-colors">
-                        {message.name}
-                      </h3>
-                      <div className="flex items-center gap-2 text-xs text-gray-400 mt-1">
-                        <Calendar className="w-3 h-3" />
-                        <span>{formatDate(message.timestamp)}</span>
-                        <Clock className="w-3 h-3 ml-2" />
-                        <span>{formatTime(message.timestamp)}</span>
+                  <div
+                    className="bg-gray-800/40 backdrop-blur-sm rounded-xl p-5 border border-gray-700/20 hover:border-cyan-500/30 cursor-pointer transition-all duration-300 hover:shadow-lg hover:shadow-cyan-500/10 group relative overflow-hidden"
+                    // onClick={() => openMessageModal(message.id)}
+                  >
+                    {/* Enhanced Like animation overlay */}
+                    <AnimatePresence>
+                      {likingMessageId === message.id && (
+                        <motion.div
+                          initial={{ scale: 0, opacity: 0 }}
+                          animate={{ scale: 1, opacity: 1 }}
+                          exit={{ scale: 1.5, opacity: 0 }}
+                          transition={{ duration: 0.8, ease: "easeOut" }}
+                          className="absolute inset-0 flex items-center justify-center z-10 pointer-events-none"
+                        >
+                          <motion.div
+                            initial={{ scale: 0, rotate: -15 }}
+                            animate={{
+                              scale: [0, 1.2, 1],
+                              rotate: [-15, 5, 0]
+                            }}
+                            transition={{
+                              duration: 0.6,
+                              times: [0, 0.6, 1]
+                            }}
+                            className="text-red-500"
+                          >
+                            <Heart className="w-16 h-16 fill-current drop-shadow-lg" />
+                          </motion.div>
+
+                          {/* Particle effect */}
+                          {[1, 2, 3, 4, 5].map((i) => (
+                            <motion.div
+                              key={i}
+                              initial={{ scale: 0, opacity: 0, x: 0, y: 0 }}
+                              animate={{
+                                scale: [0, 1, 0],
+                                opacity: [0, 1, 0],
+                                x: Math.cos((i * 72) * Math.PI / 180) * 40,
+                                y: Math.sin((i * 72) * Math.PI / 180) * 40
+                              }}
+                              transition={{
+                                duration: 1.2,
+                                delay: i * 0.1,
+                                ease: "easeOut"
+                              }}
+                              className="absolute"
+                            >
+                              <Heart className="w-4 h-4 text-red-400 fill-current" />
+                            </motion.div>
+                          ))}
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+
+                    <div className="flex items-start gap-3 mb-3">
+                      <div className="w-10 h-10 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-full flex items-center justify-center flex-shrink-0 text-white font-semibold text-sm">
+                        {getInitials(message.name)}
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <h3 className="font-semibold text-white truncate group-hover:text-cyan-400 transition-colors">
+                          @{message.name}
+                        </h3>
+                        <div className="flex items-center gap-2 text-xs text-gray-400 mt-1">
+                          <Calendar className="w-3 h-3" />
+                          <span>{formatDate(message.createdAt)}</span>
+                          <Clock className="w-3 h-3 ml-2" />
+                          <span>{formatTime(message.createdAt)}</span>
+                        </div>
                       </div>
                     </div>
-                  </div>
 
-                  <p className="text-gray-300 text-sm line-clamp-3 group-hover:text-gray-200 transition-colors">
-                    {message.message}
-                  </p>
+                    <p className="text-gray-300 text-sm line-clamp-4 group-hover:text-gray-200 transition-colors leading-relaxed">
+                      {message.message}
+                    </p>
 
-                  <div className="flex items-center justify-between mt-4 pt-3 border-t border-gray-700/30">
-                    <div className="flex items-center gap-1 text-xs text-gray-400">
-                      <Heart className="w-3 h-3" />
-                      <span>{Math.floor(Math.random() * 10) + 1}</span>
+                    <div className="flex items-center justify-between mt-4 pt-3 border-t border-gray-700/30">
+                      <div className="flex items-center gap-2">
+                        <motion.button
+                          whileTap={{ scale: 0.8 }}
+                          onClick={(e) => handleLike(message.id, e)}
+                          className="relative p-1 rounded-full hover:bg-red-500/10 transition-colors group/like"
+                        >
+                          <motion.div
+                            animate={{
+                              scale: likingMessageId === message.id ? [1, 1.4, 1] : 1
+                            }}
+                            transition={{ duration: 0.4 }}
+                          >
+                            <Heart
+                              className={`w-5 h-5 cursor-pointer transition-all duration-300 ${
+                                isLiked(message.id) || message.likes > 0
+                                  ? 'text-red-500 fill-current'
+                                  : 'text-gray-400 group-hover/like:text-red-400'
+                              }`}
+                            />
+                          </motion.div>
+
+                          {/* Enhanced floating hearts animation */}
+                          <AnimatePresence>
+                            {likingMessageId === message.id && (
+                              <>
+                                {[1, 2, 3, 4].map((i) => (
+                                  <motion.div
+                                    key={i}
+                                    initial={{ scale: 0, opacity: 0, y: 0, x: 0 }}
+                                    animate={{
+                                      scale: [0, 1, 0.5],
+                                      opacity: [0, 1, 0],
+                                      y: -50 - (i * 15),
+                                      x: Math.sin(i * 0.8) * 30,
+                                      rotate: Math.random() * 30 - 15
+                                    }}
+                                    exit={{ opacity: 0 }}
+                                    transition={{
+                                      duration: 1.8,
+                                      delay: i * 0.15,
+                                      ease: "easeOut"
+                                    }}
+                                    className="absolute inset-0 flex items-center justify-center pointer-events-none"
+                                  >
+                                    <Heart className="w-3 h-3 text-red-400/80 fill-current" />
+                                  </motion.div>
+                                ))}
+                              </>
+                            )}
+                          </AnimatePresence>
+                        </motion.button>
+                        <motion.span
+                          key={message.likes + (isLiked(message.id) ? 1 : 0)}
+                          initial={{ scale: 1.4, color: "#ef4444" }}
+                          animate={{ scale: 1, color: "#9ca3af" }}
+                          transition={{ duration: 0.3 }}
+                          className="text-sm text-gray-400 min-w-[20px] font-medium"
+                        >
+                          {message.likes + (isLiked(message.id) && !localLikes[message.id] ? 1 : 0)}
+                        </motion.span>
+                      </div>
+                      {/* <button
+                        onClick={(e) => {
+                          e.stopPropagation(); // prevent bubbling
+                          openMessageModal(message.id);
+                        }}
+                        className="text-xs text-cyan-400 hover:text-cyan-300 transition-colors"
+                      >
+                        View full message →
+                      </button> */}
                     </div>
-                    <button className="text-xs text-cyan-400 hover:text-cyan-300 transition-colors">
-                      View full message →
-                    </button>
                   </div>
                 </motion.div>
               ))}
@@ -379,107 +522,15 @@ export default function Wall() {
         </motion.div>
       </div>
 
-      {/* Message Modal/Carousel */}
-      <AnimatePresence>
-        {selectedMessage !== null && selectedMessageData && (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/80 backdrop-blur-md z-50"
-              onClick={closeMessageModal}
-            />
-
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.9 }}
-              className="fixed inset-0 flex items-center justify-center z-50 p-4"
-              onClick={closeMessageModal}
-            >
-              <div
-                className="bg-gray-800/95 backdrop-blur-lg rounded-2xl border border-gray-700/30 shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-hidden"
-                onClick={(e) => e.stopPropagation()}
-              >
-                <div className="relative p-6">
-                  <button
-                    onClick={closeMessageModal}
-                    className="absolute top-4 right-4 p-2 rounded-full bg-gray-700/50 hover:bg-gray-700 transition-colors text-gray-300 hover:text-white z-10"
-                    aria-label="Close"
-                  >
-                    <X className="w-5 h-5" />
-                  </button>
-
-                  <div className="flex items-start gap-4 mb-6">
-                    <div className="w-14 h-14 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-full flex items-center justify-center flex-shrink-0 text-white font-semibold text-lg">
-                      {getInitials(selectedMessageData.name)}
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <h3 className="text-xl font-bold text-white mb-1">
-                        {selectedMessageData.name}
-                      </h3>
-                      <div className="flex items-center gap-3 text-sm text-gray-400">
-                        <div className="flex items-center gap-1">
-                          <Calendar className="w-4 h-4" />
-                          <span>{formatDate(selectedMessageData.timestamp)}</span>
-                        </div>
-                        <div className="flex items-center gap-1">
-                          <Clock className="w-4 h-4" />
-                          <span>{formatTime(selectedMessageData.timestamp)}</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="relative">
-                    <Quote className="absolute -top-2 -left-2 w-6 h-6 text-cyan-400/30 rotate-180" />
-                    <p className="text-gray-200 text-lg leading-relaxed pl-6">
-                      {selectedMessageData.message}
-                    </p>
-                    <Quote className="absolute -bottom-2 -right-2 w-6 h-6 text-cyan-400/30" />
-                  </div>
-
-                  <div className="flex items-center justify-between mt-8 pt-6 border-t border-gray-700/30">
-                    <div className="flex items-center gap-2 text-gray-400">
-                      <Heart className="w-5 h-5 text-red-400" />
-                      <span>{Math.floor(Math.random() * 10) + 1} likes</span>
-                    </div>
-
-                    <div className="flex items-center gap-3">
-                      <button
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          navigateMessage('prev');
-                        }}
-                        className="p-2 rounded-full bg-gray-700/50 hover:bg-cyan-500/20 transition-colors text-gray-300 hover:text-white"
-                        aria-label="Previous message"
-                      >
-                        <ChevronLeft className="w-5 h-5" />
-                      </button>
-
-                      <span className="text-sm text-gray-400">
-                        {messages.findIndex(msg => msg.id === selectedMessage) + 1} / {messages.length}
-                      </span>
-
-                      <button
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          navigateMessage('next');
-                        }}
-                        className="p-2 rounded-full bg-gray-700/50 hover:bg-cyan-500/20 transition-colors text-gray-300 hover:text-white"
-                        aria-label="Next message"
-                      >
-                        <ChevronRight className="w-5 h-5" />
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
+      {/* Add custom CSS for masonry layout */}
+      <style>{`
+        .masonry-grid {
+          grid-template-rows: masonry;
+        }
+        .break-inside-avoid {
+          break-inside: avoid;
+        }
+      `}</style>
     </div>
   );
 }

@@ -1,4 +1,3 @@
-// src/pages/Resume.tsx
 import { motion } from 'framer-motion';
 import { NavLink } from 'react-router-dom';
 import {
@@ -62,7 +61,7 @@ const education = [
     degree: 'Bachelor of Technology in Computer Science',
     location: 'Accra, Ghana',
     period: '2024 - 2027 (Expected)',
-    status: '3rd Year Student',
+    status: '3rd Year',
     achievements: [
       "Dean's List for Academic Excellence",
       'Active member of Computer Science Society',
@@ -74,7 +73,7 @@ const education = [
     degree: 'West African Senior School Certificate Examination (WASSCE)',
     location: 'Accra, Ghana',
     period: '2019 - 2022',
-    status: 'Senior High',
+    status: 'Snr High',
     achievements: [
       'Graduated with in General Arts program',
       'Co-Founder of IT Club',
@@ -82,11 +81,11 @@ const education = [
     ]
   },
   {
-    institution: 'St. Peter’s Junior High School',
+    institution: 'Eden Ridge International School',
     degree: 'Basic Education Certificate Examination (BECE)',
     location: 'Accra, Ghana',
     period: '2016 - 2019',
-    status: 'Junior High',
+    status: 'Jnr High',
     achievements: [
       'Graduated with top marks in Mathematics and ICT',
       'Served as a school prefect',

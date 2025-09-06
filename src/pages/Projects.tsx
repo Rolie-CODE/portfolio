@@ -18,6 +18,10 @@ import {
 } from 'lucide-react';
 import prj1a from "@/assets/prj1.1.png";
 import prj2a from "@/assets/prj2a.png";
+import prj3a from "@/assets/prj3a.png";
+import prj4a from "@/assets/prj4a.png";
+import prj5a from "@/assets/prj5a.png";
+import prj6a from "@/assets/prj6a.png";
 
 
 const navigationItems = [
@@ -34,68 +38,66 @@ const projects = [
     name: 'AlgoriX Landing Page',
     description: 'A sleek, high-performance landing page for AlgoriX, designed to showcase the platform’s algorithmic trading features with real-time analytics, strategy automation, and investor-focused messaging.',
     image: prj2a,
-    technologies: ['React', 'Node.js', 'Python', 'PostgreSQL', 'Docker'],
+    technologies: ['JavaScript'],
     timeline: '6 months',
     status: 'Live',
     languages: ['JavaScript', 'HTML/CSS'],
-    liveUrl: 'https://algorix-platform.demo.com',
-    githubUrl: 'https://github.com/samuel-tagoe/algorix'
+    liveUrl: 'https://algorix.netlify.app/'
   },
   {
     id: 2,
-    name: 'SLINT-Tech Portal',
-    description: 'Non-profit organization management system with volunteer tracking and project coordination features.',
-    image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=250&fit=crop',
-    technologies: ['React', 'Firebase', 'Material-UI', 'Node.js'],
+    name: 'PhoeniX Mall',
+    description: 'E-commerce platform for buying and selling products with real-time inventory management.',
+    image: prj3a,
+    technologies: ['React', 'TypeScript', 'TailWindCSS', 'Fiber(GO)', 'Rust(Salvo)', 'PostgreSQL', 'Redis'],
     timeline: '4 months',
     status: 'Live',
-    languages: ['JavaScript', 'TypeScript'],
-    githubUrl: 'https://github.com/samuel-tagoe/slint-tech-portal'
+    languages: ['TypeScript', 'GoLang', 'Rust'],
+    liveUrl: 'https://phoenix-ecommerce.onrender.com/'
   },
   {
     id: 3,
     name: 'Dr. Ana International Dental Clinic',
     description: 'A professional website for Dr. Ana’s clinic featuring a seamless patient booking system and an intuitive admin dashboard for managing appointments and patient messages efficiently.',
     image: prj1a,
-    technologies: ['ReactJS', 'Flask', 'SQLite', 'TailWindCSS'],
+    technologies: ['ReactJS', 'TailWindCSS', 'Flask', 'SQLite'],
     timeline: '2 weeks',
     status: 'Live',
     languages: ['TypeScript', 'Python'],
-    githubUrl: 'https://github.com/samuel-tagoe/basketball-manager'
+    liveUrl: 'https://phoenix-ecommerce.onrender.com/',
   },
   {
     id: 4,
-    name: 'AI Study Assistant',
-    description: 'Machine learning powered study companion that helps students organize notes and generate quizzes.',
-    image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=400&h=250&fit=crop',
-    technologies: ['Python', 'TensorFlow', 'FastAPI', 'React', 'Redis'],
-    timeline: '5 months',
-    status: 'Built',
-    languages: ['Python', 'TypeScript'],
-    githubUrl: 'https://github.com/samuel-tagoe/ai-study-assistant'
+    name: 'Portfolio Website',
+    description: 'A personal portfolio website showcasing my projects, skills, and experience.',
+    image: prj4a,
+    technologies: ['React', 'TypeScript', 'TailWindCSS', 'Fiber(GO)', 'PostgreSQL'],
+    timeline: '1 month',
+    status: 'Live',
+    languages: ['TypeScript', 'GoLang', 'HTML/CSS'],
+    liveUrl: 'https://jhayonline.dev'
   },
   {
     id: 5,
-    name: 'Ghana Tech Events',
-    description: 'Event discovery platform for tech meetups, conferences, and workshops across Ghana.',
-    image: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=400&h=250&fit=crop',
-    technologies: ['Next.js', 'Prisma', 'PostgreSQL', 'Tailwind CSS'],
-    timeline: '2 months',
-    status: 'Building',
+    name: 'iCAMPUS System',
+    description: 'A comprehensive campus management system for tertiary institutions, colleges and universities.',
+    image: prj5a,
+    technologies: ['React', 'TypeScript', 'TailWindCSS'],
+    timeline: '2 weeks',
+    status: 'Live',
     languages: ['TypeScript'],
-    liveUrl: 'https://ghana-tech-events.demo.com',
-    githubUrl: 'https://github.com/samuel-tagoe/ghana-tech-events'
+    liveUrl: 'https://icampus.netlify.app/applications'
   },
   {
     id: 6,
-    name: 'Speedy',
-    description: 'Cross-platform desktop application for blazingly fast file/folder/application finder.',
-    image: 'https://images.unsplash.com/photo-1518432031352-d6fc5c10da5a?w=400&h=250&fit=crop',
-    technologies: ['Tauri', 'Rust', 'SQlite', 'TailWindCSS', 'Framer-Motion'],
-    timeline: '4 months',
-    status: 'Built',
-    languages: ['Rust', 'TypeScript'],
-    githubUrl: 'https://github.com/samuel-tagoe/system-monitor'
+    name: 'JhayScript Programming Language',
+    description: 'A custom interpreted programming language designed for simplicity and ease of use. Heavily inspired by Python and JavaScript.',
+    image: prj6a,
+    technologies: ['Python'],
+    timeline: '9 months',
+    status: 'Live',
+    languages: ['Python'],
+    liveUrl: 'https://sinofpride-999.github.io/jhayscript.dev/'
   }
 ];
 

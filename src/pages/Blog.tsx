@@ -10,44 +10,49 @@ import {
   Filter
 } from 'lucide-react';
 
+import blog1 from "@/assets/blog1.jpg";
+import blog2 from "@/assets/blog2.jpg";
+import blog3 from "@/assets/blog3.jpg";
+
 const blogPosts = [
   {
     id: 1,
-    title: 'Building AlgoriX: Lessons from Creating a Trading Platform',
+    title: 'AI Taking Over Software Engineering Roles',
     excerpt:
-      'A deep dive into the technical challenges and solutions encountered while building our algorithmic trading platform from the ground up.',
-    date: '2024-01-20',
-    readTime: '8 min read',
-    tags: ['Startup', 'FinTech', 'Node.js', 'Real-time'],
+      'Exploring whether artificial intelligence will replace developers or become their most powerful collaborator in the near future.',
+    date: '2024-05-15',
+    readTime: '5 min read',
+    tags: ['Tech Analysis'],
     author: 'Samuel Tagoe',
-    image:
-      'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=400&h=250&fit=crop'
+    image: blog1,
+    link: 'https://www.linkedin.com/posts/samuel-tagoe-9116472b4_ai-computerscience-softwareengineering-activity-7211456417084387328-YqBn?utm_source=share&utm_medium=member_android'
   },
   {
     id: 2,
-    title: 'The Tech Startup Scene in Ghana: Opportunities and Challenges',
+    title: 'Top 10 Programming Languages in 2024',
     excerpt:
-      'Exploring the growing tech ecosystem in Ghana, the opportunities for young entrepreneurs, and the unique challenges we face in the African market.',
-    date: '2024-01-15',
-    readTime: '6 min read',
-    tags: ['Ghana', 'Startup Ecosystem', 'Africa Tech'],
+      'Discover the most in-demand programming languages this year and why they dominate the tech industry landscape.',
+    date: '2024-04-28',
+    readTime: '7 min read',
+    tags: ['Programming'],
     author: 'Samuel Tagoe',
-    image:
-      'https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?w=400&h=250&fit=crop'
+    image: blog2,
+    link: 'https://www.facebook.com/share/p/CTpNxCZdBry5AKge/?mibextid=oFDknk'
   },
   {
     id: 3,
-    title: 'Full-Stack Development with React and Node.js: Best Practices',
+    title: 'YouTube Professors Who Taught Me Coding',
     excerpt:
-      'Technical insights and best practices learned from building multiple web applications using the React and Node.js ecosystem.',
-    date: '2024-01-10',
-    readTime: '12 min read',
-    tags: ['React', 'Node.js', 'Web Development'],
+      'Sharing the best YouTube educators that helped me master programming concepts and build real-world projects.',
+    date: '2024-03-10',
+    readTime: '3 min read',
+    tags: ['Learning'],
     author: 'Samuel Tagoe',
-    image:
-      'https://images.unsplash.com/photo-1627398242454-45a1465c2479?w=400&h=250&fit=crop'
+    image: blog3,
+    link: 'https://vm.tiktok.com/ZMrMBsh3t/'
   }
 ];
+
 
 export default function Blog() {
   const [searchTerm, setSearchTerm] = useState('');

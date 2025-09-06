@@ -1,4 +1,3 @@
-// src/components/layout/PortfolioNavbar.tsx
 import { NavLink } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -57,25 +56,25 @@ const socialLinks = [
   {
     name: 'GitHub',
     icon: Github,
-    url: 'https://github.com/samuel-tagoe',
+    url: 'https://github.com/SinofPride-999',
     color: 'hover:text-white hover:bg-gray-700'
   },
   {
     name: 'LinkedIn',
     icon: Linkedin,
-    url: 'https://linkedin.com/in/samuel-tagoe',
+    url: 'https://www.linkedin.com/authwall?trkInfo=AQHurHjDLMBR0wAAAZkWotBoMVyKuKL7MdlhJWSGOnDb3mua5HmaCtAaLDNk-sGLw1blwMnpMacNF48IIypT-zVG9IJ-GO97gMFr9YGgKTUKxA0bAMW7_0lTYshnA2qijK155ao=&original_referer=https://samueltagoe.netlify.app/&sessionRedirect=https%3A%2F%2Fwww.linkedin.com%2Fin%2Fsamuel-tagoe-9116472b4%2F',
     color: 'hover:text-blue-400 hover:bg-blue-900/20'
   },
   {
     name: 'WhatsApp',
     icon: MessageCircle,
-    url: 'https://wa.me/233123456789',
+    url: 'https://wa.me/233540237212',
     color: 'hover:text-green-400 hover:bg-green-900/20'
   },
   {
     name: 'Instagram',
     icon: Instagram,
-    url: 'https://instagram.com/samuel_tagoe',
+    url: 'https://www.instagram.com/jhay_the.programmer/',
     color: 'hover:text-pink-400 hover:bg-pink-900/20'
   }
 ];
@@ -173,11 +172,11 @@ export function PortfolioNavbar() {
                 />
                 <div className="absolute inset-0 bg-cyan-400/0 rounded-lg group-hover:bg-cyan-400/20 transition-colors duration-300" />
               </div>
-              <div className="hidden sm:block">
+              <div>
                 <span className="font-bold text-lg text-white group-hover:text-cyan-400 transition-colors duration-300 block">
                   Samuel Tagoe
                 </span>
-                <span className="text-sm text-gray-300 group-hover:text-cyan-300 transition-colors duration-300">
+                <span className="text-sm text-cyan-400 group-hover:text-cyan-300 transition-colors duration-300">
                   Software Engineer
                 </span>
               </div>

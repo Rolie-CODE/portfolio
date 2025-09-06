@@ -27,234 +27,213 @@ import prj1a from "@/assets/prj1.1.png";
 import prj1b from "@/assets/prj1.2.png";
 import prj1c from "@/assets/prj1.3.png";
 import prj1d from "@/assets/prj1.4.png";
+
 import prj2a from "@/assets/prj2a.png";
 import prj2b from "@/assets/prj2b.png";
 import prj2c from "@/assets/prj2c.png";
 import prj2d from "@/assets/prj2d.png";
 
+import prj3a from "@/assets/prj3a.png";
+import prj3b from "@/assets/prj3b.png";
+import prj3c from "@/assets/prj3c.png";
+import prj3d from "@/assets/prj3d.png";
+
+import prj4a from "@/assets/prj4a.png";
+
+import prj5a from "@/assets/prj5a.png";
+import prj5b from "@/assets/prj5b.png";
+import prj5c from "@/assets/prj5c.png";
+import prj5d from "@/assets/prj5d.png";
+
+import prj6a from "@/assets/prj6a.png";
+import prj6b from "@/assets/prj6b.png";
+import prj6c from "@/assets/prj6c.png";
+import prj6d from "@/assets/prj6d.png";
+
 // Extended project data with detailed information
 const projectsData = {
   '1': {
     id: 1,
-    name: 'AlgoriX Platform',
-    description: 'A comprehensive algorithmic trading platform with real-time data analysis and automated trading strategies.',
-    detailedDescription: `AlgoriX is a cutting-edge algorithmic trading platform designed to democratize access to sophisticated trading strategies. Built from the ground up with scalability and performance in mind, it serves both retail and institutional traders with professional-grade tools.
-
-The platform features real-time market data processing, advanced charting capabilities, strategy backtesting, and automated execution systems. Our proprietary algorithms analyze market patterns and execute trades based on predefined criteria, helping users maximize their trading potential while minimizing risk.`,
-    images: [
-      prj2a,
-      prj2b,
-      prj2c,
-      prj2d
-    ],
-    technologies: ['React', 'TypeScript', 'Node.js', 'Python', 'PostgreSQL', 'Redis', 'Docker', 'AWS'],
+    name: 'AlgoriX Landing Page',
+    description: 'A sleek, high-performance landing page for AlgoriX, designed to showcase the platform’s algorithmic trading features with real-time analytics, strategy automation, and investor-focused messaging.',
+    detailedDescription: `The AlgoriX Landing Page showcases the company's cutting-edge trading platform, emphasizing usability, speed, and investor engagement. Built for performance and scalability, it highlights features, strategies, and analytics in a clean, responsive layout.`,
+    images: [prj2a, prj2b, prj2c, prj2d],
+    technologies: ['JavaScript'],
     timeline: '6 months',
     status: 'Live',
-    languages: ['TypeScript', 'Python'],
-    liveUrl: 'https://algorix-platform.demo.com',
-    githubUrl: 'https://github.com/samuel-tagoe/algorix',
-    teamSize: '6 developers',
+    languages: ['JavaScript', 'HTML/CSS'],
+    liveUrl: 'https://algorix.netlify.app/',
+    githubUrl: 'https://github.com/samuel-tagoe/algorix-landing',
+    teamSize: '2 developers',
     challenges: [
-      'Real-time data processing with sub-millisecond latency requirements',
-      'Handling high-frequency trading algorithms with precision',
-      'Implementing robust security measures for financial data',
-      'Scaling infrastructure to handle thousands of concurrent users'
+      'Ensuring responsive design across multiple devices',
+      'Optimizing load time for high-performance UX',
+      'Highlighting complex trading features clearly'
     ],
     solutions: [
-      'Implemented event-driven architecture with Node.js streams',
-      'Used Redis for high-speed caching and WebSocket for real-time updates',
-      'Applied comprehensive encryption and multi-factor authentication',
-      'Deployed on AWS with auto-scaling groups and load balancers'
+      'Used lightweight React components and optimized assets',
+      'Implemented clean, modular CSS for consistent styling',
+      'Designed intuitive navigation and feature sections'
     ],
     features: [
-      'Real-time market data streaming',
-      'Advanced charting and technical analysis',
-      'Strategy backtesting engine',
-      'Automated trade execution',
-      'Risk management tools',
-      'Portfolio analytics dashboard'
+      'Interactive feature sections',
+      'Real-time stats display',
+      'Investor-focused messaging',
+      'Responsive mobile and desktop layouts'
     ]
   },
   '2': {
     id: 2,
-    name: 'SLINT-Tech Portal',
-    description: 'Non-profit organization management system with volunteer tracking and project coordination features.',
-    detailedDescription: `SLINT-Tech Portal is a comprehensive management system designed specifically for non-profit organizations. It streamlines volunteer coordination, project management, and donor tracking in a single, intuitive platform.
-
-The system features automated volunteer matching based on skills and availability, real-time project progress tracking, and integrated communication tools that keep all stakeholders connected and informed.`,
-    images: [
-      'https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&h=500&fit=crop',
-      'https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?w=800&h=500&fit=crop'
-    ],
-    technologies: ['React', 'Firebase', 'Material-UI', 'Node.js'],
+    name: 'PhoeniX Mall',
+    description: 'E-commerce platform for buying and selling products with real-time inventory management.',
+    detailedDescription: `PhoeniX Mall is a full-stack e-commerce platform featuring real-time inventory updates, product management, and seamless buyer-seller interactions. It’s designed for scalability and performance, supporting high-traffic user activity and secure transactions.`,
+    images: [prj3a, prj3b, prj3c, prj3d],
+    technologies: ['React', 'TypeScript', 'TailWindCSS', 'Fiber(GO)', 'Rust(Salvo)', 'PostgreSQL', 'Redis'],
     timeline: '4 months',
-    status: 'Built',
-    languages: ['JavaScript', 'TypeScript'],
-    githubUrl: 'https://github.com/samuel-tagoe/slint-tech-portal',
-    teamSize: '3 developers',
+    status: 'Live',
+    languages: ['TypeScript', 'GoLang', 'Rust'],
+    liveUrl: 'https://phoenix-ecommerce.onrender.com/',
+    githubUrl: 'https://github.com/samuel-tagoe/phoenix-mall',
+    teamSize: '5 developers',
     challenges: [
-      'Creating an intuitive UI for non-technical users',
-      'Managing real-time updates across multiple user roles',
-      'Ensuring data security for sensitive volunteer information'
+      'Implementing real-time inventory tracking',
+      'Handling concurrency with multiple sellers',
+      'Ensuring smooth checkout and payment flow'
     ],
     solutions: [
-      'Designed user-centric interface with extensive user testing',
-      'Implemented Firebase real-time database for instant updates',
-      'Built role-based access control with comprehensive permissions'
+      'Used Redis for caching inventory data',
+      'Implemented Fiber (Go) for high-performance backend',
+      'Designed robust Rust services for critical operations'
     ],
     features: [
-      'Volunteer management dashboard',
-      'Project tracking and coordination',
-      'Real-time messaging system',
-      'Donation tracking and reporting',
-      'Automated email notifications',
-      'Mobile-responsive design'
+      'Real-time inventory updates',
+      'Product browsing and search',
+      'Secure checkout',
+      'User accounts and order history'
     ]
   },
   '3': {
     id: 3,
     name: 'Dr. Ana International Dental Clinic',
     description: 'A professional website for Dr. Ana’s clinic featuring a seamless patient booking system and an intuitive admin dashboard for managing appointments and patient messages efficiently.',
-    detailedDescription: `This project delivers a polished digital presence for Dr. Ana’s dental clinic. The platform focuses on improving patient experience by providing a simple appointment booking flow and a clean, mobile-first interface.
-
-  The admin dashboard empowers clinic staff to manage schedules, respond to inquiries, and track patient interactions in real-time. The lightweight tech stack ensures quick load times and smooth usability across all devices.`,
-    images: [
-      prj1a,
-      prj1b,
-      prj1c,
-      prj1d
-    ],
-    technologies: ['ReactJS', 'Flask', 'SQLite', 'TailwindCSS'],
+    detailedDescription: `This project delivers a polished digital presence for Dr. Ana’s dental clinic, improving patient experience with a simple appointment booking flow and a clean, responsive interface. The admin dashboard allows staff to manage schedules, respond to inquiries, and track patient interactions.`,
+    images: [prj1a, prj1b, prj1c, prj1d],
+    technologies: ['ReactJS', 'TailWindCSS', 'Flask', 'SQLite'],
     timeline: '2 weeks',
     status: 'Live',
     languages: ['TypeScript', 'Python'],
-    githubUrl: 'https://github.com/samuel-tagoe/basketball-manager',
+    liveUrl: 'https://phoenix-ecommerce.onrender.com/',
+    githubUrl: 'https://github.com/samuel-tagoe/dr-ana-clinic',
     teamSize: '2 developers',
     challenges: [
-      'Implementing a booking system that syncs with clinic availability',
-      'Designing a minimal UI suitable for both patients and staff',
-      'Managing real-time communication between patients and admins'
+      'Synchronizing appointment booking with availability',
+      'Designing a minimal, patient-friendly UI',
+      'Managing secure real-time communication'
     ],
     solutions: [
-      'Built a custom scheduling component integrated with SQLite',
-      'Used TailwindCSS to deliver a clean and responsive interface',
-      'Integrated Flask backend for secure form handling and messaging'
+      'Built custom scheduling component with SQLite integration',
+      'Applied TailwindCSS for responsive and clean UI',
+      'Integrated Flask backend for secure messaging'
     ],
     features: [
       'Online appointment booking',
-      'Responsive, mobile-first UI',
-      'Admin dashboard for managing appointments',
-      'Secure patient messaging system'
+      'Responsive mobile-first UI',
+      'Admin dashboard',
+      'Secure patient messaging'
     ]
   },
-
   '4': {
     id: 4,
-    name: 'AI Study Assistant',
-    description: 'Machine learning powered study companion that helps students organize notes and generate quizzes.',
-    detailedDescription: `AI Study Assistant is designed to boost learning productivity by combining machine learning with study workflows. The app allows students to upload notes or documents, which are then processed into summaries, flashcards, and quizzes.
-
-  Natural language models help generate relevant questions and explanations, while the FastAPI backend ensures low-latency data handling. This tool provides a personalized learning experience for students preparing for exams.`,
-    images: [
-      'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&h=500&fit=crop',
-      'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&h=500&fit=crop'
-    ],
-    technologies: ['Python', 'TensorFlow', 'FastAPI', 'React', 'Redis'],
-    timeline: '5 months',
-    status: 'Built',
-    languages: ['Python', 'TypeScript'],
-    githubUrl: 'https://github.com/samuel-tagoe/ai-study-assistant',
-    teamSize: '3 developers',
-    challenges: [
-      'Processing unstructured text into meaningful study material',
-      'Ensuring quiz generation maintains accuracy and relevance',
-      'Managing performance with large student datasets'
-    ],
-    solutions: [
-      'Leveraged NLP models to summarize notes and extract key points',
-      'Used TensorFlow to generate structured quiz questions',
-      'Cached results in Redis for faster repeated queries'
-    ],
-    features: [
-      'Automatic note summarization',
-      'Flashcard and quiz generation',
-      'Personalized study recommendations',
-      'Clean UI for managing subjects and topics'
-    ]
-  },
-
-  '5': {
-    id: 5,
-    name: 'Ghana Tech Events',
-    description: 'Event discovery platform for tech meetups, conferences, and workshops across Ghana.',
-    detailedDescription: `Ghana Tech Events connects developers, entrepreneurs, and tech enthusiasts by centralizing upcoming events in the local ecosystem.
-
-  Users can filter events by city, category, or date, and organizers can list their events through a streamlined submission process. The platform is optimized for performance and mobile-first access, ensuring wide accessibility.`,
-    images: [
-      'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&h=500&fit=crop',
-      'https://images.unsplash.com/photo-1531058020387-3be344556be6?w=800&h=500&fit=crop'
-    ],
-    technologies: ['Next.js', 'Prisma', 'PostgreSQL', 'TailwindCSS'],
-    timeline: '2 months',
-    status: 'Building',
-    languages: ['TypeScript'],
-    liveUrl: 'https://ghana-tech-events.demo.com',
-    githubUrl: 'https://github.com/samuel-tagoe/ghana-tech-events',
-    teamSize: '2 developers',
-    challenges: [
-      'Aggregating event data from multiple sources',
-      'Creating user-friendly filtering for large datasets',
-      'Designing a submission flow that minimizes spam'
-    ],
-    solutions: [
-      'Implemented Prisma for efficient data queries',
-      'Built dynamic filtering with Next.js SSR for performance',
-      'Added admin moderation for new event submissions'
-    ],
-    features: [
-      'Event search and filtering',
-      'Organizer submission portal',
-      'Responsive, mobile-first design',
-      'Bookmark and reminder functionality (in progress)'
-    ]
-  },
-
-  '6': {
-    id: 6,
-    name: 'Speedy',
-    description: 'Cross-platform desktop application for blazingly fast file/folder/application finder.',
-    detailedDescription: `Speedy is a lightweight desktop app designed for power users who need rapid access to files, folders, and applications. Built with Tauri and Rust, it provides near-instant search results while maintaining minimal resource usage.
-
-  The interface is sleek and unobtrusive, designed to integrate seamlessly into daily workflows.`,
-    images: [
-      'https://images.unsplash.com/photo-1518432031352-d6fc5c10da5a?w=800&h=500&fit=crop',
-      'https://images.unsplash.com/photo-1581091012184-5c4c8a0f4f5c?w=800&h=500&fit=crop'
-    ],
-    technologies: ['Tauri', 'Rust', 'SQLite', 'TailwindCSS', 'Framer Motion'],
-    timeline: '4 months',
-    status: 'Built',
-    languages: ['Rust', 'TypeScript'],
-    githubUrl: 'https://github.com/samuel-tagoe/system-monitor',
+    name: 'Portfolio Website',
+    description: 'A personal portfolio website showcasing my projects, skills, and experience.',
+    detailedDescription: `This portfolio website highlights projects, skills, and professional experience, designed to be fast, responsive, and visually engaging. It’s intended as both a personal showcase and a platform to demonstrate front-end and back-end skills.`,
+    images: [prj4a],
+    technologies: ['React', 'TypeScript', 'TailWindCSS', 'Fiber(GO)', 'PostgreSQL'],
+    timeline: '1 month',
+    status: 'Live',
+    languages: ['TypeScript', 'GoLang', 'HTML/CSS'],
+    liveUrl: 'https://jhayonline.dev',
+    githubUrl: 'https://github.com/samuel-tagoe/portfolio',
     teamSize: '1 developer',
     challenges: [
-      'Optimizing file search performance across OS platforms',
-      'Ensuring low memory usage despite indexing large directories',
-      'Creating a smooth, responsive UI for desktop users'
+      'Designing a visually appealing layout',
+      'Highlighting projects effectively',
+      'Optimizing performance for faster load'
     ],
     solutions: [
-      'Used Rust for high-performance file system operations',
-      'Implemented SQLite for lightweight indexing',
-      'Applied Framer Motion for polished UI animations'
+      'Used modular React components',
+      'Implemented TailwindCSS for styling',
+      'Optimized images and scripts for speed'
     ],
     features: [
-      'Instant file and folder search',
-      'Cross-platform compatibility (Windows, macOS, Linux)',
-      'Minimal system resource usage',
-      'Keyboard-first navigation'
+      'Project showcase',
+      'Skills and experience sections',
+      'Responsive design',
+      'Fast navigation and clean UI'
+    ]
+  },
+  '5': {
+    id: 5,
+    name: 'iCAMPUS System',
+    description: 'A comprehensive campus management system for tertiary institutions, colleges and universities.',
+    detailedDescription: `iCAMPUS System is a platform for managing student records, course registration, timetables, and administrative tasks. The system streamlines academic processes while improving accessibility and user experience for both students and staff.`,
+    images: [prj5a, prj5b, prj5c, prj5d],
+    technologies: ['React', 'TypeScript', 'TailWindCSS'],
+    timeline: '2 weeks',
+    status: 'Live',
+    languages: ['TypeScript'],
+    liveUrl: 'https://icampus.netlify.app/applications',
+    githubUrl: 'https://github.com/samuel-tagoe/icampus',
+    teamSize: '3 developers',
+    challenges: [
+      'Managing course registrations efficiently',
+      'Providing real-time timetable updates',
+      'Securing sensitive student data'
+    ],
+    solutions: [
+      'Built dynamic registration forms',
+      'Implemented real-time timetable sync',
+      'Used TypeScript for type safety and security'
+    ],
+    features: [
+      'Student registration and profiles',
+      'Course registration system',
+      'Timetable management',
+      'Admin dashboard'
+    ]
+  },
+  '6': {
+    id: 6,
+    name: 'JhayScript Programming Language',
+    description: 'A custom interpreted programming language designed for simplicity and ease of use. Heavily inspired by Python and JavaScript.',
+    detailedDescription: `JhayScript is an interpreted programming language designed to be simple, readable, and beginner-friendly. It borrows syntax and concepts from Python and JavaScript, making it accessible for developers familiar with either language.`,
+    images: [prj6a, prj6b, prj6c, prj6d],
+    technologies: ['Python'],
+    timeline: '9 months',
+    status: 'Live',
+    languages: ['Python'],
+    liveUrl: 'https://sinofpride-999.github.io/jhayscript.dev/',
+    githubUrl: 'https://github.com/samuel-tagoe/jhayscript',
+    teamSize: '1 developer',
+    challenges: [
+      'Designing a simple but functional syntax',
+      'Building an interpreter to parse and execute code',
+      'Ensuring compatibility with Python-like features'
+    ],
+    solutions: [
+      'Implemented a tokenizer and parser in Python',
+      'Built a simple virtual machine to run code',
+      'Added error handling and helpful debug messages'
+    ],
+    features: [
+      'Python-inspired syntax',
+      'Basic arithmetic and control flow',
+      'Variable and function declarations',
+      'Lightweight interpreter'
     ]
   }
-
 };
+
 
 const statusColors = {
   'Live': 'bg-green-600 text-white',

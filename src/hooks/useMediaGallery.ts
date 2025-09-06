@@ -1,43 +1,23 @@
-// src/hooks/useMediaGallery.ts
 import { useState, useRef, useEffect } from 'react';
 
-// Define your media items with type and context
+import me from "@/assets/me.jpg";
+import me2 from "@/assets/me2.jpg";
+import me3 from "@/assets/me3.jpg";
+import me4 from "@/assets/me4.jpg";
+import me5 from "@/assets/me5.jpg";
+import vid1 from "@/assets/bballvid1.mp4";
+import vid2 from "@/assets/bballvid2.mp4";
+import vid3 from "@/assets/bballvid3.mp4";
+
 export const mediaItems = [
-  {
-    type: 'image',
-    src: "/src/assets/me.jpg",
-    title: 'Profile Portrait',
-    description: 'Professional headshot for portfolio and networking.',
-    context: 'This photo was taken during a professional photoshoot for my portfolio. I believe in presenting myself professionally in all aspects of my career.'
-  },
-  {
-    type: 'image',
-    src: "/src/assets/me2.jpg",
-    title: 'Tech Conference',
-    description: 'Speaking at Ghana Tech Summit 2024.',
-    context: 'I was invited to speak about algorithmic trading platforms at the Ghana Tech Summit. It was an incredible experience sharing knowledge with other developers and entrepreneurs.'
-  },
-  {
-    type: 'image',
-    src: "/src/assets/me3.jpg",
-    title: 'Coding Session',
-    description: 'Deep in code at my development station.',
-    context: 'This captures my daily work environment where I build innovative solutions. Clean code and focused work are my priorities.'
-  },
-  {
-    type: 'image',
-    src: "/src/assets/me4.jpg",
-    title: 'Team Collaboration',
-    description: 'Working with my development team.',
-    context: 'Collaboration is key to successful projects. I enjoy working with talented developers to create amazing products.'
-  },
-  {
-    type: 'image',
-    src: "/src/assets/me5.jpg",
-    title: 'Basketball Practice',
-    description: 'Training session with the team.',
-    context: 'Basketball teaches discipline, teamwork, and perseverance - skills that I apply to my software development career.'
-  }
+  { type: 'image', src: me },
+  { type: 'image', src: me2 },
+  { type: 'image', src: me3 },
+  { type: 'image', src: me4 },
+  { type: 'image', src: me5 },
+  { type: 'video', src: vid1 },
+  { type: 'video', src: vid2 },
+  { type: 'video', src: vid3 }
 ];
 
 export const useMediaGallery = () => {

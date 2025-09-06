@@ -1,6 +1,5 @@
-// src/components/layout/PortfolioDesktopTabs.tsx
 import { NavLink, useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import {
   User,
   FileText,
@@ -24,8 +23,9 @@ export function PortfolioDesktopTabs() {
     <nav className="fixed right-6 top-1/2 -translate-y-1/2 z-40 hidden md:block">
       <div className="flex flex-col items-end gap-2 p-3 bg-gray-900/80 backdrop-blur-xl rounded-2xl shadow-2xl shadow-black/50 border border-gray-700/30">
         {navigationItems.map((item) => {
-          const isActive = location.pathname === item.path ||
-                          (item.path === '/' && location.pathname === '/');
+          const isActive =
+            location.pathname === item.path ||
+            (item.path === '/' && location.pathname === '/');
 
           return (
             <NavLink
@@ -33,39 +33,40 @@ export function PortfolioDesktopTabs() {
               to={item.path}
               className="relative flex items-center justify-end group transition-all duration-300"
             >
-              {/* Text label that appears on hover */}
+              {/* Hover label */}
               <motion.span
                 initial={{ opacity: 0, x: 10 }}
-                animate={{ opacity: 0, x: 10 }}
+                animate={{}}
                 whileHover={{ opacity: 1, x: 0 }}
-                className={`text-sm font-medium absolute right-full mr-3 whitespace-nowrap ${
+                transition={{ duration: 0.2 }}
+                className={`text-sm font-medium absolute right-full mr-3 whitespace-nowrap opacity-0 group-hover:opacity-100 ${
                   isActive ? 'text-cyan-400' : 'text-gray-300'
                 }`}
               >
                 {item.name}
               </motion.span>
 
-              {/* Icon container with active indicator */}
+              {/* Icon container */}
               <div className="relative">
-                {/* Active indicator - accent color background */}
-                <AnimatePresence>
-                  {isActive && (
-                    <motion.div
-                      initial={{ scale: 0, opacity: 0 }}
-                      animate={{ scale: 1, opacity: 1 }}
-                      exit={{ scale: 0, opacity: 0 }}
-                      transition={{ type: "spring", stiffness: 500, damping: 30 }}
-                      className="absolute inset-0 bg-cyan-400 rounded-xl"
-                    />
-                  )}
-                </AnimatePresence>
+                {/* Active indicator */}
+                {isActive && (
+                  <motion.div
+                    initial={{ scale: 0, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    exit={{ scale: 0, opacity: 0 }}
+                    transition={{ type: 'spring', stiffness: 500, damping: 30 }}
+                    className="absolute inset-0 bg-cyan-400 rounded-xl"
+                  />
+                )}
 
-                {/* Icon with appropriate coloring */}
-                <div className={`p-3 rounded-xl relative z-10 transition-all duration-300 ${
-                  isActive
-                    ? 'text-white'
-                    : 'text-gray-400 group-hover:text-white group-hover:bg-gray-700/50'
-                }`}>
+                {/* Icon */}
+                <div
+                  className={`p-3 rounded-xl relative z-10 transition-all duration-300 ${
+                    isActive
+                      ? 'text-white'
+                      : 'text-gray-400 group-hover:text-white group-hover:bg-gray-700/50'
+                  }`}
+                >
                   <item.icon className="w-5 h-5" />
                 </div>
               </div>
