@@ -50,10 +50,10 @@ const projects = [
     name: 'PhoeniX Mall',
     description: 'E-commerce platform for buying and selling products with real-time inventory management.',
     image: prj3a,
-    technologies: ['React', 'TypeScript', 'TailWindCSS', 'Fiber(GO)', 'Rust(Salvo)', 'PostgreSQL', 'Redis'],
+    technologies: ['React', 'TypeScript', 'TailWindCSS', 'Rust(Salvo)', 'PostgreSQL', 'Redis'],
     timeline: '4 months',
     status: 'Live',
-    languages: ['TypeScript', 'GoLang', 'Rust'],
+    languages: ['TypeScript', 'Rust'],
     liveUrl: 'https://phoenix-ecommerce.onrender.com/'
   },
   {
@@ -61,10 +61,10 @@ const projects = [
     name: 'Dr. Ana International Dental Clinic',
     description: 'A professional website for Dr. Ana’s clinic featuring a seamless patient booking system and an intuitive admin dashboard for managing appointments and patient messages efficiently.',
     image: prj1a,
-    technologies: ['ReactJS', 'TailWindCSS', 'Flask', 'SQLite'],
+    technologies: ['ReactJS', 'TailWindCSS', 'AdonisJS', 'PostgreSQL'],
     timeline: '2 weeks',
     status: 'Live',
-    languages: ['TypeScript', 'Python'],
+    languages: ['TypeScript'],
     liveUrl: 'https://phoenix-ecommerce.onrender.com/',
   },
   {
@@ -108,7 +108,7 @@ const projects = [
     technologies: ['React', 'TailWindCSS', 'TypeScript', 'DenoJS'],
     timeline: '9 months',
     status: 'Live',
-    languages: ['JavaScript'],
+    languages: ['TypeScript'],
     liveUrl: 'https://slinttech.org'
   }
 ];
