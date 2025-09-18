@@ -389,7 +389,7 @@ export default function Resume() {
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <a
-                  href="mailto:samuel.tagoe@email.com"
+                  href="mailto:jhaycodes999@gmail.com"
                   className="px-6 py-3 bg-gradient-to-r from-cyan-500 to-blue-500 text-white rounded-lg font-medium hover:from-cyan-400 hover:to-blue-400 transition-all duration-300 inline-flex items-center justify-center gap-2"
                 >
                   <ExternalLink className="w-4 h-4" />
