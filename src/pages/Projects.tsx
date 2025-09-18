@@ -22,6 +22,7 @@ import prj3a from "@/assets/prj3a.png";
 import prj4a from "@/assets/prj4a.png";
 import prj5a from "@/assets/prj5a.png";
 import prj6a from "@/assets/prj6a.png";
+import prj7a from "@/assets/prj7a.png";
 
 
 const navigationItems = [
@@ -91,13 +92,24 @@ const projects = [
   {
     id: 6,
     name: 'JhayScript Programming Language',
-    description: 'A custom interpreted programming language designed for simplicity and ease of use. Heavily inspired by Python and JavaScript.',
+    description: 'A custom interpreted programming language designed for simplicity and ease of use. Heavily inspired by BASIC, Python and JavaScript.',
     image: prj6a,
     technologies: ['Python'],
     timeline: '9 months',
     status: 'Live',
     languages: ['Python'],
     liveUrl: 'https://sinofpride-999.github.io/jhayscript.dev/'
+  },
+  {
+    id: 7,
+    name: 'SLINT TECH',
+    description: 'I collaborated with the Lead Senior Software Engineer @SLINTTECH to build this landing page where I worked on both the FrontEnd and BackEnd.',
+    image: prj7a,
+    technologies: ['React', 'TailWindCSS', 'TypeScript', 'DenoJS'],
+    timeline: '9 months',
+    status: 'Live',
+    languages: ['JavaScript'],
+    liveUrl: 'https://slinttech.org'
   }
 ];
 

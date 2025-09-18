@@ -63,9 +63,9 @@ const education = [
     period: '2024 - 2027 (Expected)',
     status: '3rd Year',
     achievements: [
-      "Dean's List for Academic Excellence",
+      "Was personally appointed by the HOD of Computer Science to re-build the iCAMPUS system",
       'Active member of Computer Science Society',
-      'Participant in multiple hackathons and coding competitions'
+      'Participant in a 2024 Web3 hackathon'
     ]
   },
   {
@@ -75,9 +75,9 @@ const education = [
     period: '2019 - 2022',
     status: 'Snr High',
     achievements: [
-      'Graduated with in General Arts program',
+      'Graduated with a 3 year study in General Arts program',
       'Co-Founder of IT Club',
-      'Captain and represented school in annual basketbal competitions'
+      'Represented and captained my school in the 2022 annual basketbal competitions'
     ]
   },
   {
@@ -87,14 +87,27 @@ const education = [
     period: '2016 - 2019',
     status: 'Jnr High',
     achievements: [
-      'Graduated with top marks in Mathematics and ICT',
-      'Served as a school prefect',
-      'Participated in inter-school games competitions'
+      'Honoured as the best performing student in Mathematics, ICT and English Language.',
+      'Served as a School Protocol Prefect for a year',
+      'Participated in inter-school games competitions (Soccer)'
     ]
   }
 ];
 
 const experience = [
+  {
+    title: 'Software Engineer & Executive Board Member',
+    company: 'SLINT-Tech',
+    type: 'Non-Profit Org.',
+    location: 'Accra, Ghana',
+    period: 'January 2025 - Present',
+    description: 'Contributing to technology initiatives for social impact and community development.',
+    achievements: [
+      'Co-developed official landing page website to allows users to register for mentorship programs',
+      'Led workshops on web development for 200+ students',
+      'Mentored intern developers in modern web technologies'
+    ]
+  },
   {
     title: 'Founder & CEO',
     company: 'AlgoriX',
@@ -103,36 +116,20 @@ const experience = [
     period: '2024 - Present',
     description: 'Leading a innovative tech startup focused on algorithmic solutions and automated trading platforms.',
     achievements: [
-      'Built and launched comprehensive trading platform serving 500+ users',
-      'Secured initial funding and established strategic partnerships',
+      'Solo built the official landing page of AlgoriX',
+      'Oversea and manage the affairs of AlgoriX',
       'Led development team of 6 engineers across full-stack development',
-      'Implemented ML algorithms for predictive analytics and automated strategies'
-    ]
-  },
-  {
-    title: 'Software Engineer & Executive Board Member',
-    company: 'SLINT-Tech',
-    type: 'Non-Profit Org.',
-    location: 'Accra, Ghana',
-    period: '2025 - Present',
-    description: 'Contributing to technology initiatives for social impact and community development.',
-    achievements: [
-      'Developed volunteer management system reducing coordination time by 60%',
-      'Led workshops on web development for 200+ students',
-      'Architected donation tracking platform processing $50K+ in contributions',
-      'Mentored intern developers in modern web technologies'
     ]
   },
   {
     title: 'Team Captain',
-    company: 'ATU Basketball Team',
+    company: 'MSSBC AFRICA SHOOTING STARS',
     type: 'Sports Leadership',
     location: 'Accra, Ghana',
-    period: '2022 - Present',
-    description: 'Leading university basketball team with focus on strategy, team coordination, and performance optimization.',
+    period: '2023 - Present',
+    description: 'Leading an international basketball team with focus on strategy, team coordination, and performance optimization.',
     achievements: [
       'Led team to regional championship finals',
-      'Implemented data-driven performance tracking system',
       'Improved team coordination and communication strategies',
       'Organized training schedules and team building activities'
     ]
@@ -169,17 +166,16 @@ const skills = [
       { name: "AdonisJS", icon: SiAdonisjs, color: "text-purple-500" },
       { name: "Laravel", icon: SiLaravel, color: "text-red-500" },
       { name: "Flask", icon: SiFlask, color: "text-gray-300" },
-      { name: "Django", icon: SiDjango, color: "text-green-600" },
-      { name: "Salvo (Rust)", icon: SalvoIcon, color: "text-orange-500" },
-      { name: "Fiber (Go)", icon: FiberIcon, color: "text-green-500" },
-      { name: "Spring Boot", icon: SiSpringboot, color: "text-green-500" },
+      // { name: "Django", icon: SiDjango, color: "text-green-600" },
+      // { name: "Salvo (Rust)", icon: SalvoIcon, color: "text-orange-500" },
+      // { name: "Fiber (Go)", icon: FiberIcon, color: "text-green-500" },
     ],
   },
   {
     category: "Databases",
     items: [
       { name: "PostgreSQL", icon: SiPostgresql, color: "text-blue-500" },
-      { name: "SQLite", icon: SQLiteIcon, color: "text-gray-400" },
+      // { name: "SQLite", icon: SQLiteIcon, color: "text-gray-400" },
       { name: "MongoDB", icon: SiMongodb, color: "text-green-500" },
       { name: "MySQL", icon: SiMysql, color: "text-blue-400" },
       { name: "Redis", icon: SiRedis, color: "text-red-500" },
@@ -278,18 +274,22 @@ export default function Resume() {
             <div className="space-y-6">
               {experience.map((exp, index) => (
                 <div key={index} className="relative">
+                  {/* vertical timeline line — hidden on mobile */}
                   {index < experience.length - 1 && (
-                    <div className="absolute left-6 top-16 w-0.5 h-20 bg-gradient-to-b from-cyan-500 to-blue-500 opacity-30" />
+                    <div
+                      className="absolute left-6 top-16 w-px h-20 bg-gradient-to-b from-cyan-500 to-blue-500 opacity-30 hidden sm:block"
+                      aria-hidden="true"
+                    />
                   )}
 
-                  <div className="bg-gray-700 rounded-xl p-6 hover:bg-gray-650 transition-all duration-300">
-                    <div className="flex items-start gap-4">
+                  <div className="bg-gray-700 rounded-xl p-4 sm:p-6 hover:bg-gray-650 transition-all duration-300">
+                    <div className="flex flex-col sm:flex-row items-start gap-4">
                       <div className="w-12 h-12 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-lg flex items-center justify-center flex-shrink-0">
                         <Briefcase className="w-6 h-6 text-white" />
                       </div>
 
                       <div className="flex-1 space-y-3">
-                        <div className="flex items-start justify-between">
+                        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
                           <div>
                             <h3 className="text-xl font-semibold text-white">{exp.title}</h3>
                             <p className="text-cyan-400 font-medium">{exp.company}</p>
@@ -304,7 +304,8 @@ export default function Resume() {
                               </div>
                             </div>
                           </div>
-                          <span className="px-3 py-1 bg-gray-600 text-gray-200 rounded-full text-sm">
+
+                          <span className="px-1.5 sm:px-3 py-0.5 sm:py-1 bg-gray-600 text-gray-200 rounded-full text-[10px] sm:text-sm text-center w-fit whitespace-nowrap">
                             {exp.type}
                           </span>
                         </div>
@@ -332,6 +333,7 @@ export default function Resume() {
             </div>
           </div>
 
+
           {/* Education */}
           <div className="space-y-6">
             <div className="flex items-center gap-3 mb-6">
@@ -343,7 +345,7 @@ export default function Resume() {
 
             {education.map((edu, index) => (
               <div key={index} className="bg-gray-700 rounded-xl p-6">
-                <div className="flex items-start justify-between mb-4">
+                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-4">
                   <div className="space-y-2">
                     <h3 className="text-xl font-semibold text-white">{edu.degree}</h3>
                     <p className="text-cyan-400 font-medium">{edu.institution}</p>
@@ -358,7 +360,7 @@ export default function Resume() {
                       </div>
                     </div>
                   </div>
-                  <span className="px-3 py-1 bg-cyan-600 text-white rounded-full text-sm">
+                  <span className="px-1.5 sm:px-3 py-0.5 sm:py-1 bg-cyan-600 text-white rounded-full text-[10px] sm:text-sm text-center w-fit whitespace-nowrap">
                     {edu.status}
                   </span>
                 </div>

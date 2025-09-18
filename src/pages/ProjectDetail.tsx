@@ -50,6 +50,10 @@ import prj6b from "@/assets/prj6b.png";
 import prj6c from "@/assets/prj6c.png";
 import prj6d from "@/assets/prj6d.png";
 
+import prj7a from "@/assets/prj7a.png";
+import prj7b from "@/assets/prj7b.png";
+import prj7c from "@/assets/prj7c.png";
+
 // Extended project data with detailed information
 const projectsData = {
   '1': {
@@ -230,6 +234,39 @@ const projectsData = {
       'Basic arithmetic and control flow',
       'Variable and function declarations',
       'Lightweight interpreter'
+    ]
+  },
+  '7': {
+    id: 7,
+    name: 'SLINT TECH',
+    description: 'I collaborated with the Lead Senior Software Engineer @SLINTTECH to build this landing page where I worked on both the FrontEnd and BackEnd.',
+    detailedDescription: `The SLINT TECH landing page was a collaborative project where I worked alongside the Lead Senior Software Engineer.
+    I was responsible for contributions on both the frontend and backend, ensuring smooth integration of UI components,
+    serverless APIs, and backend services. The goal was to create a fast, modern, and visually appealing landing page
+    that reflects the company’s tech vision.`,
+    images: [prj7a], // add more images if you have them
+    technologies: ['React', 'TailWindCSS', 'TypeScript', 'DenoJS', 'Supabase', 'Serverless Functions'],
+    timeline: '9 months',
+    status: 'Live',
+    languages: ['JavaScript', 'TypeScript'],
+    liveUrl: 'https://slinttech.org',
+    githubUrl: '', // add if you want to link the repo
+    teamSize: '2 developers',
+    challenges: [
+      'Collaborating on both frontend and backend in a small team',
+      'Ensuring fast performance and responsive design',
+      'Integrating Supabase backend with DenoJS serverless functions'
+    ],
+    solutions: [
+      'Used React + TailwindCSS to quickly build and style reusable UI components',
+      'Deployed backend logic as DenoJS serverless functions for scalability',
+      'Leveraged Supabase for authentication and backend services'
+    ],
+    features: [
+      'Modern, responsive landing page design',
+      'Serverless backend powered by DenoJS and Supabase',
+      'Reusable and scalable UI components',
+      'Fast load times and optimized performance'
     ]
   }
 };
