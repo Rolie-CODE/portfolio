@@ -100,7 +100,7 @@ const experience = [
     company: 'SLINT-Tech',
     type: 'Non-Profit Org.',
     location: 'Accra, Ghana',
-    period: 'January 2025 - Present',
+    period: 'Jan 2025 - Present',
     description: 'Contributing to technology initiatives for social impact and community development.',
     achievements: [
       'Co-developed official landing page website to allows users to register for mentorship programs',
@@ -197,8 +197,8 @@ const skills = [
 export default function Resume() {
   const handleDownloadResume = () => {
     const link = document.createElement('a');
-    link.href = '/samuel-tagoe-resume.pdf';
-    link.download = 'Samuel_Tagoe_Resume.pdf';
+    link.href = '/SamuelTagoeProfessionalCV.pdf';
+    link.download = 'Samuel_Tagoe_Professional_CV.pdf';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
