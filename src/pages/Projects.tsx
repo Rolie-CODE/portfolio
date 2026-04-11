@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { NavLink, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 import {
   User,
@@ -12,37 +12,28 @@ import {
   Clock,
   Code,
   Eye,
-  Filter,
   Search
 } from 'lucide-react';
 import prj1a from "@/assets/prj1.1.png";
-import prj2a from "@/assets/prj2a.png";
 import prj3a from "@/assets/prj3a.png";
 import prj4a from "@/assets/prj4a.png";
 import prj5a from "@/assets/prj5a.png";
 import prj6a from "@/assets/prj6a.png";
 import prj7a from "@/assets/prj7a.png";
-
-
-const navigationItems = [
-  { name: 'About', path: '/', icon: User },
-  { name: 'Resume', path: '/resume', icon: FileText },
-  { name: 'Projects', path: '/projects', icon: FolderOpen },
-  { name: 'Blog', path: '/blog', icon: PenTool },
-  { name: 'Wall', path: '/wall', icon: MessageSquare }
-];
+import luxid from "@/assets/luxid.png"
 
 const projects = [
   {
     id: 1,
-    name: 'AlgoriX Landing Page',
-    description: 'A sleek, high-performance landing page for AlgoriX, designed to showcase the platform’s algorithmic trading features with real-time analytics, strategy automation, and investor-focused messaging.',
-    image: prj2a,
-    technologies: ['JavaScript'],
-    timeline: '6 months',
+    name: 'Luxid',
+    description: 'Build high-performant full-stack web applications with the AVE architecture. Modern PHP made beautiful with Nova Component, Rocket ORM, and Juice CLI.',
+    image: luxid,
+    technologies: ['PHP'],
+    timeline: '11 months',
     status: 'Live',
-    languages: ['JavaScript', 'HTML/CSS'],
-    liveUrl: 'https://algorix.netlify.app/'
+    languages: ['PHP'],
+    liveUrl: 'https://luxid.dev',
+    githubUrl: 'https://github.com/LuxidDev'
   },
   {
     id: 2,

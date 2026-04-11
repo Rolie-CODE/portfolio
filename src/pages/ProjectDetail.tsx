@@ -14,8 +14,6 @@ import {
   ChevronLeft,
   ChevronRight,
   X,
-  Clock,
-  MapPin
 } from 'lucide-react';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -28,10 +26,7 @@ import prj1b from "@/assets/prj1.2.png";
 import prj1c from "@/assets/prj1.3.png";
 import prj1d from "@/assets/prj1.4.png";
 
-import prj2a from "@/assets/prj2a.png";
-import prj2b from "@/assets/prj2b.png";
-import prj2c from "@/assets/prj2c.png";
-import prj2d from "@/assets/prj2d.png";
+import luxid from "@/assets/luxid.png";
 
 import prj3a from "@/assets/prj3a.png";
 import prj3b from "@/assets/prj3b.png";
@@ -51,28 +46,25 @@ import prj6c from "@/assets/prj6c.png";
 import prj6d from "@/assets/prj6d.png";
 
 import prj7a from "@/assets/prj7a.png";
-import prj7b from "@/assets/prj7b.png";
-import prj7c from "@/assets/prj7c.png";
 
-// Extended project data with detailed information
 const projectsData = {
   '1': {
     id: 1,
-    name: 'AlgoriX Landing Page',
-    description: 'A sleek, high-performance landing page for AlgoriX, designed to showcase the platform’s algorithmic trading features with real-time analytics, strategy automation, and investor-focused messaging.',
-    detailedDescription: `The AlgoriX Landing Page showcases the company's cutting-edge trading platform, emphasizing usability, speed, and investor engagement. Built for performance and scalability, it highlights features, strategies, and analytics in a clean, responsive layout.`,
-    images: [prj2a, prj2b, prj2c, prj2d],
-    technologies: ['JavaScript'],
-    timeline: '6 months',
+    name: 'Luxid',
+    description: 'Build high-performant full-stack web applications with the AVE architecture. Modern PHP made beautiful with Nova Component, Rocket ORM, and Juice CLI.',
+    detailedDescription: `Luxid was created as a lightweight and simpler micro-version of an MVC framework for PHP, designed to offer a clean, modern, and easy-to-use foundation for building web applications.`,
+    images: [luxid],
+    technologies: ['PHP'],
+    timeline: '11 months',
     status: 'Live',
-    languages: ['JavaScript', 'HTML/CSS'],
-    liveUrl: 'https://algorix.netlify.app/',
-    githubUrl: 'https://github.com/samuel-tagoe/algorix-landing',
+    languages: ['PHP'],
+    liveUrl: 'https://luxid.dev',
+    githubUrl: 'https://github.com/LuxidDev',
     teamSize: '2 developers',
     challenges: [
-      'Ensuring responsive design across multiple devices',
-      'Optimizing load time for high-performance UX',
-      'Highlighting complex trading features clearly'
+      'Improving DX.',
+      'Optimization for performance.',
+      'Building the Rocket ORM.'
     ],
     solutions: [
       'Used lightweight React components and optimized assets',
@@ -80,10 +72,9 @@ const projectsData = {
       'Designed intuitive navigation and feature sections'
     ],
     features: [
-      'Interactive feature sections',
-      'Real-time stats display',
-      'Investor-focused messaging',
-      'Responsive mobile and desktop layouts'
+      'Nova the reactive frontend component system for Luxid.',
+      'Rocket the simple to use ORM built for Luxid.',
+      'Juice CLI an interective CLI tool for code generation and managing database migrations.',
     ]
   },
   '2': {
@@ -447,9 +438,8 @@ export default function ProjectDetail() {
                 key={index}
                 src={image}
                 alt={`${project.name} thumbnail ${index + 1}`}
-                className={`w-16 h-16 sm:w-20 sm:h-20 object-cover rounded-lg border-2 cursor-pointer flex-shrink-0 transition-all duration-200 ${
-                  index === currentImageIndex ? 'border-cyan-400' : 'border-gray-600 hover:border-cyan-400/50'
-                }`}
+                className={`w-16 h-16 sm:w-20 sm:h-20 object-cover rounded-lg border-2 cursor-pointer flex-shrink-0 transition-all duration-200 ${index === currentImageIndex ? 'border-cyan-400' : 'border-gray-600 hover:border-cyan-400/50'
+                  }`}
                 onClick={() => setCurrentImageIndex(index)}
               />
             ))}
