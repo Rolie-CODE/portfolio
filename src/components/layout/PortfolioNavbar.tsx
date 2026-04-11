@@ -21,7 +21,7 @@ import {
 } from 'lucide-react';
 import { useState, useRef, useEffect } from 'react';
 import profileImg from "@/assets/me.jpg";
-import { useMediaGallery, mediaItems } from '@/hooks/useMediaGallery';
+import { useMediaGallery } from '@/hooks/useMediaGallery';
 import { MediaGallery } from '@/components/MediaGallery';
 
 const navigationItems = [
@@ -354,7 +354,7 @@ export function PortfolioNavbar() {
                 {/* Get in Touch Button */}
                 <div className="mt-4 relative z-10">
                   <a
-                    href="mailto:samuel.tagoe@email.com"
+                    href="mailto:jhay@luxid.dev"
                     className="w-full bg-gradient-to-r from-cyan-600 to-blue-600 text-white px-4 py-3 rounded-xl text-sm font-medium hover:from-cyan-500 hover:to-blue-500 transition-all duration-300 flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/30"
                     onClick={handleCloseSidebar}
                   >
