@@ -1,8 +1,7 @@
 import { WallMessage } from './types';
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000/api';
 
-// Helper function to handle fetch errors
 const handleResponse = async (response: Response) => {
   if (!response.ok) {
     const errorText = await response.text();
@@ -10,6 +9,20 @@ const handleResponse = async (response: Response) => {
     throw new Error(`Server returned ${response.status}: ${response.statusText}`);
   }
   return response.json();
+};
+
+const transformToCamelCase = (data: any): WallMessage => {
+  return {
+    id: data.id,
+    name: data.name,
+    message: data.message,
+    likes: data.likes,
+    createdAt: data.created_at,
+  };
+};
+
+const transformArrayToCamelCase = (data: any[]): WallMessage[] => {
+  return data.map(item => transformToCamelCase(item));
 };
 
 export const getMessages = async (): Promise<WallMessage[]> => {
@@ -20,7 +33,9 @@ export const getMessages = async (): Promise<WallMessage[]> => {
         'Content-Type': 'application/json',
       },
     });
-    return await handleResponse(response);
+    const data = await handleResponse(response);
+
+    return transformArrayToCamelCase(data);
   } catch (error) {
     console.error('Failed to fetch messages:', error);
     throw error;
@@ -36,7 +51,9 @@ export const createMessage = async (name: string, message: string): Promise<Wall
       },
       body: JSON.stringify({ name, message }),
     });
-    return await handleResponse(response);
+    const data = await handleResponse(response);
+
+    return transformToCamelCase(data);
   } catch (error) {
     console.error('Failed to create message:', error);
     throw error;
@@ -51,7 +68,9 @@ export const likeMessage = async (id: number): Promise<WallMessage> => {
         'Content-Type': 'application/json',
       },
     });
-    return await handleResponse(response);
+    const data = await handleResponse(response);
+
+    return transformToCamelCase(data);
   } catch (error) {
     console.error('Failed to like message:', error);
     throw error;

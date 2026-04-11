@@ -4,5 +4,5 @@ export interface WallMessage {
   message: string;
   likes: number;
   createdAt: string;
-  timestamp?: Date;
 }
+

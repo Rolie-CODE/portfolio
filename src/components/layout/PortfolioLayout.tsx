@@ -1,4 +1,3 @@
-// src/components/layout/PortfolioLayout.tsx
 import { Outlet } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { PortfolioSidebar } from './PortfolioSidebar';

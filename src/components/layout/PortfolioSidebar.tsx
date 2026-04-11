@@ -10,7 +10,7 @@ import {
   Monitor,
   Server,
   Terminal,
-  Sparkles
+  Joystick
 } from 'lucide-react';
 import profileImg from "@/assets/me.jpg";
 import { useMediaGallery } from '@/hooks/useMediaGallery';
@@ -20,7 +20,7 @@ const socialLinks = [
   {
     name: 'GitHub',
     icon: Github,
-    url: 'https://github.com/SinofPride-999',
+    url: 'https://github.com/jhayonline',
     color: 'hover:text-white hover:bg-gray-700'
   },
   {
@@ -47,14 +47,14 @@ const contactInfo = [
   {
     icon: Mail,
     label: 'EMAIL',
-    value: 'jhaycodes999@email.com',
-    href: 'mailto:jhaycodes999@email.com'
+    value: 'jhay@luxid.dev',
+    href: 'mailto:jhay@luxid.dev'
   },
   {
     icon: Phone,
     label: 'PHONE',
-    value: '+233 54 023 7212',
-    href: 'tel:+233540237212'
+    value: '+233 53 242 3078',
+    href: 'tel:+233532423078'
   },
   {
     icon: MapPin,
@@ -66,7 +66,8 @@ const contactInfo = [
 const skills = [
   { name: 'Frontend', icon: Monitor, level: 90 },
   { name: 'Backend', icon: Server, level: 85 },
-  { name: 'Systems Programming', icon: Terminal, level: 75 }
+  { name: 'Systems Programming', icon: Terminal, level: 75 },
+  { name: 'Game Development', icon: Joystick, level: 50 }
 ];
 
 export function PortfolioSidebar() {

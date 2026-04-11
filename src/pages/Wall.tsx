@@ -1,24 +1,18 @@
 import { motion, AnimatePresence } from 'framer-motion';
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useCallback } from 'react';
 import {
   MessageSquare,
   Send,
-  User,
   Calendar,
   Clock,
   Mail,
   Github,
   Linkedin,
   Instagram,
-  X,
-  ChevronLeft,
-  ChevronRight,
   Heart,
-  Quote
 } from 'lucide-react';
 import { getMessages, createMessage, likeMessage } from '../services/wallService';
 
-// Updated interface to match backend structure
 interface WallMessage {
   id: number;
   name: string;
@@ -34,11 +28,18 @@ export default function Wall() {
   const [selectedMessage, setSelectedMessage] = useState<number | null>(null);
   const [likingMessageId, setLikingMessageId] = useState<number | null>(null);
   const [localLikes, setLocalLikes] = useState<Record<number, boolean>>({});
+  const [loading, setLoading] = useState(true);
   const messageRefs = useRef<(HTMLDivElement | null)[]>([]);
 
-  // Format date for display
   const formatDate = (dateString: string) => {
+    if (!dateString) return 'Invalid date';
+
     const date = new Date(dateString);
+    if (isNaN(date.getTime())) {
+      console.error('Invalid date string:', dateString);
+      return 'Invalid date';
+    }
+
     const now = new Date();
     const diff = now.getTime() - date.getTime();
     const days = Math.floor(diff / (1000 * 60 * 60 * 24));
@@ -54,9 +55,12 @@ export default function Wall() {
     });
   };
 
-  // Format time for display
   const formatTime = (dateString: string) => {
+    if (!dateString) return '';
+
     const date = new Date(dateString);
+    if (isNaN(date.getTime())) return '';
+
     return date.toLocaleTimeString('en-US', {
       hour: 'numeric',
       minute: '2-digit',
@@ -64,22 +68,22 @@ export default function Wall() {
     });
   };
 
-  // Get initials from name for avatar
   const getInitials = (name: string) => {
-    return name.split(' ').map(n => n[0]).join('').toUpperCase();
+    return name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
   };
 
-  // Fetch messages from API
-  const fetchMessages = async () => {
+  const fetchMessages = useCallback(async () => {
     try {
+      setLoading(true);
       const messagesData = await getMessages();
+
       setMessages(messagesData);
     } catch (error) {
-      console.error('Failed to fetch messages:', error);
+    } finally {
+      setLoading(false);
     }
-  };
+  }, []);
 
-  // Handle form submission
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -93,7 +97,6 @@ export default function Wall() {
     try {
       await createMessage(newMessage.name.trim(), newMessage.message.trim());
       setNewMessage({ name: '', message: '' });
-      // Refresh messages after submitting
       await fetchMessages();
     } catch (error) {
       console.error('Failed to post message:', error);
@@ -103,18 +106,17 @@ export default function Wall() {
     }
   };
 
-  // Handle liking a message
   const handleLike = async (id: number, e: React.MouseEvent) => {
     e.stopPropagation();
 
-    // Instant local update
+    const isCurrentlyLiked = localLikes[id] || false;
+
     setMessages(prev =>
       prev.map(msg =>
-        msg.id === id ? { ...msg, likes: msg.likes + (isLiked(id) ? -1 : 1) } : msg
+        msg.id === id ? { ...msg, likes: msg.likes + (isCurrentlyLiked ? -1 : 1) } : msg
       )
     );
 
-    // Toggle local like state
     setLocalLikes(prev => ({
       ...prev,
       [id]: !prev[id]
@@ -123,13 +125,13 @@ export default function Wall() {
     setLikingMessageId(id);
 
     try {
-      await likeMessage(id); // fire & forget
+      await likeMessage(id);
     } catch (error) {
       console.error("Failed to like message:", error);
       // Rollback if failed
       setMessages(prev =>
         prev.map(msg =>
-          msg.id === id ? { ...msg, likes: msg.likes + (isLiked(id) ? 1 : -1) } : msg
+          msg.id === id ? { ...msg, likes: msg.likes + (isCurrentlyLiked ? 1 : -1) } : msg
         )
       );
       setLocalLikes(prev => ({
@@ -141,62 +143,15 @@ export default function Wall() {
     }
   };
 
-  // Check if message is liked
   const isLiked = (messageId: number) => {
     return localLikes[messageId] || false;
   };
 
-  // Open message modal
-  const openMessageModal = (id: number) => {
-    setSelectedMessage(id);
-    document.body.style.overflow = 'hidden';
-  };
-
-  // Close message modal
-  const closeMessageModal = () => {
-    setSelectedMessage(null);
-    document.body.style.overflow = 'auto';
-  };
-
-  // Navigate between messages in modal
-  const navigateMessage = (direction: 'prev' | 'next') => {
-    if (selectedMessage === null) return;
-
-    const currentIndex = messages.findIndex(msg => msg.id === selectedMessage);
-    let newIndex;
-
-    if (direction === 'prev') {
-      newIndex = currentIndex === 0 ? messages.length - 1 : currentIndex - 1;
-    } else {
-      newIndex = currentIndex === messages.length - 1 ? 0 : currentIndex + 1;
-    }
-
-    setSelectedMessage(messages[newIndex].id);
-  };
-
-  // Handle keyboard navigation
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (selectedMessage !== null) {
-        if (e.key === 'Escape') closeMessageModal();
-        if (e.key === 'ArrowLeft') navigateMessage('prev');
-        if (e.key === 'ArrowRight') navigateMessage('next');
-      }
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [selectedMessage]);
-
-  // Fetch messages on component mount
   useEffect(() => {
     fetchMessages();
-  }, []);
+  }, [fetchMessages]);
 
-  // Get the selected message data for the modal
-  const selectedMessageData = selectedMessage !== null
-    ? messages.find(msg => msg.id === selectedMessage)
-    : null;
+  const totalLikes = messages.reduce((total, msg) => total + msg.likes, 0);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-900 to-black text-white">
@@ -217,10 +172,11 @@ export default function Wall() {
         </motion.div>
 
         {/* Compact Message Form - Side by Side Layout */}
-        <motion.div
+        <motion.form
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
+          onSubmit={handleSubmit}
           className="bg-gray-800/50 backdrop-blur-sm rounded-2xl p-5 mb-10 border border-gray-700/30 shadow-xl"
         >
           <div className="flex flex-col md:flex-row gap-4">
@@ -260,7 +216,6 @@ export default function Wall() {
             <div className="flex items-end">
               <button
                 type="submit"
-                onClick={handleSubmit}
                 disabled={isSubmitting || !newMessage.name.trim() || !newMessage.message.trim()}
                 className="w-full md:w-auto bg-gradient-to-r from-cyan-600 to-blue-600 text-white px-6 py-3 rounded-xl font-medium hover:from-cyan-500 hover:to-blue-500 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/30 text-sm h-[50px]"
               >
@@ -269,7 +224,7 @@ export default function Wall() {
               </button>
             </div>
           </div>
-        </motion.div>
+        </motion.form>
 
         {/* Messages Grid - Brick Wall Layout */}
         <motion.div
@@ -284,183 +239,16 @@ export default function Wall() {
             </h2>
             <div className="flex items-center gap-2 text-sm text-gray-400">
               <Heart className="w-4 h-4 text-red-400" />
-              <span>{messages.reduce((total, msg) => total + msg.likes, 0)} likes</span>
+              <span>{totalLikes} likes</span>
             </div>
           </div>
 
           {/* Brick Wall Layout */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 masonry-grid">
-            <AnimatePresence>
-              {messages.map((message, index) => (
-                <motion.div
-                  key={message.id}
-                  ref={el => messageRefs.current[index] = el}
-                  initial={{ opacity: 0, scale: 0.9, y: 20 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.9 }}
-                  transition={{
-                    duration: 0.4,
-                    delay: index * 0.05,
-                    type: "spring",
-                    stiffness: 100
-                  }}
-                  className="break-inside-avoid mb-4"
-                  layout
-                >
-                  <div
-                    className="bg-gray-800/40 backdrop-blur-sm rounded-xl p-5 border border-gray-700/20 hover:border-cyan-500/30 cursor-pointer transition-all duration-300 hover:shadow-lg hover:shadow-cyan-500/10 group relative overflow-hidden"
-                    // onClick={() => openMessageModal(message.id)}
-                  >
-                    {/* Enhanced Like animation overlay */}
-                    <AnimatePresence>
-                      {likingMessageId === message.id && (
-                        <motion.div
-                          initial={{ scale: 0, opacity: 0 }}
-                          animate={{ scale: 1, opacity: 1 }}
-                          exit={{ scale: 1.5, opacity: 0 }}
-                          transition={{ duration: 0.8, ease: "easeOut" }}
-                          className="absolute inset-0 flex items-center justify-center z-10 pointer-events-none"
-                        >
-                          <motion.div
-                            initial={{ scale: 0, rotate: -15 }}
-                            animate={{
-                              scale: [0, 1.2, 1],
-                              rotate: [-15, 5, 0]
-                            }}
-                            transition={{
-                              duration: 0.6,
-                              times: [0, 0.6, 1]
-                            }}
-                            className="text-red-500"
-                          >
-                            <Heart className="w-16 h-16 fill-current drop-shadow-lg" />
-                          </motion.div>
-
-                          {/* Particle effect */}
-                          {[1, 2, 3, 4, 5].map((i) => (
-                            <motion.div
-                              key={i}
-                              initial={{ scale: 0, opacity: 0, x: 0, y: 0 }}
-                              animate={{
-                                scale: [0, 1, 0],
-                                opacity: [0, 1, 0],
-                                x: Math.cos((i * 72) * Math.PI / 180) * 40,
-                                y: Math.sin((i * 72) * Math.PI / 180) * 40
-                              }}
-                              transition={{
-                                duration: 1.2,
-                                delay: i * 0.1,
-                                ease: "easeOut"
-                              }}
-                              className="absolute"
-                            >
-                              <Heart className="w-4 h-4 text-red-400 fill-current" />
-                            </motion.div>
-                          ))}
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-
-                    <div className="flex items-start gap-3 mb-3">
-                      <div className="w-10 h-10 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-full flex items-center justify-center flex-shrink-0 text-white font-semibold text-sm">
-                        {getInitials(message.name)}
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <h3 className="font-semibold text-white truncate group-hover:text-cyan-400 transition-colors">
-                          @{message.name}
-                        </h3>
-                        <div className="flex items-center gap-2 text-xs text-gray-400 mt-1">
-                          <Calendar className="w-3 h-3" />
-                          <span>{formatDate(message.createdAt)}</span>
-                          <Clock className="w-3 h-3 ml-2" />
-                          <span>{formatTime(message.createdAt)}</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <p className="text-gray-300 text-sm line-clamp-4 group-hover:text-gray-200 transition-colors leading-relaxed">
-                      {message.message}
-                    </p>
-
-                    <div className="flex items-center justify-between mt-4 pt-3 border-t border-gray-700/30">
-                      <div className="flex items-center gap-2">
-                        <motion.button
-                          whileTap={{ scale: 0.8 }}
-                          onClick={(e) => handleLike(message.id, e)}
-                          className="relative p-1 rounded-full hover:bg-red-500/10 transition-colors group/like"
-                        >
-                          <motion.div
-                            animate={{
-                              scale: likingMessageId === message.id ? [1, 1.4, 1] : 1
-                            }}
-                            transition={{ duration: 0.4 }}
-                          >
-                            <Heart
-                              className={`w-5 h-5 cursor-pointer transition-all duration-300 ${
-                                isLiked(message.id) || message.likes > 0
-                                  ? 'text-red-500 fill-current'
-                                  : 'text-gray-400 group-hover/like:text-red-400'
-                              }`}
-                            />
-                          </motion.div>
-
-                          {/* Enhanced floating hearts animation */}
-                          <AnimatePresence>
-                            {likingMessageId === message.id && (
-                              <>
-                                {[1, 2, 3, 4].map((i) => (
-                                  <motion.div
-                                    key={i}
-                                    initial={{ scale: 0, opacity: 0, y: 0, x: 0 }}
-                                    animate={{
-                                      scale: [0, 1, 0.5],
-                                      opacity: [0, 1, 0],
-                                      y: -50 - (i * 15),
-                                      x: Math.sin(i * 0.8) * 30,
-                                      rotate: Math.random() * 30 - 15
-                                    }}
-                                    exit={{ opacity: 0 }}
-                                    transition={{
-                                      duration: 1.8,
-                                      delay: i * 0.15,
-                                      ease: "easeOut"
-                                    }}
-                                    className="absolute inset-0 flex items-center justify-center pointer-events-none"
-                                  >
-                                    <Heart className="w-3 h-3 text-red-400/80 fill-current" />
-                                  </motion.div>
-                                ))}
-                              </>
-                            )}
-                          </AnimatePresence>
-                        </motion.button>
-                        <motion.span
-                          key={message.likes + (isLiked(message.id) ? 1 : 0)}
-                          initial={{ scale: 1.4, color: "#ef4444" }}
-                          animate={{ scale: 1, color: "#9ca3af" }}
-                          transition={{ duration: 0.3 }}
-                          className="text-sm text-gray-400 min-w-[20px] font-medium"
-                        >
-                          {message.likes + (isLiked(message.id) && !localLikes[message.id] ? 1 : 0)}
-                        </motion.span>
-                      </div>
-                      {/* <button
-                        onClick={(e) => {
-                          e.stopPropagation(); // prevent bubbling
-                          openMessageModal(message.id);
-                        }}
-                        className="text-xs text-cyan-400 hover:text-cyan-300 transition-colors"
-                      >
-                        View full message →
-                      </button> */}
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </AnimatePresence>
-          </div>
-
-          {messages.length === 0 && (
+          {loading ? (
+            <div className="text-center py-16">
+              <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-cyan-500"></div>
+            </div>
+          ) : messages.length === 0 ? (
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -470,6 +258,157 @@ export default function Wall() {
               <h3 className="text-lg font-semibold text-white mb-2">No messages yet</h3>
               <p className="text-gray-400">Be the first to leave a message!</p>
             </motion.div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <AnimatePresence>
+                {messages.map((message, index) => (
+                  <motion.div
+                    key={message.id}
+                    ref={el => messageRefs.current[index] = el}
+                    initial={{ opacity: 0, scale: 0.9, y: 20 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.9 }}
+                    transition={{
+                      duration: 0.4,
+                      delay: index * 0.05,
+                      type: "spring",
+                      stiffness: 100
+                    }}
+                    layout
+                  >
+                    <div className="bg-gray-800/40 backdrop-blur-sm rounded-xl p-5 border border-gray-700/20 hover:border-cyan-500/30 transition-all duration-300 hover:shadow-lg hover:shadow-cyan-500/10 group relative overflow-hidden">
+                      {/* Enhanced Like animation overlay */}
+                      <AnimatePresence>
+                        {likingMessageId === message.id && (
+                          <motion.div
+                            initial={{ scale: 0, opacity: 0 }}
+                            animate={{ scale: 1, opacity: 1 }}
+                            exit={{ scale: 1.5, opacity: 0 }}
+                            transition={{ duration: 0.8, ease: "easeOut" }}
+                            className="absolute inset-0 flex items-center justify-center z-10 pointer-events-none"
+                          >
+                            <motion.div
+                              initial={{ scale: 0, rotate: -15 }}
+                              animate={{
+                                scale: [0, 1.2, 1],
+                                rotate: [-15, 5, 0]
+                              }}
+                              transition={{
+                                duration: 0.6,
+                                times: [0, 0.6, 1]
+                              }}
+                              className="text-red-500"
+                            >
+                              <Heart className="w-16 h-16 fill-current drop-shadow-lg" />
+                            </motion.div>
+
+                            {/* Particle effect */}
+                            {[1, 2, 3, 4, 5].map((i) => (
+                              <motion.div
+                                key={i}
+                                initial={{ scale: 0, opacity: 0, x: 0, y: 0 }}
+                                animate={{
+                                  scale: [0, 1, 0],
+                                  opacity: [0, 1, 0],
+                                  x: Math.cos((i * 72) * Math.PI / 180) * 40,
+                                  y: Math.sin((i * 72) * Math.PI / 180) * 40
+                                }}
+                                transition={{
+                                  duration: 1.2,
+                                  delay: i * 0.1,
+                                  ease: "easeOut"
+                                }}
+                                className="absolute"
+                              >
+                                <Heart className="w-4 h-4 text-red-400 fill-current" />
+                              </motion.div>
+                            ))}
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+
+                      <div className="flex items-start gap-3 mb-3">
+                        <div className="w-10 h-10 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-full flex items-center justify-center flex-shrink-0 text-white font-semibold text-sm">
+                          {getInitials(message.name)}
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <h3 className="font-semibold text-white truncate group-hover:text-cyan-400 transition-colors">
+                            @{message.name}
+                          </h3>
+                          <div className="flex items-center gap-2 text-xs text-gray-400 mt-1">
+                            <Calendar className="w-3 h-3" />
+                            <span>{formatDate(message.createdAt)}</span>
+                            <Clock className="w-3 h-3 ml-2" />
+                            <span>{formatTime(message.createdAt)}</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <p className="text-gray-300 text-sm line-clamp-4 group-hover:text-gray-200 transition-colors leading-relaxed">
+                        {message.message}
+                      </p>
+
+                      <div className="flex items-center justify-between mt-4 pt-3 border-t border-gray-700/30">
+                        <div className="flex items-center gap-2">
+                          <motion.button
+                            whileTap={{ scale: 0.8 }}
+                            onClick={(e) => handleLike(message.id, e)}
+                            className="relative p-1 rounded-full hover:bg-red-500/10 transition-colors group/like"
+                          >
+                            <motion.div
+                              animate={{
+                                scale: likingMessageId === message.id ? [1, 1.4, 1] : 1
+                              }}
+                              transition={{ duration: 0.4 }}
+                            >
+                              <Heart
+                                className={`w-5 h-5 cursor-pointer transition-all duration-300 ${isLiked(message.id)
+                                  ? 'text-red-500 fill-current'
+                                  : 'text-gray-400 group-hover/like:text-red-400'
+                                  }`}
+                              />
+                            </motion.div>
+
+                            {/* Enhanced floating hearts animation */}
+                            <AnimatePresence>
+                              {likingMessageId === message.id && (
+                                <>
+                                  {[1, 2, 3, 4].map((i) => (
+                                    <motion.div
+                                      key={i}
+                                      initial={{ scale: 0, opacity: 0, y: 0, x: 0 }}
+                                      animate={{
+                                        scale: [0, 1, 0.5],
+                                        opacity: [0, 1, 0],
+                                        y: -50 - (i * 15),
+                                        x: Math.sin(i * 0.8) * 30,
+                                        rotate: Math.random() * 30 - 15
+                                      }}
+                                      exit={{ opacity: 0 }}
+                                      transition={{
+                                        duration: 1.8,
+                                        delay: i * 0.15,
+                                        ease: "easeOut"
+                                      }}
+                                      className="absolute inset-0 flex items-center justify-center pointer-events-none"
+                                    >
+                                      <Heart className="w-3 h-3 text-red-400/80 fill-current" />
+                                    </motion.div>
+                                  ))}
+                                </>
+                              )}
+                            </AnimatePresence>
+                          </motion.button>
+                          <span className="text-sm text-gray-400 min-w-[20px] font-medium">
+                            {message.likes}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </motion.div>
+                ))}
+              </AnimatePresence>
+            </div>
           )}
         </motion.div>
 
@@ -497,6 +436,7 @@ export default function Wall() {
             <a
               href="https://github.com/JhayCodes"
               target="_blank"
+              rel="noopener noreferrer"
               className="p-3 bg-gray-700/50 rounded-xl text-gray-300 hover:text-white hover:bg-cyan-500/10 transition-all duration-300"
               aria-label="GitHub"
             >
@@ -505,6 +445,7 @@ export default function Wall() {
             <a
               href="https://linkedin.com/in/samueltagoe"
               target="_blank"
+              rel="noopener noreferrer"
               className="p-3 bg-gray-700/50 rounded-xl text-gray-300 hover:text-white hover:bg-blue-500/10 transition-all duration-300"
               aria-label="LinkedIn"
             >
@@ -513,6 +454,7 @@ export default function Wall() {
             <a
               href="https://instagram.com"
               target="_blank"
+              rel="noopener noreferrer"
               className="p-3 bg-gray-700/50 rounded-xl text-gray-300 hover:text-white hover:bg-pink-500/10 transition-all duration-300"
               aria-label="Instagram"
             >
@@ -521,16 +463,6 @@ export default function Wall() {
           </div>
         </motion.div>
       </div>
-
-      {/* Add custom CSS for masonry layout */}
-      <style>{`
-        .masonry-grid {
-          grid-template-rows: masonry;
-        }
-        .break-inside-avoid {
-          break-inside: avoid;
-        }
-      `}</style>
     </div>
   );
 }
