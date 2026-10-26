@@ -1,49 +1,46 @@
-import { Outlet } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { PortfolioSidebar } from './PortfolioSidebar';
-import { PortfolioNavbar } from './PortfolioNavbar';
-import { PortfolioTabs } from './PortfolioTabs';
-import { PortfolioDesktopTabs } from './PortfolioDesktopTabs';
-import { useIsMobile } from '../../hooks/use-mobile';
+import { useEffect, useRef } from 'react';
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
+import { ArrowUpRight, Github, Linkedin, Mail } from 'lucide-react';
+import { MotionConfig } from 'framer-motion';
+import '@/portfolio.css';
+
+const navigation = [
+  ['/', 'About'], ['/projects', 'Projects'], ['/resume', 'Resume'], ['/blog', 'Journal'], ['/wall', 'Guestbook'],
+];
 
 export function PortfolioLayout() {
-  const isMobile = useIsMobile();
+  const { pathname } = useLocation();
+  const previousPath = useRef(pathname);
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    if (previousPath.current !== pathname) {
+      document.getElementById('main-content')?.focus({ preventScroll: true });
+      previousPath.current = pathname;
+    }
+  }, [pathname]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 to-black">
-      {isMobile && <PortfolioNavbar />}
-
-      <div className="flex justify-center items-start min-h-screen p-4 md:p-6 lg:p-8 pb-24 md:pb-6 lg:pr-24">
-        {/* Main container with centered layout */}
-        <div className="w-full max-w-7xl flex flex-col md:flex-row gap-6 md:gap-8">
-          {/* Sidebar - fixed width, hidden on mobile */}
-          {!isMobile && (
-            <div className="w-80 flex-shrink-0">
-              <PortfolioSidebar />
-            </div>
-          )}
-
-          {/* Main content area */}
-          <div className="flex-1 min-w-0">
-            <main className="bg-gray-800/50 backdrop-blur-sm rounded-2xl border border-gray-700/30 shadow-xl overflow-hidden">
-              <div className="h-full">
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.3 }}
-                  className="h-full"
-                >
-                  <Outlet />
-                </motion.div>
-              </div>
-            </main>
+    <MotionConfig reducedMotion="user">
+      <div className="portfolio-shell">
+        <a href="#main-content" className="skip-link">Skip to content</a>
+        <header className="site-header">
+          <Link to="/" className="wordmark" aria-label="Samuel Tagoe, home"><span className="monogram">st<span>.</span></span><span>Samuel Tagoe<span className="wordmark-caption">SOFTWARE ENGINEER</span></span></Link>
+          <nav aria-label="Main navigation" className="site-nav">
+            {navigation.map(([path, label]) => <NavLink key={path} to={path} end={path === '/'} className={({ isActive }) => isActive ? 'active' : ''}>{label}</NavLink>)}
+          </nav>
+          <a className="header-contact" href="mailto:jhay@luxid.dev">Let’s talk <ArrowUpRight size={16} /></a>
+        </header>
+        <main id="main-content" tabIndex={-1} className={pathname === '/' ? 'home-content' : 'inner-content'}><Outlet /></main>
+        <footer className="site-footer">
+          <div><Link to="/" className="footer-name">Samuel Tagoe<span>.</span></Link><p>Thoughtfully built. Always evolving.</p></div>
+          <div className="footer-socials">
+            <a href="https://github.com/jhayonline" target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={18} /></a>
+            <a href="https://www.linkedin.com/in/samuel-tagoe-9116472b4/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={18} /></a>
+            <a href="mailto:jhay@luxid.dev" aria-label="Email Samuel"><Mail size={18} /></a>
           </div>
-        </div>
+          <span className="footer-location">Accra, Ghana · {new Date().getFullYear()}</span>
+        </footer>
       </div>
-
-      {/* Add appropriate navigation based on screen size */}
-      {isMobile ? <PortfolioTabs /> : <PortfolioDesktopTabs />}
-    </div>
+    </MotionConfig>
   );
 }
