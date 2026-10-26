@@ -1,5 +1,5 @@
-import { motion } from 'framer-motion';
-import { useRef, useState } from 'react';
+import { motion } from "framer-motion";
+import { useRef, useState } from "react";
 import {
   Calendar,
   Clock,
@@ -8,8 +8,8 @@ import {
   Tag,
   Search,
   Filter,
-  X
-} from 'lucide-react';
+  X,
+} from "lucide-react";
 
 import blog1 from "@/assets/blog1.jpg";
 import blog2 from "@/assets/blog2.jpg";
@@ -18,68 +18,67 @@ import blog3 from "@/assets/blog3.jpg";
 const blogPosts = [
   {
     id: 1,
-    title: 'AI Taking Over Software Engineering Roles',
+    title: "AI Taking Over Software Engineering Roles",
     excerpt:
-      'Exploring whether artificial intelligence will replace developers or become their most powerful collaborator in the near future.',
-    date: '2024-05-15',
-    readTime: '5 min read',
-    tags: ['Tech Analysis'],
-    author: 'Samuel Tagoe',
+      "Exploring whether artificial intelligence will replace developers or become their most powerful collaborator in the near future.",
+    date: "2024-05-15",
+    readTime: "5 min read",
+    tags: ["Tech Analysis"],
+    author: "Samuel Tagoe",
     image: blog1,
-    link: 'https://www.linkedin.com/posts/samuel-tagoe-9116472b4_ai-computerscience-softwareengineering-activity-7211456417084387328-YqBn?utm_source=share&utm_medium=member_android'
+    link: "https://www.linkedin.com/posts/samuel-tagoe-9116472b4_ai-computerscience-softwareengineering-activity-7211456417084387328-YqBn?utm_source=share&utm_medium=member_android",
   },
   {
     id: 2,
-    title: 'Top 10 Programming Languages in 2024',
+    title: "Top 10 Programming Languages in 2024",
     excerpt:
-      'Discover the most in-demand programming languages this year and why they dominate the tech industry landscape.',
-    date: '2024-04-28',
-    readTime: '7 min read',
-    tags: ['Programming'],
-    author: 'Samuel Tagoe',
+      "Discover the most in-demand programming languages this year and why they dominate the tech industry landscape.",
+    date: "2024-04-28",
+    readTime: "7 min read",
+    tags: ["Programming"],
+    author: "Samuel Tagoe",
     image: blog2,
-    link: 'https://www.facebook.com/share/p/CTpNxCZdBry5AKge/?mibextid=oFDknk'
+    link: "https://www.facebook.com/share/p/CTpNxCZdBry5AKge/?mibextid=oFDknk",
   },
   {
     id: 3,
-    title: 'YouTube Professors Who Taught Me Coding',
+    title: "YouTube Professors Who Taught Me Coding",
     excerpt:
-      'Sharing the best YouTube educators that helped me master programming concepts and build real-world projects.',
-    date: '2024-03-10',
-    readTime: '3 min read',
-    tags: ['Learning'],
-    author: 'Samuel Tagoe',
+      "Sharing the best YouTube educators that helped me master programming concepts and build real-world projects.",
+    date: "2024-03-10",
+    readTime: "3 min read",
+    tags: ["Learning"],
+    author: "Samuel Tagoe",
     image: blog3,
-    link: 'https://vm.tiktok.com/ZMrMBsh3t/'
-  }
+    link: "https://vm.tiktok.com/ZMrMBsh3t/",
+  },
 ];
-
 
 export default function Blog() {
   const searchInput = useRef<HTMLInputElement>(null);
-  const [searchTerm, setSearchTerm] = useState('');
-  const [selectedTag, setSelectedTag] = useState('all');
+  const [searchTerm, setSearchTerm] = useState("");
+  const [selectedTag, setSelectedTag] = useState("all");
 
-  const allTags = ['all', ...new Set(blogPosts.flatMap((post) => post.tags))];
+  const allTags = ["all", ...new Set(blogPosts.flatMap((post) => post.tags))];
 
   const filteredPosts = blogPosts.filter((post) => {
     const matchesSearch =
       post.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
       post.excerpt.toLowerCase().includes(searchTerm.toLowerCase()) ||
       post.tags.some((tag) =>
-        tag.toLowerCase().includes(searchTerm.toLowerCase())
+        tag.toLowerCase().includes(searchTerm.toLowerCase()),
       );
 
-    const matchesTag = selectedTag === 'all' || post.tags.includes(selectedTag);
+    const matchesTag = selectedTag === "all" || post.tags.includes(selectedTag);
 
     return matchesSearch && matchesTag;
   });
 
   const formatDate = (dateString: string) =>
-    new Date(dateString).toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric'
+    new Date(dateString).toLocaleDateString("en-US", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
     });
 
   return (
@@ -94,8 +93,13 @@ export default function Blog() {
         >
           {/* Header */}
           <div>
-            <h1 className="text-4xl font-bold text-white mb-6">Notes from the journey.</h1>
-            <p className="text-muted-foreground">Thoughts on software, learning, and the things that keep me curious.</p>
+            <h1 className="text-4xl font-bold text-white mb-6">
+              Notes from the journey.
+            </h1>
+            <p className="text-muted-foreground">
+              Thoughts on software, learning, and the things that keep me
+              curious.
+            </p>
           </div>
 
           {/* Filters */}
@@ -116,7 +120,18 @@ export default function Blog() {
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className="w-full bg-gray-700 border border-gray-600 rounded-lg px-10 py-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-cyan-500"
               />
-              {searchTerm && <button aria-label="Clear article search" className="absolute right-3 top-1/2 -translate-y-1/2 p-1" onClick={() => { setSearchTerm(''); searchInput.current?.focus(); }}><X size={16} /></button>}
+              {searchTerm && (
+                <button
+                  aria-label="Clear article search"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 p-1"
+                  onClick={() => {
+                    setSearchTerm("");
+                    searchInput.current?.focus();
+                  }}
+                >
+                  <X size={16} />
+                </button>
+              )}
             </div>
             <div className="w-full sm:w-48">
               <div className="relative">
@@ -129,7 +144,7 @@ export default function Blog() {
                 >
                   {allTags.map((tag) => (
                     <option key={tag} value={tag}>
-                      {tag === 'all' ? 'All Tags' : tag}
+                      {tag === "all" ? "All Tags" : tag}
                     </option>
                   ))}
                 </select>
@@ -196,7 +211,12 @@ export default function Blog() {
                     ))}
                   </div>
 
-                  <a href={post.link} target="_blank" rel="noreferrer" className="w-full bg-cyan-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-cyan-700 transition-colors flex items-center justify-center gap-2 group-hover:gap-3">
+                  <a
+                    href={post.link}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="w-full bg-cyan-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-cyan-700 transition-colors flex items-center justify-center gap-2 group-hover:gap-3"
+                  >
                     Read article
                     <ArrowRight className="w-4 h-4 transition-all" />
                   </a>

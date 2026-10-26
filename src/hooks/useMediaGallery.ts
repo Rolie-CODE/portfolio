@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef } from "react";
 
 import me from "@/assets/me.jpg";
 import me2 from "@/assets/me2.jpg";
@@ -10,17 +10,18 @@ import vid2 from "@/assets/bballvid2.mp4";
 import vid3 from "@/assets/bballvid3.mp4";
 
 export const mediaItems = [
-  { type: 'image', src: me },
-  { type: 'image', src: me2 },
-  { type: 'image', src: me3 },
-  { type: 'image', src: me4 },
-  { type: 'image', src: me5 },
-  { type: 'video', src: vid1 },
-  { type: 'video', src: vid2 },
-  { type: 'video', src: vid3 }
+  { type: "image", src: me },
+  { type: "image", src: me2 },
+  { type: "image", src: me3 },
+  { type: "image", src: me4 },
+  { type: "image", src: me5 },
+  { type: "video", src: vid1 },
+  { type: "video", src: vid2 },
+  { type: "video", src: vid3 },
 ];
 
 export const useMediaGallery = () => {
+  const openerRef = useRef<HTMLElement | null>(null);
   const [isOpen, setIsOpen] = useState(false);
   const [currentMediaIndex, setCurrentMediaIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
@@ -30,16 +31,15 @@ export const useMediaGallery = () => {
   const modalRef = useRef<HTMLDivElement>(null);
 
   const openModal = (index = 0) => {
+    openerRef.current = document.activeElement as HTMLElement;
     setIsOpen(true);
     setCurrentMediaIndex(index);
-    document.body.style.overflow = 'hidden';
   };
 
   const closeModal = () => {
     setIsOpen(false);
     setIsPlaying(false);
     setIsFullscreen(false);
-    document.body.style.overflow = 'auto';
   };
 
   const nextMedia = () => {
@@ -48,12 +48,14 @@ export const useMediaGallery = () => {
   };
 
   const prevMedia = () => {
-    setCurrentMediaIndex((prev) => (prev - 1 + mediaItems.length) % mediaItems.length);
+    setCurrentMediaIndex(
+      (prev) => (prev - 1 + mediaItems.length) % mediaItems.length,
+    );
     setIsPlaying(true);
   };
 
   const togglePlayPause = () => {
-    if (mediaItems[currentMediaIndex].type === 'video') {
+    if (mediaItems[currentMediaIndex].type === "video") {
       if (videoRef.current) {
         if (isPlaying) {
           videoRef.current.pause();
@@ -74,7 +76,7 @@ export const useMediaGallery = () => {
 
   const toggleFullscreen = () => {
     if (!document.fullscreenElement) {
-      modalRef.current?.requestFullscreen().catch(err => {
+      modalRef.current?.requestFullscreen().catch((err) => {
         console.error(`Error attempting to enable fullscreen: ${err.message}`);
       });
       setIsFullscreen(true);
@@ -85,6 +87,7 @@ export const useMediaGallery = () => {
   };
 
   return {
+    openerRef,
     isOpen,
     currentMediaIndex,
     isPlaying,
@@ -99,6 +102,6 @@ export const useMediaGallery = () => {
     togglePlayPause,
     toggleMute,
     toggleFullscreen,
-    setCurrentMediaIndex
+    setCurrentMediaIndex,
   };
 };

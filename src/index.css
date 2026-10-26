@@ -56,10 +56,26 @@
     --ring: 189 100% 56%;
 
     /* Gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
-    --gradient-secondary: linear-gradient(135deg, hsl(var(--secondary)), hsl(var(--secondary-glow)));
-    --gradient-hero: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
-    --gradient-dark: linear-gradient(180deg, hsl(var(--surface)), hsl(var(--background)));
+    --gradient-primary: linear-gradient(
+      135deg,
+      hsl(var(--primary)),
+      hsl(var(--primary-glow))
+    );
+    --gradient-secondary: linear-gradient(
+      135deg,
+      hsl(var(--secondary)),
+      hsl(var(--secondary-glow))
+    );
+    --gradient-hero: linear-gradient(
+      135deg,
+      hsl(var(--primary)),
+      hsl(var(--secondary))
+    );
+    --gradient-dark: linear-gradient(
+      180deg,
+      hsl(var(--surface)),
+      hsl(var(--background))
+    );
 
     /* Shadows for dark theme */
     --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.3);
@@ -96,12 +112,17 @@
   }
 
   body {
-    @apply bg-black text-foreground font-sans;
+    @apply bg-background text-foreground font-sans;
   }
 
   /* Smooth scrolling */
   html {
     scroll-behavior: smooth;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) hsl(var(--background));
   }
 
   /* Custom scrollbar for dark theme */
@@ -161,51 +182,69 @@
 
   /* Navigation active states */
   .nav-active::after {
-    content: '';
+    content: "";
     position: absolute;
     bottom: 0;
     left: 0;
     right: 0;
     height: 2px;
-    background: theme('colors.cyan.400');
+    background: theme("colors.cyan.400");
   }
 }
 
 @layer utilities {
   /* Custom animations */
   @keyframes float {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-10px); }
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
   }
 
   @keyframes pulse-glow {
-    0%, 100% { box-shadow: 0 0 20px hsla(var(--primary), 0.4); }
-    50% { box-shadow: 0 0 40px hsla(var(--primary), 0.7); }
+    0%,
+    100% {
+      box-shadow: 0 0 20px hsla(var(--primary), 0.4);
+    }
+    50% {
+      box-shadow: 0 0 40px hsla(var(--primary), 0.7);
+    }
   }
 
   /* Transition utilities */
-  .transition-fast { transition: var(--transition-fast); }
-  .transition-smooth { transition: var(--transition-smooth); }
-  .transition-bounce { transition: var(--transition-bounce); }
+  .transition-fast {
+    transition: var(--transition-fast);
+  }
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+  .transition-bounce {
+    transition: var(--transition-bounce);
+  }
 
   /* Dark theme utilities */
-  .bg-dark-primary { @apply bg-gray-900; }
-  .bg-dark-secondary { @apply bg-gray-800; }
-  .bg-dark-tertiary { @apply bg-gray-700; }
+  .bg-dark-primary {
+    @apply bg-gray-900;
+  }
+  .bg-dark-secondary {
+    @apply bg-gray-800;
+  }
+  .bg-dark-tertiary {
+    @apply bg-gray-700;
+  }
 
-  .text-dark-primary { @apply text-white; }
-  .text-dark-secondary { @apply text-gray-200; }
-  .text-dark-muted { @apply text-gray-400; }
-}
-
-/* Hide scrollbar but keep scrolling */
-.custom-scrollbar {
-  scrollbar-width: none; /* Firefox */
-  -ms-overflow-style: none; /* IE and Edge */
-}
-
-.custom-scrollbar::-webkit-scrollbar {
-  display: none; /* Chrome, Safari, Opera */
+  .text-dark-primary {
+    @apply text-white;
+  }
+  .text-dark-secondary {
+    @apply text-gray-200;
+  }
+  .text-dark-muted {
+    @apply text-gray-400;
+  }
 }
 
 .mobile-safe-area {
@@ -228,4 +267,3 @@
   break-inside: avoid;
   page-break-inside: avoid;
 }
-

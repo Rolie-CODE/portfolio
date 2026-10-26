@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion } from "framer-motion";
 import { useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
@@ -10,7 +10,7 @@ const NotFound = () => {
   useEffect(() => {
     console.error(
       "404 Error: User attempted to access non-existent route:",
-      location.pathname
+      location.pathname,
     );
   }, [location.pathname]);
 
@@ -29,46 +29,53 @@ const NotFound = () => {
         >
           <h1 className="text-8xl font-bold text-primary mb-2">404</h1>
         </motion.div>
-        
+
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.3, duration: 0.4 }}
           className="space-y-3"
         >
-          <h2 className="text-2xl font-semibold text-foreground">Page Not Found</h2>
+          <h2 className="text-2xl font-semibold text-foreground">
+            Page Not Found
+          </h2>
           <p className="text-muted-foreground">
             Sorry, the page you're looking for doesn't exist or has been moved.
           </p>
         </motion.div>
-        
+
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4, duration: 0.4 }}
           className="flex flex-col sm:flex-row gap-3 justify-center"
         >
-          <Button asChild className="bg-gradient-primary hover:shadow-glow transition-smooth">
-            <a href="/">
-              <Home className="w-4 h-4 mr-2" />
-              Go Home
-            </a>
-          </Button>
-          
+          <a href="/" className="primary-link">
+            <Home className="w-4 h-4 mr-2" />
+            Go Home
+          </a>
+
           <Button variant="outline" onClick={() => window.history.back()}>
             <ArrowLeft className="w-4 h-4 mr-2" />
             Go Back
           </Button>
         </motion.div>
-        
+
         <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.5, duration: 0.4 }}
           className="text-sm text-muted-foreground"
         >
-          Lost? Check out my <a href="/projects" className="text-primary hover:underline">projects</a> or 
-          say hi on the <a href="/wall" className="text-primary hover:underline">message wall</a>!
+          Lost? Check out my{" "}
+          <a href="/projects" className="text-primary hover:underline">
+            projects
+          </a>{" "}
+          or say hi on the{" "}
+          <a href="/wall" className="text-primary hover:underline">
+            message wall
+          </a>
+          !
         </motion.p>
       </div>
     </motion.div>

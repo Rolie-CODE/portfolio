@@ -1,0 +1,10 @@
+{
+  "profile": "content-site",
+  "ownership": { "Select/Listbox": "native" },
+  "commands": {
+    "build": "npm run build",
+    "typecheck": "npx tsc --noEmit -p tsconfig.app.json",
+    "lint": "npm run lint",
+    "browser": "node scripts/verify-ui.mjs"
+  }
+}

@@ -1,5 +1,5 @@
-import { motion } from 'framer-motion';
-import { NavLink } from 'react-router-dom';
+import { motion } from "framer-motion";
+import { NavLink } from "react-router-dom";
 import {
   User,
   FileText,
@@ -12,8 +12,8 @@ import {
   Calendar,
   MapPin,
   ExternalLink,
-  Download
-} from 'lucide-react';
+  Download,
+} from "lucide-react";
 
 import {
   SiJavascript,
@@ -38,7 +38,7 @@ import {
   SiGooglechrome,
   SiFlask,
   SiDjango,
-  SiSpringboot
+  SiSpringboot,
 } from "react-icons/si";
 
 import { FaJava } from "react-icons/fa";
@@ -48,92 +48,95 @@ import { FiberIcon } from "@/components/icons/FiberIcon";
 import { SalvoIcon } from "@/components/icons/SalvoIcon";
 
 const navigationItems = [
-  { name: 'About', path: '/', icon: User },
-  { name: 'Resume', path: '/resume', icon: FileText },
-  { name: 'Projects', path: '/projects', icon: FolderOpen },
-  { name: 'Blog', path: '/blog', icon: PenTool },
-  { name: 'Wall', path: '/wall', icon: MessageSquare }
+  { name: "About", path: "/", icon: User },
+  { name: "Resume", path: "/resume", icon: FileText },
+  { name: "Projects", path: "/projects", icon: FolderOpen },
+  { name: "Blog", path: "/blog", icon: PenTool },
+  { name: "Wall", path: "/wall", icon: MessageSquare },
 ];
 
 const education = [
   {
-    institution: 'Accra Technical University',
-    degree: 'Bachelor of Technology in Computer Science',
-    location: 'Accra, Ghana',
-    period: '2024 - 2027 (Expected)',
-    status: '3rd Year',
+    institution: "Accra Technical University",
+    degree: "Bachelor of Technology in Computer Science",
+    location: "Accra, Ghana",
+    period: "2024 - 2027 (Expected)",
+    status: "3rd Year",
     achievements: [
       "Was personally appointed by the HOD of Computer Science to re-build the iCAMPUS system",
-      'Active member of Computer Science Society',
-      'Participant in a 2024 Web3 hackathon'
-    ]
+      "Active member of Computer Science Society",
+      "Participant in a 2024 Web3 hackathon",
+    ],
   },
   {
-    institution: 'Amasaman Senior High Technical School (AMASTECH)',
-    degree: 'West African Senior School Certificate Examination (WASSCE)',
-    location: 'Accra, Ghana',
-    period: '2019 - 2022',
-    status: 'Snr High',
+    institution: "Amasaman Senior High Technical School (AMASTECH)",
+    degree: "West African Senior School Certificate Examination (WASSCE)",
+    location: "Accra, Ghana",
+    period: "2019 - 2022",
+    status: "Snr High",
     achievements: [
-      'Graduated with a 3 year study in General Arts program',
-      'Co-Founder of IT Club',
-      'Represented and captained my school in the 2022 annual basketbal competitions'
-    ]
+      "Graduated with a 3 year study in General Arts program",
+      "Co-Founder of IT Club",
+      "Represented and captained my school in the 2022 annual basketbal competitions",
+    ],
   },
   {
-    institution: 'Eden Ridge International School',
-    degree: 'Basic Education Certificate Examination (BECE)',
-    location: 'Accra, Ghana',
-    period: '2016 - 2019',
-    status: 'Jnr High',
+    institution: "Eden Ridge International School",
+    degree: "Basic Education Certificate Examination (BECE)",
+    location: "Accra, Ghana",
+    period: "2016 - 2019",
+    status: "Jnr High",
     achievements: [
-      'Honoured as the best performing student in Mathematics, ICT and English Language.',
-      'Served as a School Protocol Prefect for a year',
-      'Participated in inter-school games competitions (Soccer)'
-    ]
-  }
+      "Honoured as the best performing student in Mathematics, ICT and English Language.",
+      "Served as a School Protocol Prefect for a year",
+      "Participated in inter-school games competitions (Soccer)",
+    ],
+  },
 ];
 
 const experience = [
   {
-    title: 'Software Engineer & Executive Board Member',
-    company: 'SLINT-Tech',
-    type: 'Non-Profit Org.',
-    location: 'Accra, Ghana',
-    period: 'Jan 2025 - Present',
-    description: 'Contributing to technology initiatives for social impact and community development.',
+    title: "Software Engineer & Executive Board Member",
+    company: "SLINT-Tech",
+    type: "Non-Profit Org.",
+    location: "Accra, Ghana",
+    period: "Jan 2025 - Present",
+    description:
+      "Contributing to technology initiatives for social impact and community development.",
     achievements: [
-      'Co-developed official landing page website to allows users to register for mentorship programs',
-      'Led workshops on web development for 200+ students',
-      'Mentored intern developers in modern web technologies'
-    ]
+      "Co-developed official landing page website to allows users to register for mentorship programs",
+      "Led workshops on web development for 200+ students",
+      "Mentored intern developers in modern web technologies",
+    ],
   },
   {
-    title: 'Founder & CEO',
-    company: 'AlgoriX',
-    type: 'Tech Startup',
-    location: 'Accra, Ghana',
-    period: '2024 - Present',
-    description: 'Leading a innovative tech startup focused on algorithmic solutions and automated trading platforms.',
+    title: "Founder & CEO",
+    company: "AlgoriX",
+    type: "Tech Startup",
+    location: "Accra, Ghana",
+    period: "2024 - Present",
+    description:
+      "Leading a innovative tech startup focused on algorithmic solutions and automated trading platforms.",
     achievements: [
-      'Solo built the official landing page of AlgoriX',
-      'Oversea and manage the affairs of AlgoriX',
-      'Led development team of 6 engineers across full-stack development',
-    ]
+      "Solo built the official landing page of AlgoriX",
+      "Oversea and manage the affairs of AlgoriX",
+      "Led development team of 6 engineers across full-stack development",
+    ],
   },
   {
-    title: 'Team Captain',
-    company: 'MSSBC AFRICA SHOOTING STARS',
-    type: 'Sports Leadership',
-    location: 'Accra, Ghana',
-    period: '2023 - Present',
-    description: 'Leading an international basketball team with focus on strategy, team coordination, and performance optimization.',
+    title: "Team Captain",
+    company: "MSSBC AFRICA SHOOTING STARS",
+    type: "Sports Leadership",
+    location: "Accra, Ghana",
+    period: "2023 - Present",
+    description:
+      "Leading an international basketball team with focus on strategy, team coordination, and performance optimization.",
     achievements: [
-      'Led team to regional championship finals',
-      'Improved team coordination and communication strategies',
-      'Organized training schedules and team building activities'
-    ]
-  }
+      "Led team to regional championship finals",
+      "Improved team coordination and communication strategies",
+      "Organized training schedules and team building activities",
+    ],
+  },
 ];
 
 // const skills = {
@@ -189,16 +192,20 @@ const skills = [
       { name: "Linux", icon: SiLinux, color: "text-yellow-500" },
       { name: "VS Code", icon: VscVscode, color: "text-blue-500" },
       { name: "Postman", icon: SiPostman, color: "text-orange-400" },
-      { name: "Chrome DevTools", icon: SiGooglechrome, color: "text-yellow-400" },
+      {
+        name: "Chrome DevTools",
+        icon: SiGooglechrome,
+        color: "text-yellow-400",
+      },
     ],
   },
 ];
 
 export default function Resume() {
   const handleDownloadResume = () => {
-    const link = document.createElement('a');
-    link.href = '/SamuelTagoeProfessionalCV.pdf';
-    link.download = 'Samuel_Tagoe_Professional_CV.pdf';
+    const link = document.createElement("a");
+    link.href = "/SamuelTagoeProfessionalCV.pdf";
+    link.download = "Samuel_Tagoe_Professional_CV.pdf";
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -206,7 +213,6 @@ export default function Resume() {
 
   return (
     <div className="min-h-screen bg-gray-800 text-white">
-
       {/* Main Content */}
       <div className="px-6 py-8">
         <motion.div
@@ -220,12 +226,10 @@ export default function Resume() {
             <h1 className="text-4xl font-bold text-white mb-6">Resume</h1>
             <div className="w-16 h-1 bg-cyan-400 mb-6"></div>
             <p className="text-gray-300 leading-relaxed text-lg mb-6">
-              My professional journey, education, and experience in software engineering and leadership.
+              My professional journey, education, and experience in software
+              engineering and leadership.
             </p>
-            <button
-              onClick={handleDownloadResume}
-              className="primary-link"
-            >
+            <button onClick={handleDownloadResume} className="primary-link">
               <Download className="w-4 h-4" />
               Download Resume
             </button>
@@ -237,13 +241,20 @@ export default function Resume() {
               <div className="p-2 bg-cyan-600 rounded-lg">
                 <Award className="w-6 h-6 text-white" />
               </div>
-              <h2 className="text-3xl font-bold text-white">Technical Skills</h2>
+              <h2 className="text-3xl font-bold text-white">
+                Technical Skills
+              </h2>
             </div>
 
             <div className="grid md:grid-cols-2 gap-6">
               {skills.map((group) => (
-                <div key={group.category} className="content-panel rounded-xl p-6">
-                  <h3 className="text-lg font-semibold text-white mb-4">{group.category}</h3>
+                <div
+                  key={group.category}
+                  className="content-panel rounded-xl p-6"
+                >
+                  <h3 className="text-lg font-semibold text-white mb-4">
+                    {group.category}
+                  </h3>
                   <div className="flex flex-wrap gap-4">
                     {group.items.map(({ name, icon: Icon, color }) => (
                       <div key={name} className="relative group">
@@ -291,8 +302,12 @@ export default function Resume() {
                       <div className="flex-1 space-y-3">
                         <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
                           <div>
-                            <h3 className="text-xl font-semibold text-white">{exp.title}</h3>
-                            <p className="text-cyan-400 font-medium">{exp.company}</p>
+                            <h3 className="text-xl font-semibold text-white">
+                              {exp.title}
+                            </h3>
+                            <p className="text-cyan-400 font-medium">
+                              {exp.company}
+                            </p>
                             <div className="flex items-center gap-4 text-sm text-gray-300 mt-2">
                               <div className="flex items-center gap-1">
                                 <MapPin className="w-4 h-4" />
@@ -315,10 +330,15 @@ export default function Resume() {
                         </p>
 
                         <div>
-                          <h4 className="font-semibold text-white mb-3">Key Achievements</h4>
+                          <h4 className="font-semibold text-white mb-3">
+                            Key Achievements
+                          </h4>
                           <ul className="space-y-2">
                             {exp.achievements.map((achievement, i) => (
-                              <li key={i} className="text-gray-300 text-sm flex items-start gap-2">
+                              <li
+                                key={i}
+                                className="text-gray-300 text-sm flex items-start gap-2"
+                              >
                                 <Award className="w-4 h-4 text-cyan-400 mt-0.5 flex-shrink-0" />
                                 <span>{achievement}</span>
                               </li>
@@ -333,7 +353,6 @@ export default function Resume() {
             </div>
           </div>
 
-
           {/* Education */}
           <div className="space-y-6">
             <div className="flex items-center gap-3 mb-6">
@@ -347,8 +366,12 @@ export default function Resume() {
               <div key={index} className="content-panel rounded-xl p-6">
                 <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-4">
                   <div className="space-y-2">
-                    <h3 className="text-xl font-semibold text-white">{edu.degree}</h3>
-                    <p className="text-cyan-400 font-medium">{edu.institution}</p>
+                    <h3 className="text-xl font-semibold text-white">
+                      {edu.degree}
+                    </h3>
+                    <p className="text-cyan-400 font-medium">
+                      {edu.institution}
+                    </p>
                     <div className="flex items-center gap-4 text-sm text-gray-300">
                       <div className="flex items-center gap-1">
                         <MapPin className="w-4 h-4" />
@@ -366,10 +389,15 @@ export default function Resume() {
                 </div>
 
                 <div className="border-t border-gray-600 pt-4">
-                  <h4 className="font-semibold text-white mb-2">Key Achievements</h4>
+                  <h4 className="font-semibold text-white mb-2">
+                    Key Achievements
+                  </h4>
                   <ul className="space-y-2">
                     {edu.achievements.map((achievement, i) => (
-                      <li key={i} className="text-gray-300 text-sm flex items-start gap-2">
+                      <li
+                        key={i}
+                        className="text-gray-300 text-sm flex items-start gap-2"
+                      >
                         <div className="w-1.5 h-1.5 bg-cyan-400 rounded-full mt-2 flex-shrink-0" />
                         <span>{achievement}</span>
                       </li>
@@ -383,9 +411,12 @@ export default function Resume() {
           {/* Contact CTA */}
           <div className="text-center">
             <div className="content-panel rounded-xl p-8">
-              <h2 className="text-2xl font-bold text-white mb-4">Let's Work Together</h2>
+              <h2 className="text-2xl font-bold text-white mb-4">
+                Let's Work Together
+              </h2>
               <p className="text-gray-300 max-w-xl mx-auto mb-6">
-                I'm always open to discussing new opportunities, collaborations, or just connecting with fellow developers and entrepreneurs.
+                I'm always open to discussing new opportunities, collaborations,
+                or just connecting with fellow developers and entrepreneurs.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <a

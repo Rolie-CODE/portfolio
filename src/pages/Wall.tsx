@@ -1,5 +1,5 @@
-import { motion, AnimatePresence } from 'framer-motion';
-import { useState, useRef, useEffect, useCallback } from 'react';
+import { motion, AnimatePresence } from "framer-motion";
+import { useState, useRef, useEffect, useCallback } from "react";
 import {
   MessageSquare,
   Send,
@@ -10,8 +10,12 @@ import {
   Linkedin,
   Instagram,
   Heart,
-} from 'lucide-react';
-import { getMessages, createMessage, likeMessage } from '../services/wallService';
+} from "lucide-react";
+import {
+  getMessages,
+  createMessage,
+  likeMessage,
+} from "../services/wallService";
 
 interface WallMessage {
   id: number;
@@ -23,7 +27,7 @@ interface WallMessage {
 
 export default function Wall() {
   const [messages, setMessages] = useState<WallMessage[]>([]);
-  const [newMessage, setNewMessage] = useState({ name: '', message: '' });
+  const [newMessage, setNewMessage] = useState({ name: "", message: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [selectedMessage, setSelectedMessage] = useState<number | null>(null);
   const [likingMessageId, setLikingMessageId] = useState<number | null>(null);
@@ -32,53 +36,62 @@ export default function Wall() {
   const messageRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   const formatDate = (dateString: string) => {
-    if (!dateString) return 'Invalid date';
+    if (!dateString) return "Invalid date";
 
     const date = new Date(dateString);
     if (isNaN(date.getTime())) {
-      console.error('Invalid date string:', dateString);
-      return 'Invalid date';
+      console.error("Invalid date string:", dateString);
+      return "Invalid date";
     }
 
     const now = new Date();
     const diff = now.getTime() - date.getTime();
     const days = Math.floor(diff / (1000 * 60 * 60 * 24));
 
-    if (days === 0) return 'Today';
-    if (days === 1) return 'Yesterday';
+    if (days === 0) return "Today";
+    if (days === 1) return "Yesterday";
     if (days < 7) return `${days} days ago`;
 
-    return date.toLocaleDateString('en-US', {
-      month: 'short',
-      day: 'numeric',
-      year: date.getFullYear() !== now.getFullYear() ? 'numeric' : undefined
+    return date.toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+      year: date.getFullYear() !== now.getFullYear() ? "numeric" : undefined,
     });
   };
 
   const formatTime = (dateString: string) => {
-    if (!dateString) return '';
+    if (!dateString) return "";
 
     const date = new Date(dateString);
-    if (isNaN(date.getTime())) return '';
+    if (isNaN(date.getTime())) return "";
 
-    return date.toLocaleTimeString('en-US', {
-      hour: 'numeric',
-      minute: '2-digit',
-      hour12: true
+    return date.toLocaleTimeString("en-US", {
+      hour: "numeric",
+      minute: "2-digit",
+      hour12: true,
     });
   };
 
   const getInitials = (name: string) => {
-    return name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+    return name
+      .split(" ")
+      .map((n) => n[0])
+      .join("")
+      .toUpperCase()
+      .slice(0, 2);
   };
+
+  const [fetchError, setFetchError] = useState(false);
 
   const fetchMessages = useCallback(async () => {
     try {
       setLoading(true);
+      setFetchError(false);
       const messagesData = await getMessages();
 
       setMessages(messagesData);
-    } catch (error) {
+    } catch {
+      setFetchError(true);
     } finally {
       setLoading(false);
     }
@@ -88,7 +101,7 @@ export default function Wall() {
     e.preventDefault();
 
     if (!newMessage.name.trim() || !newMessage.message.trim()) {
-      alert('Please enter both your name and message.');
+      alert("Please enter both your name and message.");
       return;
     }
 
@@ -96,11 +109,11 @@ export default function Wall() {
 
     try {
       await createMessage(newMessage.name.trim(), newMessage.message.trim());
-      setNewMessage({ name: '', message: '' });
+      setNewMessage({ name: "", message: "" });
       await fetchMessages();
     } catch (error) {
-      console.error('Failed to post message:', error);
-      alert('Failed to post message. Please try again.');
+      console.error("Failed to post message:", error);
+      alert("Failed to post message. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
@@ -111,15 +124,17 @@ export default function Wall() {
 
     const isCurrentlyLiked = localLikes[id] || false;
 
-    setMessages(prev =>
-      prev.map(msg =>
-        msg.id === id ? { ...msg, likes: msg.likes + (isCurrentlyLiked ? -1 : 1) } : msg
-      )
+    setMessages((prev) =>
+      prev.map((msg) =>
+        msg.id === id
+          ? { ...msg, likes: msg.likes + (isCurrentlyLiked ? -1 : 1) }
+          : msg,
+      ),
     );
 
-    setLocalLikes(prev => ({
+    setLocalLikes((prev) => ({
       ...prev,
-      [id]: !prev[id]
+      [id]: !prev[id],
     }));
 
     setLikingMessageId(id);
@@ -129,14 +144,16 @@ export default function Wall() {
     } catch (error) {
       console.error("Failed to like message:", error);
       // Rollback if failed
-      setMessages(prev =>
-        prev.map(msg =>
-          msg.id === id ? { ...msg, likes: msg.likes + (isCurrentlyLiked ? 1 : -1) } : msg
-        )
+      setMessages((prev) =>
+        prev.map((msg) =>
+          msg.id === id
+            ? { ...msg, likes: msg.likes + (isCurrentlyLiked ? 1 : -1) }
+            : msg,
+        ),
       );
-      setLocalLikes(prev => ({
+      setLocalLikes((prev) => ({
         ...prev,
-        [id]: !prev[id]
+        [id]: !prev[id],
       }));
     } finally {
       setTimeout(() => setLikingMessageId(null), 1000);
@@ -154,21 +171,21 @@ export default function Wall() {
   const totalLikes = messages.reduce((total, msg) => total + msg.likes, 0);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 to-black text-white">
+    <div className="text-white">
       <div className="px-4 md:px-6 py-8 max-w-7xl mx-auto">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-8"
+          className="mb-8"
         >
-          <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent mb-4">
-            Sign My Wall
+          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
+            The guestbook.
           </h1>
-          <p className="text-lg text-gray-300 max-w-2xl mx-auto">
-            Leave a message, share your thoughts, or just say hi! So I know you were here.
+          <p className="text-base text-muted-foreground max-w-2xl">
+            Leave a message, share your thoughts, or just say hi! So I know you
+            were here.
           </p>
-          <div className="w-20 h-1 bg-gradient-to-r from-cyan-500 to-blue-500 mx-auto mt-4 rounded-full"></div>
         </motion.div>
 
         {/* Compact Message Form - Side by Side Layout */}
@@ -182,7 +199,10 @@ export default function Wall() {
           <div className="flex flex-col md:flex-row gap-4">
             {/* Name Input */}
             <div className="flex-1">
-              <label htmlFor="name" className="block text-sm font-medium text-gray-300 mb-2">
+              <label
+                htmlFor="name"
+                className="block text-sm font-medium text-gray-300 mb-2"
+              >
                 Your Name
               </label>
               <input
@@ -190,7 +210,9 @@ export default function Wall() {
                 type="text"
                 placeholder="Enter your name"
                 value={newMessage.name}
-                onChange={(e) => setNewMessage(prev => ({ ...prev, name: e.target.value }))}
+                onChange={(e) =>
+                  setNewMessage((prev) => ({ ...prev, name: e.target.value }))
+                }
                 disabled={isSubmitting}
                 className="w-full bg-gray-700/50 border border-gray-600/30 rounded-xl px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all text-sm"
               />
@@ -198,7 +220,10 @@ export default function Wall() {
 
             {/* Message Input */}
             <div className="flex-1">
-              <label htmlFor="message" className="block text-sm font-medium text-gray-300 mb-2">
+              <label
+                htmlFor="message"
+                className="block text-sm font-medium text-gray-300 mb-2"
+              >
                 Your Message
               </label>
               <input
@@ -206,7 +231,12 @@ export default function Wall() {
                 type="text"
                 placeholder="Leave your message here"
                 value={newMessage.message}
-                onChange={(e) => setNewMessage(prev => ({ ...prev, message: e.target.value }))}
+                onChange={(e) =>
+                  setNewMessage((prev) => ({
+                    ...prev,
+                    message: e.target.value,
+                  }))
+                }
                 disabled={isSubmitting}
                 className="w-full bg-gray-700/50 border border-gray-600/30 rounded-xl px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all text-sm"
               />
@@ -216,11 +246,15 @@ export default function Wall() {
             <div className="flex items-end">
               <button
                 type="submit"
-                disabled={isSubmitting || !newMessage.name.trim() || !newMessage.message.trim()}
+                disabled={
+                  isSubmitting ||
+                  !newMessage.name.trim() ||
+                  !newMessage.message.trim()
+                }
                 className="w-full md:w-auto bg-gradient-to-r from-cyan-600 to-blue-600 text-white px-6 py-3 rounded-xl font-medium hover:from-cyan-500 hover:to-blue-500 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/30 text-sm h-[50px]"
               >
                 <Send className="w-4 h-4" />
-                {isSubmitting ? 'Posting...' : 'Sign'}
+                {isSubmitting ? "Posting..." : "Sign"}
               </button>
             </div>
           </div>
@@ -235,7 +269,8 @@ export default function Wall() {
         >
           <div className="flex items-center justify-between mb-6">
             <h2 className="text-2xl font-bold">
-              Wall Messages <span className="text-cyan-400">({messages.length})</span>
+              Wall Messages{" "}
+              <span className="text-cyan-400">({messages.length})</span>
             </h2>
             <div className="flex items-center gap-2 text-sm text-gray-400">
               <Heart className="w-4 h-4 text-red-400" />
@@ -248,6 +283,14 @@ export default function Wall() {
             <div className="text-center py-16">
               <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-cyan-500"></div>
             </div>
+          ) : fetchError ? (
+            <div role="alert" className="empty-results">
+              <h3>Messages couldn’t load</h3>
+              <p>The guestbook is temporarily unavailable. Please try again.</p>
+              <button onClick={fetchMessages} className="secondary-link">
+                Try again
+              </button>
+            </div>
           ) : messages.length === 0 ? (
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -255,7 +298,9 @@ export default function Wall() {
               className="text-center py-16"
             >
               <MessageSquare className="w-16 h-16 text-gray-500 mx-auto mb-4" />
-              <h3 className="text-lg font-semibold text-white mb-2">No messages yet</h3>
+              <h3 className="text-lg font-semibold text-white mb-2">
+                No messages yet
+              </h3>
               <p className="text-gray-400">Be the first to leave a message!</p>
             </motion.div>
           ) : (
@@ -264,7 +309,7 @@ export default function Wall() {
                 {messages.map((message, index) => (
                   <motion.div
                     key={message.id}
-                    ref={el => messageRefs.current[index] = el}
+                    ref={(el) => (messageRefs.current[index] = el)}
                     initial={{ opacity: 0, scale: 0.9, y: 20 }}
                     animate={{ opacity: 1, scale: 1, y: 0 }}
                     exit={{ opacity: 0, scale: 0.9 }}
@@ -272,7 +317,7 @@ export default function Wall() {
                       duration: 0.4,
                       delay: index * 0.05,
                       type: "spring",
-                      stiffness: 100
+                      stiffness: 100,
                     }}
                     layout
                   >
@@ -291,11 +336,11 @@ export default function Wall() {
                               initial={{ scale: 0, rotate: -15 }}
                               animate={{
                                 scale: [0, 1.2, 1],
-                                rotate: [-15, 5, 0]
+                                rotate: [-15, 5, 0],
                               }}
                               transition={{
                                 duration: 0.6,
-                                times: [0, 0.6, 1]
+                                times: [0, 0.6, 1],
                               }}
                               className="text-red-500"
                             >
@@ -310,13 +355,13 @@ export default function Wall() {
                                 animate={{
                                   scale: [0, 1, 0],
                                   opacity: [0, 1, 0],
-                                  x: Math.cos((i * 72) * Math.PI / 180) * 40,
-                                  y: Math.sin((i * 72) * Math.PI / 180) * 40
+                                  x: Math.cos((i * 72 * Math.PI) / 180) * 40,
+                                  y: Math.sin((i * 72 * Math.PI) / 180) * 40,
                                 }}
                                 transition={{
                                   duration: 1.2,
                                   delay: i * 0.1,
-                                  ease: "easeOut"
+                                  ease: "easeOut",
                                 }}
                                 className="absolute"
                               >
@@ -357,15 +402,19 @@ export default function Wall() {
                           >
                             <motion.div
                               animate={{
-                                scale: likingMessageId === message.id ? [1, 1.4, 1] : 1
+                                scale:
+                                  likingMessageId === message.id
+                                    ? [1, 1.4, 1]
+                                    : 1,
                               }}
                               transition={{ duration: 0.4 }}
                             >
                               <Heart
-                                className={`w-5 h-5 cursor-pointer transition-all duration-300 ${isLiked(message.id)
-                                  ? 'text-red-500 fill-current'
-                                  : 'text-gray-400 group-hover/like:text-red-400'
-                                  }`}
+                                className={`w-5 h-5 cursor-pointer transition-all duration-300 ${
+                                  isLiked(message.id)
+                                    ? "text-red-500 fill-current"
+                                    : "text-gray-400 group-hover/like:text-red-400"
+                                }`}
                               />
                             </motion.div>
 
@@ -376,19 +425,24 @@ export default function Wall() {
                                   {[1, 2, 3, 4].map((i) => (
                                     <motion.div
                                       key={i}
-                                      initial={{ scale: 0, opacity: 0, y: 0, x: 0 }}
+                                      initial={{
+                                        scale: 0,
+                                        opacity: 0,
+                                        y: 0,
+                                        x: 0,
+                                      }}
                                       animate={{
                                         scale: [0, 1, 0.5],
                                         opacity: [0, 1, 0],
-                                        y: -50 - (i * 15),
+                                        y: -50 - i * 15,
                                         x: Math.sin(i * 0.8) * 30,
-                                        rotate: Math.random() * 30 - 15
+                                        rotate: Math.random() * 30 - 15,
                                       }}
                                       exit={{ opacity: 0 }}
                                       transition={{
                                         duration: 1.8,
                                         delay: i * 0.15,
-                                        ease: "easeOut"
+                                        ease: "easeOut",
                                       }}
                                       className="absolute inset-0 flex items-center justify-center pointer-events-none"
                                     >
@@ -419,12 +473,15 @@ export default function Wall() {
           transition={{ delay: 0.3 }}
           className="bg-gray-800/40 backdrop-blur-sm rounded-2xl p-6 md:p-8 text-center border border-gray-700/20"
         >
-          <h2 className="text-xl font-bold text-white mb-3">Want to connect privately?</h2>
+          <h2 className="text-xl font-bold text-white mb-3">
+            Want to connect privately?
+          </h2>
           <p className="text-gray-300 mb-6 max-w-md mx-auto">
-            Feel free to reach out via email for collaborations, opportunities, or just to chat!
+            Feel free to reach out via email for collaborations, opportunities,
+            or just to chat!
           </p>
           <a
-            href="mailto:samueladisi555@gmail.com"
+            href="mailto:jhay@luxid.dev"
             className="inline-flex items-center gap-2 bg-gradient-to-r from-cyan-600 to-blue-600 text-white px-6 py-3 rounded-xl font-medium hover:from-cyan-500 hover:to-blue-500 transition-all duration-300 mb-8 shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/30"
           >
             <Mail className="w-4 h-4" />
@@ -434,7 +491,7 @@ export default function Wall() {
           {/* Social Links */}
           <div className="flex justify-center gap-5 pt-6 border-t border-gray-700/30">
             <a
-              href="https://github.com/JhayCodes"
+              href="https://github.com/jhayonline"
               target="_blank"
               rel="noopener noreferrer"
               className="p-3 bg-gray-700/50 rounded-xl text-gray-300 hover:text-white hover:bg-cyan-500/10 transition-all duration-300"
@@ -443,7 +500,7 @@ export default function Wall() {
               <Github className="w-5 h-5" />
             </a>
             <a
-              href="https://linkedin.com/in/samueltagoe"
+              href="https://www.linkedin.com/in/samuel-tagoe-9116472b4/"
               target="_blank"
               rel="noopener noreferrer"
               className="p-3 bg-gray-700/50 rounded-xl text-gray-300 hover:text-white hover:bg-blue-500/10 transition-all duration-300"
@@ -452,7 +509,7 @@ export default function Wall() {
               <Linkedin className="w-5 h-5" />
             </a>
             <a
-              href="https://instagram.com"
+              href="https://www.instagram.com/jhay_the.programmer/"
               target="_blank"
               rel="noopener noreferrer"
               className="p-3 bg-gray-700/50 rounded-xl text-gray-300 hover:text-white hover:bg-pink-500/10 transition-all duration-300"
