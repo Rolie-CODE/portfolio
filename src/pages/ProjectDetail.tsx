@@ -379,12 +379,12 @@ export default function ProjectDetail() {
               </a>
             </Button>
           )}
-          <Button variant="outline" asChild>
+          {project.githubUrl && <Button variant="outline" asChild>
             <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
               <Github className="w-4 h-4 mr-2" />
               View Source Code
             </a>
-          </Button>
+          </Button>}
         </div>
       </motion.div>
 
@@ -449,7 +449,7 @@ export default function ProjectDetail() {
 
       {/* Detailed Description */}
       <motion.div variants={itemVariants}>
-        <Card className="bg-gray-800 border-gray-700">
+        <Card className="content-panel">
           <CardHeader>
             <h2 className="text-xl md:text-2xl font-bold text-white">About This Project</h2>
           </CardHeader>
@@ -465,7 +465,7 @@ export default function ProjectDetail() {
       <div className="grid md:grid-cols-2 gap-4 md:gap-6">
         {/* Technologies */}
         <motion.div variants={itemVariants}>
-          <Card className="bg-gray-800 border-gray-700 h-full">
+          <Card className="content-panel h-full">
             <CardHeader>
               <div className="flex items-center gap-3">
                 <div className="p-2 bg-cyan-600/20 rounded-lg">
@@ -488,7 +488,7 @@ export default function ProjectDetail() {
 
         {/* Key Features */}
         <motion.div variants={itemVariants}>
-          <Card className="bg-gray-800 border-gray-700 h-full">
+          <Card className="content-panel h-full">
             <CardHeader>
               <div className="flex items-center gap-3">
                 <div className="p-2 bg-blue-600/20 rounded-lg">
@@ -512,7 +512,7 @@ export default function ProjectDetail() {
 
         {/* Challenges */}
         <motion.div variants={itemVariants}>
-          <Card className="bg-gray-800 border-gray-700 h-full">
+          <Card className="content-panel h-full">
             <CardHeader>
               <div className="flex items-center gap-3">
                 <div className="p-2 bg-yellow-600/20 rounded-lg">
@@ -535,7 +535,7 @@ export default function ProjectDetail() {
 
         {/* Solutions */}
         <motion.div variants={itemVariants}>
-          <Card className="bg-gray-800 border-gray-700 h-full">
+          <Card className="content-panel h-full">
             <CardHeader>
               <div className="flex items-center gap-3">
                 <div className="p-2 bg-green-600/20 rounded-lg">

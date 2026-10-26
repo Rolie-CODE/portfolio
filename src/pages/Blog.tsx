@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import {
   Calendar,
   Clock,
@@ -7,7 +7,8 @@ import {
   BookOpen,
   Tag,
   Search,
-  Filter
+  Filter,
+  X
 } from 'lucide-react';
 
 import blog1 from "@/assets/blog1.jpg";
@@ -55,6 +56,7 @@ const blogPosts = [
 
 
 export default function Blog() {
+  const searchInput = useRef<HTMLInputElement>(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedTag, setSelectedTag] = useState('all');
 
@@ -92,8 +94,8 @@ export default function Blog() {
         >
           {/* Header */}
           <div>
-            <h1 className="text-4xl font-bold text-white mb-6">Blog</h1>
-            <div className="w-16 h-1 bg-cyan-400 mb-8"></div>
+            <h1 className="text-4xl font-bold text-white mb-6">Notes from the journey.</h1>
+            <p className="text-muted-foreground">Thoughts on software, learning, and the things that keep me curious.</p>
           </div>
 
           {/* Filters */}
@@ -106,17 +108,21 @@ export default function Blog() {
             <div className="flex-1 relative">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
               <input
+                ref={searchInput}
+                aria-label="Search articles"
                 type="text"
                 placeholder="Search articles..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className="w-full bg-gray-700 border border-gray-600 rounded-lg px-10 py-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-cyan-500"
               />
+              {searchTerm && <button aria-label="Clear article search" className="absolute right-3 top-1/2 -translate-y-1/2 p-1" onClick={() => { setSearchTerm(''); searchInput.current?.focus(); }}><X size={16} /></button>}
             </div>
             <div className="w-full sm:w-48">
               <div className="relative">
                 <Filter className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
                 <select
+                  aria-label="Filter articles by topic"
                   value={selectedTag}
                   onChange={(e) => setSelectedTag(e.target.value)}
                   className="w-full bg-gray-700 border border-gray-600 rounded-lg px-10 py-3 text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 appearance-none"
@@ -145,7 +151,7 @@ export default function Blog() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 whileHover={{ y: -5 }}
-                className="bg-gray-700 rounded-xl overflow-hidden hover:bg-gray-600 transition-all duration-300 group"
+                className="content-panel rounded-xl overflow-hidden hover:border-cyan-500/40 transition-all duration-300 group"
               >
                 <div className="relative overflow-hidden">
                   <img
@@ -157,7 +163,7 @@ export default function Blog() {
                 </div>
 
                 <div className="p-6 space-y-4">
-                  <div className="flex items-center gap-4 text-sm text-gray-400">
+                  <div className="flex flex-wrap items-center gap-3 text-xs text-gray-400">
                     <div className="flex items-center gap-2">
                       <Calendar className="w-4 h-4" />
                       <span>{formatDate(post.date)}</span>
@@ -178,20 +184,22 @@ export default function Blog() {
 
                   <div className="flex flex-wrap gap-2">
                     {post.tags.map((tag) => (
-                      <span
+                      <button
+                        type="button"
+                        aria-pressed={selectedTag === tag}
                         key={tag}
                         className="px-2 py-1 bg-cyan-600/20 text-cyan-400 rounded text-xs cursor-pointer"
                         onClick={() => setSelectedTag(tag)}
                       >
                         {tag}
-                      </span>
+                      </button>
                     ))}
                   </div>
 
-                  <button className="w-full bg-cyan-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-cyan-700 transition-colors flex items-center justify-center gap-2 group-hover:gap-3">
-                    Read Article
+                  <a href={post.link} target="_blank" rel="noreferrer" className="w-full bg-cyan-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-cyan-700 transition-colors flex items-center justify-center gap-2 group-hover:gap-3">
+                    Read article
                     <ArrowRight className="w-4 h-4 transition-all" />
-                  </button>
+                  </a>
                 </div>
               </motion.article>
             ))}

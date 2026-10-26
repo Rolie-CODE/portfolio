@@ -224,7 +224,7 @@ export default function Resume() {
             </p>
             <button
               onClick={handleDownloadResume}
-              className="bg-gradient-to-r from-cyan-500 to-blue-500 text-white px-6 py-3 rounded-lg font-medium hover:from-cyan-400 hover:to-blue-400 transition-all duration-300 flex items-center gap-2"
+              className="primary-link"
             >
               <Download className="w-4 h-4" />
               Download Resume
@@ -242,7 +242,7 @@ export default function Resume() {
 
             <div className="grid md:grid-cols-2 gap-6">
               {skills.map((group) => (
-                <div key={group.category} className="bg-gray-700 rounded-xl p-6">
+                <div key={group.category} className="content-panel rounded-xl p-6">
                   <h3 className="text-lg font-semibold text-white mb-4">{group.category}</h3>
                   <div className="flex flex-wrap gap-4">
                     {group.items.map(({ name, icon: Icon, color }) => (
@@ -282,7 +282,7 @@ export default function Resume() {
                     />
                   )}
 
-                  <div className="bg-gray-700 rounded-xl p-4 sm:p-6 hover:bg-gray-650 transition-all duration-300">
+                  <div className="content-panel rounded-xl p-4 sm:p-6 hover:bg-gray-650 transition-all duration-300">
                     <div className="flex flex-col sm:flex-row items-start gap-4">
                       <div className="w-12 h-12 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-lg flex items-center justify-center flex-shrink-0">
                         <Briefcase className="w-6 h-6 text-white" />
@@ -344,7 +344,7 @@ export default function Resume() {
             </div>
 
             {education.map((edu, index) => (
-              <div key={index} className="bg-gray-700 rounded-xl p-6">
+              <div key={index} className="content-panel rounded-xl p-6">
                 <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-4">
                   <div className="space-y-2">
                     <h3 className="text-xl font-semibold text-white">{edu.degree}</h3>
@@ -382,14 +382,14 @@ export default function Resume() {
 
           {/* Contact CTA */}
           <div className="text-center">
-            <div className="bg-gray-700 rounded-xl p-8">
+            <div className="content-panel rounded-xl p-8">
               <h2 className="text-2xl font-bold text-white mb-4">Let's Work Together</h2>
               <p className="text-gray-300 max-w-xl mx-auto mb-6">
                 I'm always open to discussing new opportunities, collaborations, or just connecting with fellow developers and entrepreneurs.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <a
-                  href="mailto:jhaycodes999@gmail.com"
+                  href="mailto:jhay@luxid.dev"
                   className="px-6 py-3 bg-gradient-to-r from-cyan-500 to-blue-500 text-white rounded-lg font-medium hover:from-cyan-400 hover:to-blue-400 transition-all duration-300 inline-flex items-center justify-center gap-2"
                 >
                   <ExternalLink className="w-4 h-4" />
@@ -397,7 +397,7 @@ export default function Resume() {
                 </a>
                 <button
                   onClick={handleDownloadResume}
-                  className="px-6 py-3 border border-gray-600 text-gray-200 rounded-lg font-medium hover:bg-gray-600 transition-all duration-300 inline-flex items-center justify-center gap-2"
+                  className="px-6 py-3 border border-gray-600 text-gray-200 rounded-lg font-medium hover:border-cyan-500/40 transition-all duration-300 inline-flex items-center justify-center gap-2"
                 >
                   <Download className="w-4 h-4" />
                   Download Resume
