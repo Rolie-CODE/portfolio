@@ -49,7 +49,7 @@ export function PortfolioLayout() {
           </nav>
           <div className="header-actions">
             <ThemeToggle />
-            <a className="header-contact" href="mailto:jhay@luxid.dev">
+            <a className="header-contact" href="mailto:jhayonline.dev@gmail.com">
               Let’s talk <ArrowUpRight size={16} />
             </a>
           </div>
@@ -85,7 +85,7 @@ export function PortfolioLayout() {
             >
               <Linkedin size={18} />
             </a>
-            <a href="mailto:jhay@luxid.dev" aria-label="Email Samuel">
+            <a href="mailto:jhayonline.dev@gmail.com" aria-label="Email Samuel">
               <Mail size={18} />
             </a>
           </div>

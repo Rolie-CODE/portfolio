@@ -68,7 +68,7 @@ export function About() {
             <Link to="/projects" className="primary-link">
               Explore my work <ArrowUpRight size={17} />
             </Link>
-            <a href="mailto:jhay@luxid.dev" className="secondary-link">
+            <a href="mailto:jhayonline.dev@gmail.com" className="secondary-link">
               Let’s talk <ArrowRight size={16} />
             </a>
           </div>
@@ -229,14 +229,14 @@ export function About() {
           <p>Let’s turn it into something people love to use.</p>
         </div>
         <a
-          href="mailto:jhay@luxid.dev"
+          href="mailto:jhayonline.dev@gmail.com"
           className="contact-orb"
           aria-label="Email Samuel to discuss your project"
         >
           <ArrowUpRight size={45} strokeWidth={1.3} />
         </a>
-        <a className="contact-email" href="mailto:jhay@luxid.dev">
-          jhay@luxid.dev <ArrowUpRight size={15} />
+        <a className="contact-email" href="mailto:jhayonline.dev@gmail.com">
+          jhayonline.dev@gmail.com <ArrowUpRight size={15} />
         </a>
       </section>
     </>
