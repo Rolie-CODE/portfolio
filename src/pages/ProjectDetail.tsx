@@ -215,7 +215,7 @@ export default function ProjectDetail() {
   if (!project) {
     return (
       <div className="text-center py-12">
-        <h1 className="text-2xl font-bold text-white mb-4">
+        <h1 className="text-2xl font-bold text-foreground mb-4">
           Project Not Found
         </h1>
         <Button onClick={() => navigate("/projects")} variant="outline">
@@ -261,10 +261,10 @@ export default function ProjectDetail() {
 
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
           <div className="space-y-2 flex-1">
-            <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white">
+            <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold text-foreground">
               {project.name}
             </h1>
-            <p className="text-lg md:text-xl text-gray-300">
+            <p className="text-lg md:text-xl text-muted-foreground">
               {project.description}
             </p>
           </div>
@@ -272,7 +272,7 @@ export default function ProjectDetail() {
         </div>
 
         {/* Quick Info */}
-        <div className="flex flex-wrap gap-4 md:gap-6 text-sm text-gray-400">
+        <div className="flex flex-wrap gap-4 md:gap-6 text-sm text-muted-foreground">
           <div className="flex items-center gap-2">
             <Calendar className="w-4 h-4" />
             <span>{project.timeline}</span>
@@ -316,7 +316,7 @@ export default function ProjectDetail() {
 
       {/* Image Gallery */}
       <motion.div variants={itemVariants} className="space-y-4">
-        <h2 className="text-xl md:text-2xl font-bold text-white">
+        <h2 className="text-xl md:text-2xl font-bold text-foreground">
           Project Gallery
         </h2>
 
@@ -331,7 +331,7 @@ export default function ProjectDetail() {
             <img
               src={project.images[currentImageIndex]}
               alt={`${project.name} screenshot ${currentImageIndex + 1}`}
-              className="w-full h-48 sm:h-64 md:h-80 lg:h-96 object-cover object-top rounded-xl border border-gray-700"
+              className="w-full h-48 sm:h-64 md:h-80 lg:h-96 object-cover object-top rounded-xl border border-border"
             />
             <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300 rounded-xl flex items-center justify-center">
               <div className="opacity-0 group-hover:opacity-100 transition-all duration-300">
@@ -388,8 +388,8 @@ export default function ProjectDetail() {
                   alt={`${project.name} thumbnail ${index + 1}`}
                   className={`w-16 h-16 sm:w-20 sm:h-20 object-cover rounded-lg border-2 cursor-pointer flex-shrink-0 transition-all duration-200 ${
                     index === currentImageIndex
-                      ? "border-cyan-400"
-                      : "border-gray-600 hover:border-cyan-400/50"
+                      ? "border-accent-text"
+                      : "border-border hover:border-primary/60"
                   }`}
                 />
               </button>
@@ -455,7 +455,7 @@ export default function ProjectDetail() {
             <Button
               variant="secondary"
               size="icon"
-              className="absolute top-2 right-2 bg-gray-800/80 hover:bg-gray-700/80"
+              className="absolute top-2 right-2 bg-background/80 hover:bg-background"
               onClick={() => setIsModalOpen(false)}
             >
               <X className="w-4 h-4" />
@@ -467,7 +467,7 @@ export default function ProjectDetail() {
                 <Button
                   variant="secondary"
                   size="icon"
-                  className="absolute left-2 top-1/2 transform -translate-y-1/2 bg-gray-800/80 hover:bg-gray-700/80"
+                  className="absolute left-2 top-1/2 transform -translate-y-1/2 bg-background/80 hover:bg-background"
                   onClick={prevImage}
                 >
                   <ChevronLeft className="w-4 h-4" />
@@ -476,7 +476,7 @@ export default function ProjectDetail() {
                 <Button
                   variant="secondary"
                   size="icon"
-                  className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-gray-800/80 hover:bg-gray-700/80"
+                  className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-background/80 hover:bg-background"
                   onClick={nextImage}
                 >
                   <ChevronRight className="w-4 h-4" />
