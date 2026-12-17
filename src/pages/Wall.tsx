@@ -171,7 +171,7 @@ export default function Wall() {
   const totalLikes = messages.reduce((total, msg) => total + msg.likes, 0);
 
   return (
-    <div className="text-white">
+    <div className="text-foreground">
       <div className="px-4 md:px-6 py-8 max-w-7xl mx-auto">
         {/* Header */}
         <motion.div
@@ -179,7 +179,7 @@ export default function Wall() {
           animate={{ opacity: 1, y: 0 }}
           className="mb-8"
         >
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
+          <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
             The guestbook.
           </h1>
           <p className="text-base text-muted-foreground max-w-2xl">
@@ -194,14 +194,14 @@ export default function Wall() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
           onSubmit={handleSubmit}
-          className="bg-gray-800/50 backdrop-blur-sm rounded-2xl p-5 mb-10 border border-gray-700/30 shadow-xl"
+          className="bg-card backdrop-blur-sm rounded-2xl p-5 mb-10 border border-border shadow-xl"
         >
           <div className="flex flex-col md:flex-row gap-4">
             {/* Name Input */}
             <div className="flex-1">
               <label
                 htmlFor="name"
-                className="block text-sm font-medium text-gray-300 mb-2"
+                className="block text-sm font-medium text-muted-foreground mb-2"
               >
                 Your Name
               </label>
@@ -214,7 +214,7 @@ export default function Wall() {
                   setNewMessage((prev) => ({ ...prev, name: e.target.value }))
                 }
                 disabled={isSubmitting}
-                className="w-full bg-gray-700/50 border border-gray-600/30 rounded-xl px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all text-sm"
+                className="w-full bg-muted border border-border rounded-xl px-4 py-3 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent transition-all text-sm"
               />
             </div>
 
@@ -222,7 +222,7 @@ export default function Wall() {
             <div className="flex-1">
               <label
                 htmlFor="message"
-                className="block text-sm font-medium text-gray-300 mb-2"
+                className="block text-sm font-medium text-muted-foreground mb-2"
               >
                 Your Message
               </label>
@@ -238,7 +238,7 @@ export default function Wall() {
                   }))
                 }
                 disabled={isSubmitting}
-                className="w-full bg-gray-700/50 border border-gray-600/30 rounded-xl px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all text-sm"
+                className="w-full bg-muted border border-border rounded-xl px-4 py-3 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent transition-all text-sm"
               />
             </div>
 
@@ -251,7 +251,7 @@ export default function Wall() {
                   !newMessage.name.trim() ||
                   !newMessage.message.trim()
                 }
-                className="w-full md:w-auto bg-gradient-to-r from-cyan-600 to-blue-600 text-white px-6 py-3 rounded-xl font-medium hover:from-cyan-500 hover:to-blue-500 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/30 text-sm h-[50px]"
+                className="w-full md:w-auto bg-primary text-primary-foreground px-6 py-3 rounded-xl font-medium hover:bg-primary-glow transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-lg shadow-primary/20 hover:shadow-primary/30 text-sm h-[50px]"
               >
                 <Send className="w-4 h-4" />
                 {isSubmitting ? "Posting..." : "Sign"}
@@ -270,9 +270,9 @@ export default function Wall() {
           <div className="flex items-center justify-between mb-6">
             <h2 className="text-2xl font-bold">
               Wall Messages{" "}
-              <span className="text-cyan-400">({messages.length})</span>
+              <span className="text-accent-text">({messages.length})</span>
             </h2>
-            <div className="flex items-center gap-2 text-sm text-gray-400">
+            <div className="flex items-center gap-2 text-sm text-muted-foreground">
               <Heart className="w-4 h-4 text-red-400" />
               <span>{totalLikes} likes</span>
             </div>
@@ -281,7 +281,7 @@ export default function Wall() {
           {/* Brick Wall Layout */}
           {loading ? (
             <div className="text-center py-16">
-              <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-cyan-500"></div>
+              <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-accent-text"></div>
             </div>
           ) : fetchError ? (
             <div role="alert" className="empty-results">
@@ -297,11 +297,11 @@ export default function Wall() {
               animate={{ opacity: 1, y: 0 }}
               className="text-center py-16"
             >
-              <MessageSquare className="w-16 h-16 text-gray-500 mx-auto mb-4" />
-              <h3 className="text-lg font-semibold text-white mb-2">
+              <MessageSquare className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
+              <h3 className="text-lg font-semibold text-foreground mb-2">
                 No messages yet
               </h3>
-              <p className="text-gray-400">Be the first to leave a message!</p>
+              <p className="text-muted-foreground">Be the first to leave a message!</p>
             </motion.div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -321,7 +321,7 @@ export default function Wall() {
                     }}
                     layout
                   >
-                    <div className="bg-gray-800/40 backdrop-blur-sm rounded-xl p-5 border border-gray-700/20 hover:border-cyan-500/30 transition-all duration-300 hover:shadow-lg hover:shadow-cyan-500/10 group relative overflow-hidden">
+                    <div className="bg-card backdrop-blur-sm rounded-xl p-5 border border-border hover:border-primary/60 transition-all duration-300 hover:shadow-lg hover:shadow-primary/10 group relative overflow-hidden">
                       {/* Enhanced Like animation overlay */}
                       <AnimatePresence>
                         {likingMessageId === message.id && (
@@ -373,14 +373,14 @@ export default function Wall() {
                       </AnimatePresence>
 
                       <div className="flex items-start gap-3 mb-3">
-                        <div className="w-10 h-10 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-full flex items-center justify-center flex-shrink-0 text-white font-semibold text-sm">
+                        <div className="w-10 h-10 bg-primary rounded-full flex items-center justify-center flex-shrink-0 text-primary-foreground font-semibold text-sm">
                           {getInitials(message.name)}
                         </div>
                         <div className="flex-1 min-w-0">
-                          <h3 className="font-semibold text-white truncate group-hover:text-cyan-400 transition-colors">
+                          <h3 className="font-semibold text-foreground truncate group-hover:text-accent-text transition-colors">
                             @{message.name}
                           </h3>
-                          <div className="flex items-center gap-2 text-xs text-gray-400 mt-1">
+                          <div className="flex items-center gap-2 text-xs text-muted-foreground mt-1">
                             <Calendar className="w-3 h-3" />
                             <span>{formatDate(message.createdAt)}</span>
                             <Clock className="w-3 h-3 ml-2" />
@@ -389,11 +389,11 @@ export default function Wall() {
                         </div>
                       </div>
 
-                      <p className="text-gray-300 text-sm line-clamp-4 group-hover:text-gray-200 transition-colors leading-relaxed">
+                      <p className="text-muted-foreground text-sm line-clamp-4 group-hover:text-foreground transition-colors leading-relaxed">
                         {message.message}
                       </p>
 
-                      <div className="flex items-center justify-between mt-4 pt-3 border-t border-gray-700/30">
+                      <div className="flex items-center justify-between mt-4 pt-3 border-t border-border">
                         <div className="flex items-center gap-2">
                           <motion.button
                             whileTap={{ scale: 0.8 }}
@@ -413,7 +413,7 @@ export default function Wall() {
                                 className={`w-5 h-5 cursor-pointer transition-all duration-300 ${
                                   isLiked(message.id)
                                     ? "text-red-500 fill-current"
-                                    : "text-gray-400 group-hover/like:text-red-400"
+                                    : "text-muted-foreground group-hover/like:text-red-400"
                                 }`}
                               />
                             </motion.div>
@@ -453,7 +453,7 @@ export default function Wall() {
                               )}
                             </AnimatePresence>
                           </motion.button>
-                          <span className="text-sm text-gray-400 min-w-[20px] font-medium">
+                          <span className="text-sm text-muted-foreground min-w-[20px] font-medium">
                             {message.likes}
                           </span>
                         </div>
@@ -471,30 +471,30 @@ export default function Wall() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
-          className="bg-gray-800/40 backdrop-blur-sm rounded-2xl p-6 md:p-8 text-center border border-gray-700/20"
+          className="bg-card backdrop-blur-sm rounded-2xl p-6 md:p-8 text-center border border-border"
         >
-          <h2 className="text-xl font-bold text-white mb-3">
+          <h2 className="text-xl font-bold text-foreground mb-3">
             Want to connect privately?
           </h2>
-          <p className="text-gray-300 mb-6 max-w-md mx-auto">
+          <p className="text-muted-foreground mb-6 max-w-md mx-auto">
             Feel free to reach out via email for collaborations, opportunities,
             or just to chat!
           </p>
           <a
             href="mailto:jhay@luxid.dev"
-            className="inline-flex items-center gap-2 bg-gradient-to-r from-cyan-600 to-blue-600 text-white px-6 py-3 rounded-xl font-medium hover:from-cyan-500 hover:to-blue-500 transition-all duration-300 mb-8 shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/30"
+            className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-xl font-medium hover:bg-primary-glow transition-all duration-300 mb-8 shadow-lg shadow-primary/20 hover:shadow-primary/30"
           >
             <Mail className="w-4 h-4" />
             Send Email
           </a>
 
           {/* Social Links */}
-          <div className="flex justify-center gap-5 pt-6 border-t border-gray-700/30">
+          <div className="flex justify-center gap-5 pt-6 border-t border-border">
             <a
               href="https://github.com/jhayonline"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-3 bg-gray-700/50 rounded-xl text-gray-300 hover:text-white hover:bg-cyan-500/10 transition-all duration-300"
+              className="p-3 bg-muted rounded-xl text-muted-foreground hover:text-foreground hover:bg-primary/10 transition-all duration-300"
               aria-label="GitHub"
             >
               <Github className="w-5 h-5" />
@@ -503,7 +503,7 @@ export default function Wall() {
               href="https://www.linkedin.com/in/samuel-tagoe-9116472b4/"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-3 bg-gray-700/50 rounded-xl text-gray-300 hover:text-white hover:bg-blue-500/10 transition-all duration-300"
+              className="p-3 bg-muted rounded-xl text-muted-foreground hover:text-foreground hover:bg-primary/10 transition-all duration-300"
               aria-label="LinkedIn"
             >
               <Linkedin className="w-5 h-5" />
@@ -512,7 +512,7 @@ export default function Wall() {
               href="https://www.instagram.com/jhay_the.programmer/"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-3 bg-gray-700/50 rounded-xl text-gray-300 hover:text-white hover:bg-pink-500/10 transition-all duration-300"
+              className="p-3 bg-muted rounded-xl text-muted-foreground hover:text-foreground hover:bg-primary/10 transition-all duration-300"
               aria-label="Instagram"
             >
               <Instagram className="w-5 h-5" />
