@@ -223,8 +223,13 @@ try {
       'document.querySelector("[role=alert]")?.innerText || "Messages loaded or loading"',
     ),
   );
+  await navigate("/resume");
+  // Dev servers answer missing files with index.html, so check the type too.
+  const cv = await fetch(
+    await evaluate('document.querySelector("a[download]").href'),
+  );
   assert(
-    (await fetch(`${base}/Samuel_Tagoe_CV.pdf`)).ok,
+    cv.ok && cv.headers.get("content-type")?.includes("application/pdf"),
     "Resume PDF is available",
   );
   await cdp("Emulation.setEmulatedMedia", {
