@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-Vite prints the active local address. The guestbook uses `VITE_API_URL` and requires its existing backend.
+Vite prints the active local address.
 
 ## Verification
 
@@ -25,6 +25,6 @@ For browser checks, start a dedicated Chrome instance with remote debugging, the
 CHROME_DEBUG_URL=http://127.0.0.1:9333 PORTFOLIO_URL=http://localhost:8081 node scripts/verify-ui.mjs
 ```
 
-The script requires Node 22+ and visits all routes at 1440px, 390px, and 320px. It checks overflow, navigation, project search and clearing, theme switching, gallery focus trapping and restoration, resume availability, and reduced-motion rendering. It writes screenshots to `/tmp/portfolio-*.png` and does not post guestbook messages.
+The script requires Node 22+ and visits all routes at 1440px, 390px, and 320px. It checks overflow, navigation, project search and clearing, theme switching, gallery focus trapping and restoration, resume availability, and reduced-motion rendering. It writes screenshots to `/tmp/portfolio-*.png`.
 
-The redesign passed the production build, TypeScript, browser checks, and static UI audit. ESLint has no errors and seven existing Fast Refresh warnings in shared UI primitives. Local guestbook loading was unavailable; error recovery was verified, but live posting was not.
+The redesign passed the production build, TypeScript, browser checks, and static UI audit. ESLint has no errors and seven existing Fast Refresh warnings in shared UI primitives.

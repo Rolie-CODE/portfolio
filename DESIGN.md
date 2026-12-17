@@ -17,7 +17,7 @@ A personal software studio for prospective collaborators and employers. Lead wit
 
 ## Behavior
 
-Shared navigation across all routes; visible current page, keyboard focus, skip link. Mobile navigation stays in flow and exposes all destinations. Contact links use the existing desktop profile's email. Project cards link to existing detail routes. Preserve gallery, resume, wall, and filtering functionality. Respect reduced motion and keep scrollbars usable.
+Shared navigation across all routes; visible current page, keyboard focus, skip link. Mobile navigation stays in flow and exposes all destinations. Contact links use the existing desktop profile's email. Project cards link to existing detail routes. Preserve gallery, resume, and filtering functionality. Respect reduced motion and keep scrollbars usable.
 
 ## Implementation and verification
 
@@ -25,4 +25,4 @@ Retain React, Vite, Tailwind and existing assets; add no dependencies. CSS token
 
 Commit milestones: design foundation and shared shell; home and project presentation; responsive/accessibility refinements and verification. Verify production build, TypeScript, lint, browser rendering at desktop/mobile, navigation, filters, gallery, and reduced motion. Leave pre-existing bun.lockb changes untouched.
 
-Every listed project is live, so "Live" is the only status shown. Project pages pair each problem with its solution in open rows, without cards or icon tiles. Shared dialogs use the existing Radix primitive for focus trapping and Escape; gallery triggers restore focus. The guestbook preserves its API and now distinguishes failed loading from an empty collection.
+Every listed project is live, so "Live" is the only status shown. Project pages pair each problem with its solution in open rows, without cards or icon tiles. Shared dialogs use the existing Radix primitive for focus trapping and Escape; gallery triggers restore focus.
