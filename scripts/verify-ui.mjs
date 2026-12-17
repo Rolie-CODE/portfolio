@@ -224,7 +224,7 @@ try {
     ),
   );
   assert(
-    (await fetch(`${base}/SamuelTagoeProfessionalCV.pdf`)).ok,
+    (await fetch(`${base}/Samuel_Tagoe_CV.pdf`)).ok,
     "Resume PDF is available",
   );
   await cdp("Emulation.setEmulatedMedia", {

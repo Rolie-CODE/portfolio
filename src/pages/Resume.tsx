@@ -204,8 +204,8 @@ const skills = [
 export default function Resume() {
   const handleDownloadResume = () => {
     const link = document.createElement("a");
-    link.href = "/SamuelTagoeProfessionalCV.pdf";
-    link.download = "Samuel_Tagoe_Professional_CV.pdf";
+    link.href = "/Samuel_Tagoe_CV.pdf";
+    link.download = "Samuel_Tagoe_CV.pdf";
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
