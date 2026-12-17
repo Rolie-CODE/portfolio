@@ -1,4 +1,5 @@
 import osxland from "@/assets/osxland-desktop.webp";
+import ryokai from "@/assets/ryokai-rack.webp";
 
 export const projects = [
   {
@@ -14,5 +15,20 @@ export const projects = [
     languages: ["Swift", "Xenith"],
     liveUrl: "https://osxland-web.vercel.app",
     githubUrl: "https://github.com/jhayonline/OsXLand",
+  },
+  {
+    id: 2,
+    name: "Ryokai Studios",
+    category: "CLOTHING STORE CONCEPT",
+    description:
+      "A clothing store you browse like a real rack. Slide the clothes along the rail, turn them round, and look at the stitching before you buy.",
+    image: ryokai,
+    technologies: ["Next.js", "React", "TypeScript", "WebGL"],
+    timeline: "December 2026",
+    status: "Live",
+    languages: ["TypeScript", "GLSL"],
+    liveUrl: "https://clothing-brand-zeta-five.vercel.app",
+    // The repository is private.
+    githubUrl: "",
   },
 ];

@@ -29,6 +29,11 @@ import osxlandDesktop from "@/assets/osxland-desktop.webp";
 import osxlandNotch from "@/assets/osxland-notch.webp";
 import osxlandTiling from "@/assets/osxland-tiling.webp";
 import osxlandConfig from "@/assets/osxland-config.webp";
+import ryokaiRack from "@/assets/ryokai-rack.webp";
+import ryokaiCloseup from "@/assets/ryokai-closeup.webp";
+import ryokaiDetails from "@/assets/ryokai-details.webp";
+import ryokaiOrders from "@/assets/ryokai-orders.webp";
+import ryokaiStock from "@/assets/ryokai-stock.webp";
 
 const projectsData = {
   "1": {
@@ -62,6 +67,45 @@ There is no settings window. You describe your desktop in a short Xenith program
       "Ten workspaces, scratchpads, and support for several monitors.",
       "A notch with a media player, calendar, timers, screenshots, and a file tray.",
       "A typed config that reloads when you save it.",
+    ],
+  },
+  "2": {
+    id: 2,
+    name: "Ryokai Studios",
+    description:
+      "A clothing store you browse like a real rack. Slide the clothes along the rail, turn them round, and look at the stitching before you buy.",
+    detailedDescription: `Ryokai Studios is a concept store for a clothing brand. The clothes hang on a steel rail, swing when you touch them, and turn to face you. Open one and it fills the screen, where you can drag it round or go in close on the details.
+
+Behind the shop there is an admin for orders, products, and stock. It is a working demo: the clothes and orders are samples, no payment is taken, and everything you change stays in your own browser.`,
+    images: [
+      ryokaiRack,
+      ryokaiCloseup,
+      ryokaiDetails,
+      ryokaiOrders,
+      ryokaiStock,
+    ],
+    technologies: ["Next.js", "React", "TypeScript", "WebGL", "Tailwind CSS", "Motion"],
+    timeline: "December 2026",
+    status: "Live",
+    languages: ["TypeScript", "GLSL"],
+    liveUrl: "https://clothing-brand-zeta-five.vercel.app",
+    githubUrl: "",
+    teamSize: "1 developer",
+    challenges: [
+      "Flat photos of clothes look stiff the moment you try to move them.",
+      "A close-up should be quick to open, but also have a link you can share.",
+      "The shop and the admin have to agree on prices, stock, and orders without a server.",
+    ],
+    solutions: [
+      "Drew the photos on a WebGL cloth mesh with its own swing and turn physics, and kept plain images for browsers without it.",
+      "Gave every garment its own address, so opening one, going back, refreshing, and sharing all work.",
+      "Put both on one store in the browser, so an order takes its pieces out of stock and shows up in the admin straight away.",
+    ],
+    features: [
+      "A rack you can swipe, with clothes that sway and turn.",
+      "A page for every item, with zoomed details and measurements by size.",
+      "Cart, favourites, checkout, and customer accounts.",
+      "An admin for packing orders, editing products, and counting stock.",
     ],
   },
 };
