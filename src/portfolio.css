@@ -343,6 +343,24 @@ button:disabled {
     padding-top: 30px;
   }
 }
+@media (max-width: 380px) {
+  .site-header {
+    column-gap: 10px;
+  }
+  .wordmark {
+    gap: 8px;
+    font-size: 13px;
+  }
+  .header-actions {
+    gap: 8px;
+  }
+  .header-contact {
+    padding: 11px 8px;
+  }
+  .header-contact svg {
+    display: none;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
