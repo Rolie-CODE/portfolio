@@ -1,5 +1,4 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { Toaster } from 'react-hot-toast';
 import { PortfolioLayout } from './components/layout/PortfolioLayout';
 import { About } from './pages/About';
 import Resume from "./pages/Resume";
@@ -20,16 +19,6 @@ function App() {
             <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>
-        <Toaster
-          position="top-right"
-          toastOptions={{
-            style: {
-              background: "hsl(var(--popover))",
-              color: "hsl(var(--popover-foreground))",
-              border: "1px solid hsl(var(--border))",
-            },
-          }}
-        />
       </div>
     </Router>
   );
