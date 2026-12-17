@@ -23,6 +23,6 @@ Shared navigation across all routes; visible current page, keyboard focus, skip 
 
 Retain React, Vite, Tailwind and existing assets; add no dependencies. CSS tokens in src/index.css own the palette, with portfolio.css owning layout and editorial components. Existing utility-based secondary routes receive explicit page and surface updates.
 
-Commit milestones: design foundation and shared shell; home and project presentation; responsive/accessibility refinements and verification. Verify production build, TypeScript, lint, browser rendering at desktop/mobile, navigation, filters, gallery, and reduced motion. Leave pre-existing bun.lockb changes untouched.
+Commit milestones: design foundation and shared shell; home and project presentation; responsive/accessibility refinements and verification. Verify production build, TypeScript, lint, browser rendering at desktop/mobile, navigation, filters, gallery, and reduced motion.
 
 Every listed project is live, so "Live" is the only status shown. Project pages pair each problem with its solution in open rows, without cards or icon tiles. Shared dialogs use the existing Radix primitive for focus trapping and Escape; gallery triggers restore focus.
