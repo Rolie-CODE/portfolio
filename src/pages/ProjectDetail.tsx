@@ -8,14 +8,10 @@ import {
   Calendar,
   Code,
   Users,
-  Lightbulb,
-  Target,
-  Zap,
   ChevronLeft,
   ChevronRight,
   X,
 } from "lucide-react";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -402,135 +398,39 @@ export default function ProjectDetail() {
         )}
       </motion.div>
 
-      {/* Detailed Description */}
-      <motion.div variants={itemVariants}>
-        <Card className="content-panel">
-          <CardHeader>
-            <h2 className="text-xl md:text-2xl font-bold text-white">
-              About This Project
-            </h2>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <p className="text-gray-300 leading-relaxed whitespace-pre-line">
-              {project.detailedDescription}
-            </p>
-          </CardContent>
-        </Card>
+      {/* Case study */}
+      <motion.div variants={itemVariants} className="case-study">
+        <section className="case-section">
+          <h2>About the project</h2>
+          <p className="case-prose">{project.detailedDescription}</p>
+        </section>
+
+        <section className="case-section">
+          <h2>What it does</h2>
+          <ul className="case-features">
+            {project.features.map((feature) => (
+              <li key={feature}>{feature}</li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="case-section">
+          <h2>The hard parts</h2>
+          <ul className="case-problems">
+            {project.challenges.map((challenge, index) => (
+              <li key={challenge}>
+                <h3>{challenge}</h3>
+                <p>{project.solutions[index]}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="case-section">
+          <h2>Built with</h2>
+          <p className="case-stack">{project.technologies.join(", ")}</p>
+        </section>
       </motion.div>
-
-      {/* Technical Details Grid */}
-      <div className="grid md:grid-cols-2 gap-4 md:gap-6">
-        {/* Technologies */}
-        <motion.div variants={itemVariants}>
-          <Card className="content-panel h-full">
-            <CardHeader>
-              <div className="flex items-center gap-3">
-                <div className="p-2 bg-cyan-600/20 rounded-lg">
-                  <Code className="w-5 h-5 text-cyan-400" />
-                </div>
-                <h3 className="text-lg md:text-xl font-semibold text-white">
-                  Technologies Used
-                </h3>
-              </div>
-            </CardHeader>
-            <CardContent>
-              <div className="flex flex-wrap gap-2">
-                {project.technologies.map((tech) => (
-                  <Badge
-                    key={tech}
-                    variant="secondary"
-                    className="bg-cyan-600/20 text-cyan-400"
-                  >
-                    {tech}
-                  </Badge>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-        </motion.div>
-
-        {/* Key Features */}
-        <motion.div variants={itemVariants}>
-          <Card className="content-panel h-full">
-            <CardHeader>
-              <div className="flex items-center gap-3">
-                <div className="p-2 bg-blue-600/20 rounded-lg">
-                  <Zap className="w-5 h-5 text-blue-400" />
-                </div>
-                <h3 className="text-lg md:text-xl font-semibold text-white">
-                  Key Features
-                </h3>
-              </div>
-            </CardHeader>
-            <CardContent>
-              <ul className="space-y-2">
-                {project.features.map((feature, index) => (
-                  <li key={index} className="flex items-start gap-2 text-sm">
-                    <div className="w-1.5 h-1.5 bg-blue-400 rounded-full mt-2 flex-shrink-0" />
-                    <span className="text-gray-300">{feature}</span>
-                  </li>
-                ))}
-              </ul>
-            </CardContent>
-          </Card>
-        </motion.div>
-
-        {/* Challenges */}
-        <motion.div variants={itemVariants}>
-          <Card className="content-panel h-full">
-            <CardHeader>
-              <div className="flex items-center gap-3">
-                <div className="p-2 bg-yellow-600/20 rounded-lg">
-                  <Target className="w-5 h-5 text-yellow-400" />
-                </div>
-                <h3 className="text-lg md:text-xl font-semibold text-white">
-                  Challenges
-                </h3>
-              </div>
-            </CardHeader>
-            <CardContent>
-              <ul className="space-y-3">
-                {project.challenges.map((challenge, index) => (
-                  <li key={index} className="text-sm text-gray-300">
-                    <strong className="text-white">
-                      Challenge {index + 1}:
-                    </strong>{" "}
-                    {challenge}
-                  </li>
-                ))}
-              </ul>
-            </CardContent>
-          </Card>
-        </motion.div>
-
-        {/* Solutions */}
-        <motion.div variants={itemVariants}>
-          <Card className="content-panel h-full">
-            <CardHeader>
-              <div className="flex items-center gap-3">
-                <div className="p-2 bg-green-600/20 rounded-lg">
-                  <Lightbulb className="w-5 h-5 text-green-400" />
-                </div>
-                <h3 className="text-lg md:text-xl font-semibold text-white">
-                  Solutions
-                </h3>
-              </div>
-            </CardHeader>
-            <CardContent>
-              <ul className="space-y-3">
-                {project.solutions.map((solution, index) => (
-                  <li key={index} className="text-sm text-gray-300">
-                    <strong className="text-white">
-                      Solution {index + 1}:
-                    </strong>{" "}
-                    {solution}
-                  </li>
-                ))}
-              </ul>
-            </CardContent>
-          </Card>
-        </motion.div>
-      </div>
 
       {/* Fullscreen Image Modal */}
       <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>

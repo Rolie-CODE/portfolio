@@ -1127,6 +1127,71 @@ body:has(.portfolio-shell) {
     aspect-ratio: 1.6;
   }
 }
+.case-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  gap: 48px;
+  padding: 48px 0;
+  border-top: 1px solid var(--portfolio-line);
+}
+.case-section:last-child {
+  padding-bottom: 0;
+}
+.case-section h2 {
+  font: 22px/1.3 var(--portfolio-display);
+  letter-spacing: -0.5px;
+}
+.case-prose {
+  max-width: 68ch;
+  white-space: pre-line;
+  font-size: 16px;
+  line-height: 1.75;
+  color: hsl(var(--foreground) / 0.85);
+}
+.case-features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 48px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.case-problems li {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+}
+.case-problems li + li {
+  margin-top: 36px;
+}
+.case-problems h3 {
+  font: 19px/1.45 var(--portfolio-display);
+  letter-spacing: -0.2px;
+}
+.case-problems p {
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--portfolio-muted);
+}
+.case-stack {
+  font: 19px/1.6 var(--portfolio-display);
+}
+@media (max-width: 1000px) {
+  .case-section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: 40px 0;
+  }
+}
+@media (max-width: 700px) {
+  .case-features {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .case-problems li {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
 .gallery-dialog {
   display: flex;
   flex-direction: column;

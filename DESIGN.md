@@ -25,4 +25,4 @@ Retain React, Vite, Tailwind and existing assets; add no dependencies. CSS token
 
 Commit milestones: design foundation and shared shell; home and project presentation; responsive/accessibility refinements and verification. Verify production build, TypeScript, lint, browser rendering at desktop/mobile, navigation, filters, gallery, and reduced motion. Leave pre-existing bun.lockb changes untouched.
 
-Native select menus intentionally use the operating system popup for simple project-status and journal-topic filters. No custom popup geometry is required. Shared dialogs use the existing Radix primitive for focus trapping and Escape; gallery triggers restore focus. The guestbook preserves its API and now distinguishes failed loading from an empty collection.
+Every listed project is live, so "Live" is the only status shown. Project pages pair each problem with its solution in open rows, without cards or icon tiles. Shared dialogs use the existing Radix primitive for focus trapping and Escape; gallery triggers restore focus. The guestbook preserves its API and now distinguishes failed loading from an empty collection.
