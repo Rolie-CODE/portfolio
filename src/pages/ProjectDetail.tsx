@@ -248,7 +248,6 @@ export default function ProjectDetail() {
       animate="visible"
       className="space-y-8 p-4 md:p-6 lg:p-8"
     >
-      {/* Header */}
       <motion.div variants={itemVariants} className="space-y-4">
         <Button
           onClick={() => navigate("/projects")}
@@ -271,7 +270,6 @@ export default function ProjectDetail() {
           <Badge className="self-start">Live</Badge>
         </div>
 
-        {/* Quick Info */}
         <div className="flex flex-wrap gap-4 md:gap-6 text-sm text-muted-foreground">
           <div className="flex items-center gap-2">
             <Calendar className="w-4 h-4" />
@@ -287,7 +285,6 @@ export default function ProjectDetail() {
           </div>
         </div>
 
-        {/* Action Buttons */}
         <div className="flex flex-col sm:flex-row gap-3">
           {project.liveUrl && (
             <a
@@ -314,13 +311,11 @@ export default function ProjectDetail() {
         </div>
       </motion.div>
 
-      {/* Image Gallery */}
       <motion.div variants={itemVariants} className="space-y-4">
         <h2 className="text-xl md:text-2xl font-bold text-foreground">
           Project Gallery
         </h2>
 
-        {/* Main Image */}
         <div className="relative group">
           <button
             ref={galleryTrigger}
@@ -341,7 +336,6 @@ export default function ProjectDetail() {
               </div>
             </div>
           </button>
-          {/* Navigation Arrows */}
           {project.images.length > 1 && (
             <>
               <Button
@@ -372,7 +366,6 @@ export default function ProjectDetail() {
           )}
         </div>
 
-        {/* Thumbnail Grid */}
         {project.images.length > 1 && (
           <div className="flex gap-2 sm:gap-3 overflow-x-auto pb-2">
             {project.images.map((image, index) => (
@@ -398,7 +391,6 @@ export default function ProjectDetail() {
         )}
       </motion.div>
 
-      {/* Case study */}
       <motion.div variants={itemVariants} className="case-study">
         <section className="case-section">
           <h2>About the project</h2>
@@ -432,7 +424,6 @@ export default function ProjectDetail() {
         </section>
       </motion.div>
 
-      {/* Fullscreen Image Modal */}
       <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
         <DialogContent
           className="max-w-4xl w-[calc(100%-32px)] p-4 border bg-background"

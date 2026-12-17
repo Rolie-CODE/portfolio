@@ -1,5 +1,3 @@
-// Run against a local Vite server and Chrome started with --remote-debugging-port=9222.
-// Requires Node 22+. Only reads pages and exercises local UI.
 import fs from "node:fs/promises";
 const base = process.env.PORTFOLIO_URL || "http://localhost:8081";
 const debug = process.env.CHROME_DEBUG_URL || "http://127.0.0.1:9222";
@@ -192,7 +190,6 @@ try {
     "Escape closes project screenshots and restores focus",
   );
   await navigate("/resume");
-  // Dev servers answer missing files with index.html, so check the type too.
   const cv = await fetch(
     await evaluate('document.querySelector("a[download]").href'),
   );
@@ -210,7 +207,6 @@ try {
     mobile: false,
   });
   await navigate("/");
-  // Lazy images below the fold only load once they are scrolled near.
   await evaluate(`(async () => {
     for (const image of document.images) {
       image.scrollIntoView({ behavior: "instant" });

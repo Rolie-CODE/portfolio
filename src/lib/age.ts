@@ -1,4 +1,3 @@
-// Ghana is on UTC all year, so UTC dates match the local birthday.
 const BIRTH = { year: 2004, month: 5, day: 10 };
 
 export function getAge(now = new Date()) {

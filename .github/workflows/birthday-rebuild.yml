@@ -1,4 +1,3 @@
-# The age in index.html is filled in at build time, so rebuild on the birthday.
 name: Birthday rebuild
 
 on:

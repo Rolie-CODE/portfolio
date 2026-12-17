@@ -28,7 +28,6 @@ export const projects = [
     timeline: "December 2026",
     languages: ["TypeScript", "GLSL"],
     liveUrl: "https://clothing-brand-zeta-five.vercel.app",
-    // The repository is private.
     githubUrl: "",
   },
   {
@@ -55,7 +54,6 @@ export const projects = [
     timeline: "December 2026",
     languages: ["TypeScript"],
     liveUrl: "https://themarathonplus-com.vercel.app",
-    // There is no public repository.
     githubUrl: "",
   },
 ];
