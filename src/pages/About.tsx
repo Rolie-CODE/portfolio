@@ -161,7 +161,7 @@ export function About() {
               <div>
                 <div className="featured-details">
                   <div>
-                    <p className="project-category">OPEN-SOURCE MAC APP</p>
+                    <p className="project-category">{project.category}</p>
                     <h3>{project.name}</h3>
                   </div>
                   <span className="project-arrow">

@@ -4,6 +4,7 @@ export const projects = [
   {
     id: 1,
     name: "OsXLand",
+    category: "OPEN-SOURCE MAC APP",
     description:
       "A desktop environment for macOS, set up in code. It tiles your windows, gives you ten workspaces, and puts the notch to work.",
     image: osxland,
