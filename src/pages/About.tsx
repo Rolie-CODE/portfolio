@@ -114,12 +114,13 @@ export function About() {
       <div className="craft-strip">
         <span className="craft-label">FROM INTERFACE TO INFRASTRUCTURE</span>
         <div>
-          <span>React</span>
-          <span>TypeScript</span>
-          <span>PHP</span>
-          <span>Go</span>
           <span>Rust</span>
-          <span>PostgreSQL</span>
+          <span>PHP</span>
+          <span>TypeScript</span>
+          <span>Python</span>
+          <span>C++</span>
+          <span>Lua</span>
+          <span>SQL</span>
         </div>
         <a href="#selected-work" aria-label="Scroll to selected work">
           <ArrowDown size={17} />
