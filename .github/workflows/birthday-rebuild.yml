@@ -1,0 +1,23 @@
+# The age in index.html is filled in at build time, so rebuild on the birthday.
+name: Birthday rebuild
+
+on:
+  schedule:
+    - cron: "15 0 10 5 *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger a Netlify build
+        env:
+          BUILD_HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+        run: |
+          if [ -z "$BUILD_HOOK" ]; then
+            echo "::error::Add the NETLIFY_BUILD_HOOK repository secret."
+            exit 1
+          fi
+          curl --fail --silent --show-error -X POST -d '{}' "$BUILD_HOOK"
