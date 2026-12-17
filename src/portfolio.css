@@ -393,10 +393,6 @@ button:disabled {
   font-weight: 500;
   margin-bottom: 12px;
 }
-.intro-wave {
-  color: var(--portfolio-accent-text);
-  padding-left: 5px;
-}
 .hero-description {
   max-width: 440px;
   font-size: 14px;
@@ -1137,10 +1133,6 @@ body:has(.portfolio-shell) {
 .empty-results p {
   color: var(--portfolio-muted);
   margin: 12px 0 24px;
-}
-.content-panel {
-  background: var(--portfolio-panel);
-  border: 1px solid var(--portfolio-line);
 }
 @media (max-width: 700px) {
   .project-collection {

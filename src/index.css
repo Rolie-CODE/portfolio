@@ -2,36 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Black and white palette with a gold accent.
-   --primary is the gold fill (dark text goes on top of it);
-   --accent-text is the gold that stays readable as text in each theme. */
-
 @layer base {
   :root,
   .dark {
-    --gradient-primary: linear-gradient(
-      135deg,
-      hsl(var(--primary)),
-      hsl(var(--primary-glow))
-    );
-    --gradient-secondary: linear-gradient(
-      135deg,
-      hsl(var(--secondary)),
-      hsl(var(--secondary-glow))
-    );
-    --gradient-hero: var(--gradient-primary);
-    --gradient-dark: linear-gradient(
-      180deg,
-      hsl(var(--surface)),
-      hsl(var(--background))
-    );
-    --shadow-glow: 0 0 24px hsl(var(--primary) / 0.4);
-    --shadow-glow-secondary: 0 0 24px hsl(var(--secondary) / 0.4);
-
-    --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-
     --radius: 0.75rem;
     --radius-sm: 0.5rem;
     --radius-lg: 1rem;
@@ -41,92 +15,42 @@
     --background: 0 0% 100%;
     --foreground: 0 0% 7%;
     --card: 0 0% 98%;
-    --card-foreground: 0 0% 7%;
     --surface: 0 0% 95%;
-    --surface-foreground: 0 0% 7%;
-    --popover: 0 0% 98%;
-    --popover-foreground: 0 0% 7%;
     --primary: 43 74% 49%;
     --primary-foreground: 0 0% 5%;
     --primary-glow: 44 85% 58%;
-    --primary-muted: 45 80% 90%;
     --accent-text: 40 100% 25%;
     --secondary: 0 0% 91%;
     --secondary-foreground: 0 0% 7%;
-    --secondary-glow: 0 0% 88%;
-    --secondary-muted: 0 0% 94%;
-    --muted: 0 0% 94%;
     --muted-foreground: 0 0% 36%;
-    --muted-dark: 0 0% 88%;
     --accent: 43 74% 49%;
     --accent-foreground: 0 0% 5%;
-    --accent-hover: 43 80% 43%;
-    --success: 142 76% 28%;
-    --success-foreground: 0 0% 100%;
-    --warning: 38 92% 50%;
-    --warning-foreground: 0 0% 5%;
-    --destructive: 0 72% 45%;
-    --destructive-foreground: 0 0% 100%;
     --border: 0 0% 85%;
     --input: 0 0% 85%;
     --ring: 40 100% 25%;
     --shadow-soft: 0 2px 8px rgb(0 0 0 / 0.06);
     --shadow-medium: 0 4px 16px rgb(0 0 0 / 0.09);
-    --shadow-large: 0 8px 32px rgb(0 0 0 / 0.14);
-    --sidebar-background: 0 0% 97%;
-    --sidebar-foreground: 0 0% 7%;
-    --sidebar-primary: 43 74% 49%;
-    --sidebar-primary-foreground: 0 0% 5%;
-    --sidebar-accent: 0 0% 94%;
-    --sidebar-accent-foreground: 0 0% 7%;
-    --sidebar-border: 0 0% 85%;
-    --sidebar-ring: 40 100% 25%;
   }
 
   .dark {
     --background: 0 0% 4%;
     --foreground: 0 0% 95%;
     --card: 0 0% 7%;
-    --card-foreground: 0 0% 95%;
     --surface: 0 0% 10%;
-    --surface-foreground: 0 0% 95%;
-    --popover: 0 0% 7%;
-    --popover-foreground: 0 0% 95%;
     --primary: 45 70% 52%;
     --primary-foreground: 0 0% 5%;
     --primary-glow: 45 85% 64%;
-    --primary-muted: 45 60% 14%;
     --accent-text: 45 75% 58%;
     --secondary: 0 0% 15%;
     --secondary-foreground: 0 0% 95%;
-    --secondary-glow: 0 0% 19%;
-    --secondary-muted: 0 0% 13%;
-    --muted: 0 0% 13%;
     --muted-foreground: 0 0% 65%;
-    --muted-dark: 0 0% 19%;
     --accent: 45 70% 52%;
     --accent-foreground: 0 0% 5%;
-    --accent-hover: 45 75% 46%;
-    --success: 142 70% 46%;
-    --success-foreground: 0 0% 4%;
-    --warning: 38 92% 60%;
-    --warning-foreground: 0 0% 5%;
-    --destructive: 0 84% 70%;
-    --destructive-foreground: 0 0% 5%;
     --border: 0 0% 19%;
     --input: 0 0% 19%;
     --ring: 45 75% 58%;
     --shadow-soft: 0 2px 8px rgb(0 0 0 / 0.3);
     --shadow-medium: 0 4px 16px rgb(0 0 0 / 0.4);
-    --shadow-large: 0 8px 32px rgb(0 0 0 / 0.5);
-    --sidebar-background: 0 0% 3%;
-    --sidebar-foreground: 0 0% 95%;
-    --sidebar-primary: 45 70% 52%;
-    --sidebar-primary-foreground: 0 0% 5%;
-    --sidebar-accent: 0 0% 13%;
-    --sidebar-accent-foreground: 0 0% 95%;
-    --sidebar-border: 0 0% 19%;
-    --sidebar-ring: 45 75% 58%;
   }
 }
 
@@ -139,7 +63,6 @@
     @apply bg-background text-foreground font-sans;
   }
 
-  /* Smooth scrolling */
   html {
     scroll-behavior: smooth;
   }
@@ -149,7 +72,6 @@
     scrollbar-color: hsl(var(--border)) hsl(var(--background));
   }
 
-  /* Custom scrollbar */
   ::-webkit-scrollbar {
     width: 6px;
   }
@@ -167,106 +89,8 @@
   }
 }
 
-@layer components {
-  /* Card variants */
-  .card-elevated {
-    @apply bg-card border border-border rounded-lg shadow-[var(--shadow-soft)];
-  }
-
-  .card-floating {
-    @apply bg-card border border-border rounded-lg shadow-[var(--shadow-medium)];
-  }
-
-  .card-hero {
-    @apply bg-card border border-border rounded-xl shadow-[var(--shadow-large)];
-  }
-
-  /* Button gradients */
-  .btn-gradient {
-    @apply bg-gradient-primary text-primary-foreground;
-  }
-
-  .btn-gradient-hover {
-    @apply hover:bg-primary-glow;
-  }
-
-  /* Animations */
-  .animate-float {
-    animation: float 6s ease-in-out infinite;
-  }
-
-  .animate-pulse-glow {
-    animation: pulse-glow 2s ease-in-out infinite;
-  }
-
-  /* Link hover effects */
-  .link-underline {
-    @apply relative after:content-[''] after:absolute after:w-full after:scale-x-0 after:h-0.5 after:bottom-0 after:left-0 after:bg-primary after:origin-bottom-right after:transition-transform after:duration-300 hover:after:scale-x-100 hover:after:origin-bottom-left;
-  }
-
-  /* Navigation active states */
-  .nav-active::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 2px;
-    background: hsl(var(--primary));
-  }
-}
-
 @layer utilities {
-  /* Custom animations */
-  @keyframes float {
-    0%,
-    100% {
-      transform: translateY(0px);
-    }
-    50% {
-      transform: translateY(-10px);
-    }
-  }
-
-  @keyframes pulse-glow {
-    0%,
-    100% {
-      box-shadow: 0 0 20px hsl(var(--primary) / 0.4);
-    }
-    50% {
-      box-shadow: 0 0 40px hsl(var(--primary) / 0.7);
-    }
-  }
-
-  /* Transition utilities */
-  .transition-fast {
-    transition: var(--transition-fast);
-  }
   .transition-smooth {
     transition: var(--transition-smooth);
   }
-  .transition-bounce {
-    transition: var(--transition-bounce);
-  }
-}
-
-.mobile-safe-area {
-  padding-bottom: 80px; /* Adjust based on dock height */
-}
-
-@media (min-width: 768px) {
-  .mobile-safe-area {
-    padding-bottom: 0;
-  }
-}
-
-@supports (grid-template-rows: masonry) {
-  .masonry-grid {
-    grid-template-rows: masonry;
-  }
-}
-
-.break-inside-avoid {
-  break-inside: avoid;
-  page-break-inside: avoid;
 }
