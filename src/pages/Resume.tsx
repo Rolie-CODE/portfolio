@@ -127,7 +127,7 @@ const education = [
     ],
   },
   {
-    institution: "Eden Ridge International School",
+    institution: "Radiantway Preparatory School",
     degree: "Basic Education Certificate Examination (BECE)",
     period: "2016 to 2019, Accra",
     achievements: [
