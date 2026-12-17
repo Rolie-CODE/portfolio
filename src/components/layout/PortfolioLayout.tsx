@@ -31,9 +31,6 @@ export function PortfolioLayout() {
         </a>
         <header className="site-header">
           <Link to="/" className="wordmark" aria-label="Samuel Tagoe, home">
-            <span className="monogram">
-              st<span>.</span>
-            </span>
             <span>
               Samuel Tagoe
               <span className="wordmark-caption">SOFTWARE ENGINEER</span>
