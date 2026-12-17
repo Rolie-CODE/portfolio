@@ -8,7 +8,6 @@ const navigation = [
   ["/", "About"],
   ["/projects", "Projects"],
   ["/resume", "Resume"],
-  ["/blog", "Journal"],
   ["/wall", "Guestbook"],
 ];
 

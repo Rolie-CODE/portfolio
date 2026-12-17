@@ -17,7 +17,7 @@ A personal software studio for prospective collaborators and employers. Lead wit
 
 ## Behavior
 
-Shared navigation across all routes; visible current page, keyboard focus, skip link. Mobile navigation stays in flow and exposes all destinations. Contact links use the existing desktop profile's email. Project cards link to existing detail routes. Preserve gallery, resume, blog, wall, and filtering functionality. Respect reduced motion and keep scrollbars usable.
+Shared navigation across all routes; visible current page, keyboard focus, skip link. Mobile navigation stays in flow and exposes all destinations. Contact links use the existing desktop profile's email. Project cards link to existing detail routes. Preserve gallery, resume, wall, and filtering functionality. Respect reduced motion and keep scrollbars usable.
 
 ## Implementation and verification
 

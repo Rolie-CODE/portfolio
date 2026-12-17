@@ -87,7 +87,6 @@ try {
       "/projects/3",
       "/projects/4",
       "/resume",
-      "/blog",
       "/wall",
       "/missing",
     ]) {
@@ -106,7 +105,7 @@ try {
         ),
         `${width}px ${route}: navigation available`,
       );
-      if (width !== 320 && ["/", "/projects", "/blog"].includes(route))
+      if (width !== 320 && ["/", "/projects"].includes(route))
         await screenshot(`${width}-${route.slice(1) || "home"}`);
     }
   }
@@ -137,13 +136,6 @@ try {
   assert(
     await evaluate('location.pathname === "/projects/1"'),
     "Project card opens its detail route",
-  );
-  await navigate("/blog");
-  assert(
-    await evaluate(
-      '[...document.querySelectorAll("article a")].filter(a => a.textContent.includes("Read article")).every(a => a.href.startsWith("https://"))',
-    ),
-    "Articles have working external destinations",
   );
   await navigate("/");
   await evaluate(
