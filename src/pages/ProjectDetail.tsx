@@ -34,6 +34,10 @@ import ryokaiCloseup from "@/assets/ryokai-closeup.webp";
 import ryokaiDetails from "@/assets/ryokai-details.webp";
 import ryokaiOrders from "@/assets/ryokai-orders.webp";
 import ryokaiStock from "@/assets/ryokai-stock.webp";
+import luxidHome from "@/assets/luxid-home.webp";
+import luxidTodo from "@/assets/luxid-todo.webp";
+import luxidRouting from "@/assets/luxid-routing.webp";
+import luxidModels from "@/assets/luxid-models.webp";
 
 const projectsData = {
   "1": {
@@ -106,6 +110,48 @@ Behind the shop there is an admin for orders, products, and stock. It is a worki
       "A page for every item, with zoomed details and measurements by size.",
       "Cart, favourites, checkout, and customer accounts.",
       "An admin for packing orders, editing products, and counting stock.",
+    ],
+  },
+  "3": {
+    id: 3,
+    name: "Luxid",
+    description:
+      "A backend framework for building JSON APIs in Lua. Write the controller, define the model, and the routing, sign-in, and tests are already connected.",
+    detailedDescription: `Luxid is a backend framework written in Lua, running on LuaJIT and OpenResty. Each controller owns its routes, so you can follow a request from the URL to the model and back to the JSON response.
+
+Migrations, validation, permissions, caching, email, background jobs, and file storage come with it. The site teaches it from the first request, with a beginner Todo API and an advanced Ecommerce API to build. Luxid is an early preview and still in active development.`,
+    images: [luxidHome, luxidTodo, luxidRouting, luxidModels],
+    technologies: [
+      "Lua",
+      "LuaJIT",
+      "OpenResty",
+      "SQLite",
+      "PostgreSQL",
+      "MySQL",
+      "React",
+      "TypeScript",
+    ],
+    timeline: "Since December 2026",
+    status: "Building",
+    languages: ["Lua", "Shell"],
+    liveUrl: "https://luxid.dev",
+    githubUrl: "https://github.com/jhayonline/luxid",
+    teamSize: "1 developer",
+    challenges: [
+      "The same app has to run inside a web server and from the command line, where different database drivers are available.",
+      "Upgrading the framework should not touch the code you wrote.",
+      "An error should help you while you build, but give nothing away in production.",
+    ],
+    solutions: [
+      "Put one database layer in front of SQLite, PostgreSQL, and MySQL, and let it pick the right driver for where it is running.",
+      "Kept each framework release in its own folder inside the app, so an upgrade switches a single link.",
+      "Explain the error and the next step in development, and hide the internals in production.",
+    ],
+    features: [
+      "Controllers that hold their own routes, and typed Active Record models.",
+      "Sign-in, permissions, and request validation.",
+      "Caching, email, file storage, and scheduled background jobs.",
+      "A command line tool that creates apps, generates code, and runs migrations and tests.",
     ],
   },
 };

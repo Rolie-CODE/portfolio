@@ -1,5 +1,6 @@
 import osxland from "@/assets/osxland-desktop.webp";
 import ryokai from "@/assets/ryokai-rack.webp";
+import luxid from "@/assets/luxid-home.webp";
 
 export const projects = [
   {
@@ -30,5 +31,19 @@ export const projects = [
     liveUrl: "https://clothing-brand-zeta-five.vercel.app",
     // The repository is private.
     githubUrl: "",
+  },
+  {
+    id: 3,
+    name: "Luxid",
+    category: "LUA WEB FRAMEWORK",
+    description:
+      "A backend framework for building JSON APIs in Lua. Write the controller, define the model, and the routing, sign-in, and tests are already connected.",
+    image: luxid,
+    technologies: ["Lua", "LuaJIT", "OpenResty", "SQLite"],
+    timeline: "Since December 2026",
+    status: "Building",
+    languages: ["Lua", "Shell"],
+    liveUrl: "https://luxid.dev",
+    githubUrl: "https://github.com/jhayonline/luxid",
   },
 ];
