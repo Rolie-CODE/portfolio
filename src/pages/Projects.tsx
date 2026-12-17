@@ -6,20 +6,17 @@ import { projects } from "@/data/projects";
 export default function Projects() {
   const [params, setParams] = useSearchParams();
   const search = params.get("q") || "";
-  const status = params.get("status") || "all";
   const input = useRef<HTMLInputElement>(null);
   const update = (key: string, value: string) => {
     const next = new URLSearchParams(params);
-    if (!value || value === "all") next.delete(key);
+    if (!value) next.delete(key);
     else next.set(key, value);
     setParams(next, { replace: true, preventScrollReset: true });
   };
-  const filtered = projects.filter(
-    (project) =>
-      `${project.name} ${project.description} ${project.technologies.join(" ")}`
-        .toLowerCase()
-        .includes(search.toLowerCase()) &&
-      (status === "all" || project.status === status),
+  const filtered = projects.filter((project) =>
+    `${project.name} ${project.description} ${project.technologies.join(" ")}`
+      .toLowerCase()
+      .includes(search.toLowerCase()),
   );
   return (
     <div className="projects-page">
@@ -56,16 +53,6 @@ export default function Projects() {
             </button>
           )}
         </div>
-        <select
-          aria-label="Filter projects by status"
-          value={status}
-          onChange={(e) => update("status", e.target.value)}
-        >
-          <option value="all">All projects</option>
-          <option value="Live">Live</option>
-          <option value="Built">Built</option>
-          <option value="Building">Building</option>
-        </select>
         <span className="result-count" role="status">
           {filtered.length} {filtered.length === 1 ? "project" : "projects"}
         </span>
@@ -127,7 +114,7 @@ export default function Projects() {
         <div className="empty-results">
           <Code2 size={32} />
           <h2>No projects found</h2>
-          <p>Try a different technology or reset your filters.</p>
+          <p>Try a different name or technology.</p>
           <button
             className="secondary-link"
             onClick={() => {
@@ -135,7 +122,7 @@ export default function Projects() {
               input.current?.focus();
             }}
           >
-            Reset filters
+            Clear search
           </button>
         </div>
       )}

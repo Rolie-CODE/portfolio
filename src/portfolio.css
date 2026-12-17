@@ -957,15 +957,6 @@ body:has(.portfolio-shell) {
 .search-field button {
   padding: 7px 0 7px 7px;
 }
-.collection-toolbar select {
-  height: 47px;
-  padding: 0 32px 0 14px;
-  border: 1px solid var(--portfolio-line);
-  border-radius: 7px;
-  background: var(--portfolio-panel);
-  font-size: 12px;
-  color-scheme: dark;
-}
 .result-count {
   margin-left: auto;
   white-space: nowrap;
