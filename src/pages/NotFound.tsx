@@ -27,7 +27,7 @@ const NotFound = () => {
           animate={{ scale: 1 }}
           transition={{ delay: 0.2, duration: 0.4 }}
         >
-          <h1 className="text-8xl font-bold text-primary mb-2">404</h1>
+          <h1 className="text-8xl font-bold text-accent-text mb-2">404</h1>
         </motion.div>
 
         <motion.div
@@ -68,11 +68,11 @@ const NotFound = () => {
           className="text-sm text-muted-foreground"
         >
           Lost? Check out my{" "}
-          <a href="/projects" className="text-primary hover:underline">
+          <a href="/projects" className="text-accent-text hover:underline">
             projects
           </a>{" "}
           or say hi on the{" "}
-          <a href="/wall" className="text-primary hover:underline">
+          <a href="/wall" className="text-accent-text hover:underline">
             message wall
           </a>
           !
