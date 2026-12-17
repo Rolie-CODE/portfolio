@@ -25,271 +25,43 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 
-import prj1a from "@/assets/prj1.1.png";
-import prj1b from "@/assets/prj1.2.png";
-import prj1c from "@/assets/prj1.3.png";
-import prj1d from "@/assets/prj1.4.png";
-
-import luxid from "@/assets/luxid.png";
-
-import prj3a from "@/assets/prj3a.png";
-import prj3b from "@/assets/prj3b.png";
-import prj3c from "@/assets/prj3c.png";
-import prj3d from "@/assets/prj3d.png";
-
-import prj4a from "@/assets/prj4a.png";
-
-import prj5a from "@/assets/prj5a.png";
-import prj5b from "@/assets/prj5b.png";
-import prj5c from "@/assets/prj5c.png";
-import prj5d from "@/assets/prj5d.png";
-
-import prj6a from "@/assets/prj6a.png";
-import prj6b from "@/assets/prj6b.png";
-import prj6c from "@/assets/prj6c.png";
-import prj6d from "@/assets/prj6d.png";
-
-import prj7a from "@/assets/prj7a.png";
+import osxlandDesktop from "@/assets/osxland-desktop.webp";
+import osxlandNotch from "@/assets/osxland-notch.webp";
+import osxlandTiling from "@/assets/osxland-tiling.webp";
+import osxlandConfig from "@/assets/osxland-config.webp";
 
 const projectsData = {
   "1": {
     id: 1,
-    name: "Luxid",
+    name: "OsXLand",
     description:
-      "Build high-performant full-stack web applications with the AVE architecture. Modern PHP made beautiful with Nova Component, Rocket ORM, and Juice CLI.",
-    detailedDescription: `Luxid was created as a lightweight and simpler micro-version of an MVC framework for PHP, designed to offer a clean, modern, and easy-to-use foundation for building web applications.`,
-    images: [luxid],
-    technologies: ["PHP"],
-    timeline: "11 months",
-    status: "Live",
-    languages: ["PHP"],
-    liveUrl: "https://luxid.dev",
-    githubUrl: "https://github.com/LuxidDev",
-    teamSize: "2 developers",
-    challenges: [
-      "Improving DX.",
-      "Optimization for performance.",
-      "Building the Rocket ORM.",
-    ],
-    solutions: [
-      "Used lightweight React components and optimized assets",
-      "Implemented clean, modular CSS for consistent styling",
-      "Designed intuitive navigation and feature sections",
-    ],
-    features: [
-      "Nova the reactive frontend component system for Luxid.",
-      "Rocket the simple to use ORM built for Luxid.",
-      "Juice CLI an interective CLI tool for code generation and managing database migrations.",
-    ],
-  },
-  "2": {
-    id: 2,
-    name: "PhoeniX Mall",
-    description:
-      "E-commerce platform for buying and selling products with real-time inventory management.",
-    detailedDescription: `PhoeniX Mall is a full-stack e-commerce platform featuring real-time inventory updates, product management, and seamless buyer-seller interactions. It’s designed for scalability and performance, supporting high-traffic user activity and secure transactions.`,
-    images: [prj3a, prj3b, prj3c, prj3d],
-    technologies: [
-      "React",
-      "TypeScript",
-      "TailWindCSS",
-      "Fiber(GO)",
-      "Rust(Salvo)",
-      "PostgreSQL",
-      "Redis",
-    ],
-    timeline: "4 months",
-    status: "Live",
-    languages: ["TypeScript", "GoLang", "Rust"],
-    liveUrl: "https://phoenix-ecommerce.onrender.com/",
-    githubUrl: "https://github.com/samuel-tagoe/phoenix-mall",
-    teamSize: "5 developers",
-    challenges: [
-      "Implementing real-time inventory tracking",
-      "Handling concurrency with multiple sellers",
-      "Ensuring smooth checkout and payment flow",
-    ],
-    solutions: [
-      "Used Redis for caching inventory data",
-      "Implemented Fiber (Go) for high-performance backend",
-      "Designed robust Rust services for critical operations",
-    ],
-    features: [
-      "Real-time inventory updates",
-      "Product browsing and search",
-      "Secure checkout",
-      "User accounts and order history",
-    ],
-  },
-  "3": {
-    id: 3,
-    name: "Dr. Ana International Dental Clinic",
-    description:
-      "A professional website for Dr. Ana’s clinic featuring a seamless patient booking system and an intuitive admin dashboard for managing appointments and patient messages efficiently.",
-    detailedDescription: `This project delivers a polished digital presence for Dr. Ana’s dental clinic, improving patient experience with a simple appointment booking flow and a clean, responsive interface. The admin dashboard allows staff to manage schedules, respond to inquiries, and track patient interactions.`,
-    images: [prj1a, prj1b, prj1c, prj1d],
-    technologies: ["ReactJS", "TailWindCSS", "Flask", "SQLite"],
-    timeline: "2 weeks",
-    status: "Live",
-    languages: ["TypeScript", "Python"],
-    liveUrl: "https://phoenix-ecommerce.onrender.com/",
-    githubUrl: "https://github.com/samuel-tagoe/dr-ana-clinic",
-    teamSize: "2 developers",
-    challenges: [
-      "Synchronizing appointment booking with availability",
-      "Designing a minimal, patient-friendly UI",
-      "Managing secure real-time communication",
-    ],
-    solutions: [
-      "Built custom scheduling component with SQLite integration",
-      "Applied TailwindCSS for responsive and clean UI",
-      "Integrated Flask backend for secure messaging",
-    ],
-    features: [
-      "Online appointment booking",
-      "Responsive mobile-first UI",
-      "Admin dashboard",
-      "Secure patient messaging",
-    ],
-  },
-  "4": {
-    id: 4,
-    name: "Portfolio Website",
-    description:
-      "A personal portfolio website showcasing my projects, skills, and experience.",
-    detailedDescription: `This portfolio website highlights projects, skills, and professional experience, designed to be fast, responsive, and visually engaging. It’s intended as both a personal showcase and a platform to demonstrate front-end and back-end skills.`,
-    images: [prj4a],
-    technologies: [
-      "React",
-      "TypeScript",
-      "TailWindCSS",
-      "Fiber(GO)",
-      "PostgreSQL",
-    ],
-    timeline: "1 month",
-    status: "Live",
-    languages: ["TypeScript", "GoLang", "HTML/CSS"],
-    liveUrl: "https://jhayonline.dev",
-    githubUrl: "https://github.com/samuel-tagoe/portfolio",
+      "A desktop environment for macOS, set up in code. It tiles your windows, gives you ten workspaces, and puts the notch to work.",
+    detailedDescription: `OsXLand brings the ideas of Hyprland to the Mac. Windows arrange themselves as you open them, every workspace is one key away, and the notch shows what is playing, your day, timers, and new screenshots.
+
+There is no settings window. You describe your desktop in a short Xenith program, save it, and OsXLand reloads it. It is free and open source, and System Integrity Protection stays on.`,
+    images: [osxlandDesktop, osxlandNotch, osxlandTiling, osxlandConfig],
+    technologies: ["Swift", "SwiftUI", "AppKit", "Accessibility API", "Xenith"],
+    timeline: "Since December 2026",
+    status: "Building",
+    languages: ["Swift", "Xenith"],
+    liveUrl: "https://osxland-web.vercel.app",
+    githubUrl: "https://github.com/jhayonline/OsXLand",
     teamSize: "1 developer",
     challenges: [
-      "Designing a visually appealing layout",
-      "Highlighting projects effectively",
-      "Optimizing performance for faster load",
+      "macOS has no public way to move windows between its own Spaces.",
+      "Apps set their own minimum sizes, so a window can refuse the space it is given.",
+      "A typo in a config file should never leave you without a working desktop.",
     ],
     solutions: [
-      "Used modular React components",
-      "Implemented TailwindCSS for styling",
-      "Optimized images and scripts for speed",
+      "Gave OsXLand its own workspaces, which move windows out of view until you switch back.",
+      "Read each window back after a layout, remember the sizes it refuses, and plan around them.",
+      "Check the whole program before applying it, show the line and column in the notch, and keep the last good config.",
     ],
     features: [
-      "Project showcase",
-      "Skills and experience sections",
-      "Responsive design",
-      "Fast navigation and clean UI",
-    ],
-  },
-  "5": {
-    id: 5,
-    name: "iCAMPUS System",
-    description:
-      "A comprehensive campus management system for tertiary institutions, colleges and universities.",
-    detailedDescription: `iCAMPUS System is a platform for managing student records, course registration, timetables, and administrative tasks. The system streamlines academic processes while improving accessibility and user experience for both students and staff.`,
-    images: [prj5a, prj5b, prj5c, prj5d],
-    technologies: ["React", "TypeScript", "TailWindCSS"],
-    timeline: "2 weeks",
-    status: "Live",
-    languages: ["TypeScript"],
-    liveUrl: "https://icampus.netlify.app/applications",
-    githubUrl: "https://github.com/samuel-tagoe/icampus",
-    teamSize: "3 developers",
-    challenges: [
-      "Managing course registrations efficiently",
-      "Providing real-time timetable updates",
-      "Securing sensitive student data",
-    ],
-    solutions: [
-      "Built dynamic registration forms",
-      "Implemented real-time timetable sync",
-      "Used TypeScript for type safety and security",
-    ],
-    features: [
-      "Student registration and profiles",
-      "Course registration system",
-      "Timetable management",
-      "Admin dashboard",
-    ],
-  },
-  "6": {
-    id: 6,
-    name: "JhayScript Programming Language",
-    description:
-      "A custom interpreted programming language designed for simplicity and ease of use. Heavily inspired by Python and JavaScript.",
-    detailedDescription: `JhayScript is an interpreted programming language designed to be simple, readable, and beginner-friendly. It borrows syntax and concepts from Python and JavaScript, making it accessible for developers familiar with either language.`,
-    images: [prj6a, prj6b, prj6c, prj6d],
-    technologies: ["Python"],
-    timeline: "9 months",
-    status: "Live",
-    languages: ["Python"],
-    liveUrl: "https://sinofpride-999.github.io/jhayscript.dev/",
-    githubUrl: "https://github.com/samuel-tagoe/jhayscript",
-    teamSize: "1 developer",
-    challenges: [
-      "Designing a simple but functional syntax",
-      "Building an interpreter to parse and execute code",
-      "Ensuring compatibility with Python-like features",
-    ],
-    solutions: [
-      "Implemented a tokenizer and parser in Python",
-      "Built a simple virtual machine to run code",
-      "Added error handling and helpful debug messages",
-    ],
-    features: [
-      "Python-inspired syntax",
-      "Basic arithmetic and control flow",
-      "Variable and function declarations",
-      "Lightweight interpreter",
-    ],
-  },
-  "7": {
-    id: 7,
-    name: "SLINT TECH",
-    description:
-      "I collaborated with the Lead Senior Software Engineer @SLINTTECH to build this landing page where I worked on both the FrontEnd and BackEnd.",
-    detailedDescription: `The SLINT TECH landing page was a collaborative project where I worked alongside the Lead Senior Software Engineer.
-    I was responsible for contributions on both the frontend and backend, ensuring smooth integration of UI components,
-    serverless APIs, and backend services. The goal was to create a fast, modern, and visually appealing landing page
-    that reflects the company’s tech vision.`,
-    images: [prj7a], // add more images if you have them
-    technologies: [
-      "React",
-      "TailWindCSS",
-      "TypeScript",
-      "DenoJS",
-      "Supabase",
-      "Serverless Functions",
-    ],
-    timeline: "9 months",
-    status: "Live",
-    languages: ["JavaScript", "TypeScript"],
-    liveUrl: "https://slinttech.org",
-    githubUrl: "", // add if you want to link the repo
-    teamSize: "2 developers",
-    challenges: [
-      "Collaborating on both frontend and backend in a small team",
-      "Ensuring fast performance and responsive design",
-      "Integrating Supabase backend with DenoJS serverless functions",
-    ],
-    solutions: [
-      "Used React + TailwindCSS to quickly build and style reusable UI components",
-      "Deployed backend logic as DenoJS serverless functions for scalability",
-      "Leveraged Supabase for authentication and backend services",
-    ],
-    features: [
-      "Modern, responsive landing page design",
-      "Serverless backend powered by DenoJS and Supabase",
-      "Reusable and scalable UI components",
-      "Fast load times and optimized performance",
+      "Dwindle tiling, where each new window splits the one you are on.",
+      "Ten workspaces, scratchpads, and support for several monitors.",
+      "A notch with a media player, calendar, timers, screenshots, and a file tray.",
+      "A typed config that reloads when you save it.",
     ],
   },
 };
@@ -451,7 +223,7 @@ export default function ProjectDetail() {
             <img
               src={project.images[currentImageIndex]}
               alt={`${project.name} screenshot ${currentImageIndex + 1}`}
-              className="w-full h-48 sm:h-64 md:h-80 lg:h-96 object-cover rounded-xl border border-gray-700"
+              className="w-full h-48 sm:h-64 md:h-80 lg:h-96 object-cover object-top rounded-xl border border-gray-700"
             />
             <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300 rounded-xl flex items-center justify-center">
               <div className="opacity-0 group-hover:opacity-100 transition-all duration-300">

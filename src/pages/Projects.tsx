@@ -31,8 +31,7 @@ export default function Projects() {
           <span>Made to be used.</span>
         </h1>
         <p>
-          Frameworks, platforms, and experiments. A closer look at the things
-          I’ve been building.
+          A closer look at what I’ve been building.
         </p>
       </div>
       <div className="collection-toolbar">
@@ -68,7 +67,7 @@ export default function Projects() {
           <option value="Building">Building</option>
         </select>
         <span className="result-count" role="status">
-          {filtered.length} projects
+          {filtered.length} {filtered.length === 1 ? "project" : "projects"}
         </span>
       </div>
       <div className="project-collection">
@@ -115,7 +114,7 @@ export default function Projects() {
                 ))}
               </div>
               <div className="collection-bottom">
-                <span>{project.timeline} in the making</span>
+                <span>{project.timeline}</span>
                 <Link to={`/projects/${project.id}`} className="text-link">
                   Explore project <ArrowUpRight size={15} />
                 </Link>

@@ -136,48 +136,45 @@ export function About() {
           </Link>
         </div>
         <div className="featured-grid">
-          {[projects[0], projects[4]].map((project, index) => (
+          {projects.map((project) => (
             <Link
               to={`/projects/${project.id}`}
               key={project.id}
-              className={`featured-project featured-project-${index}`}
+              className="featured-project"
             >
-              <div
-                className={`project-preview ${index === 0 ? "luxid-preview" : ""}`}
-              >
+              <div className="project-preview">
                 <div className="preview-toolbar" aria-hidden="true">
                   <span />
                   <span />
                   <span />
                   <span className="preview-address">
-                    {index === 0 ? "luxid.dev" : "icampus.netlify.app"}
+                    {new URL(project.liveUrl).host}
                   </span>
                   <ArrowUpRight size={12} />
                 </div>
                 <img
                   src={project.image}
-                  alt={`${project.name} interface`}
+                  alt={`${project.name} website`}
                   loading="lazy"
                 />
               </div>
-              <div className="featured-details">
-                <div>
-                  <p className="project-category">
-                    {index === 0
-                      ? "OPEN-SOURCE FRAMEWORK"
-                      : "CAMPUS MANAGEMENT"}
-                  </p>
-                  <h3>{project.name}</h3>
+              <div>
+                <div className="featured-details">
+                  <div>
+                    <p className="project-category">OPEN-SOURCE MAC APP</p>
+                    <h3>{project.name}</h3>
+                  </div>
+                  <span className="project-arrow">
+                    <ArrowUpRight size={21} />
+                  </span>
                 </div>
-                <span className="project-arrow">
-                  <ArrowUpRight size={21} />
-                </span>
+                <p className="featured-description">{project.description}</p>
+                <div className="technology-tags">
+                  {project.technologies.map((tech) => (
+                    <span key={tech}>{tech}</span>
+                  ))}
+                </div>
               </div>
-              <p className="featured-description">
-                {index === 0
-                  ? "Making modern PHP a joy to build with."
-                  : "Connecting students to a simpler campus experience."}
-              </p>
             </Link>
           ))}
         </div>
