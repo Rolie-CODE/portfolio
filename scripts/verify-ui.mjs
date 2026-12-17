@@ -230,6 +230,17 @@ try {
     mobile: false,
   });
   await navigate("/");
+  // Lazy images below the fold only load once they are scrolled near.
+  await evaluate(`(async () => {
+    for (const image of document.images) {
+      image.scrollIntoView({ behavior: "instant" });
+      await Promise.race([
+        image.decode().catch(() => {}),
+        new Promise((resolve) => setTimeout(resolve, 3000)),
+      ]);
+    }
+    scrollTo({ top: 0, behavior: "instant" });
+  })()`);
   assert(
     await evaluate(
       "[...document.images].every(image => image.complete && image.naturalWidth > 0)",
