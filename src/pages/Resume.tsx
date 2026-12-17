@@ -163,7 +163,7 @@ export default function Resume() {
                   <ArrowUpRight size={22} aria-hidden="true" />
                 </a>
               </h2>
-              <p>{job.title}</p>
+              <p className="job-title">{job.title}</p>
               {job.dates.map((line) => (
                 <p className="job-dates" key={line}>
                   {line}
