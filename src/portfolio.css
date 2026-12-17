@@ -1248,6 +1248,158 @@ body:has(.portfolio-shell) {
     gap: 10px;
   }
 }
+.resume-header {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 64px;
+}
+.resume-page .resume-header h1 {
+  font-size: clamp(34px, 4.4vw, 60px);
+  font-weight: 500;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.resume-header p {
+  margin-bottom: 22px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--portfolio-muted);
+}
+.job {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px 40px;
+  margin-top: 72px;
+}
+.job + .job {
+  margin-top: 68px;
+}
+.job-heading h2 {
+  font: 34px/1.15 var(--portfolio-display);
+  letter-spacing: -1px;
+  margin-bottom: 14px;
+  text-wrap: balance;
+}
+.job-heading p,
+.resume-education p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+.resume-page .job-dates {
+  font-size: 15px;
+  color: var(--portfolio-muted);
+}
+.job-summary {
+  grid-column: 2 / -1;
+  max-width: 62ch;
+  text-wrap: pretty;
+  font: 26px/1.35 var(--portfolio-display);
+  letter-spacing: -0.5px;
+}
+.job-work {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 40px;
+}
+.job-work h3 {
+  font-size: 16px;
+  font-weight: 650;
+  margin-bottom: 4px;
+}
+.job-work p {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--portfolio-muted);
+}
+.resume-skills,
+.resume-education {
+  margin-top: 88px;
+}
+.resume-skills > h2,
+.resume-education > h2 {
+  font: 34px/1.15 var(--portfolio-display);
+  letter-spacing: -1px;
+  margin-bottom: 32px;
+}
+.resume-skills dl {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+}
+.resume-skills dt {
+  margin-bottom: 10px;
+  font-size: 15px;
+  color: var(--portfolio-muted);
+}
+.resume-skills dd {
+  font: 20px/1.6 var(--portfolio-display);
+}
+.resume-education > ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+}
+.resume-education h3 {
+  font: 20px/1.3 var(--portfolio-display);
+  margin-bottom: 8px;
+}
+.resume-education li ul {
+  margin-top: 16px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--portfolio-muted);
+}
+.resume-education li li + li {
+  margin-top: 8px;
+}
+@media (max-width: 1000px) {
+  .resume-header,
+  .job {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .job {
+    gap: 20px;
+  }
+  .job-summary {
+    grid-column: 1 / -1;
+  }
+  .job-work {
+    grid-auto-flow: row;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 40px;
+  }
+  .resume-education > ul {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+}
+@media (max-width: 700px) {
+  .job,
+  .job + .job {
+    margin-top: 60px;
+  }
+  .job-heading h2 {
+    font-size: 30px;
+  }
+  .job-summary {
+    font-size: 22px;
+  }
+  .job-work {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .resume-skills,
+  .resume-education {
+    margin-top: 80px;
+  }
+  .resume-skills dl {
+    grid-template-columns: 1fr 1fr;
+  }
+}
 .gallery-dialog {
   display: flex;
   flex-direction: column;
