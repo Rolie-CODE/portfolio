@@ -64,7 +64,7 @@ export function PortfolioLayout() {
         <footer className="site-footer">
           <div>
             <Link to="/" className="footer-name">
-              Samuel Tagoe<span>.</span>
+              Samuel Tagoe <span>.</span>
             </Link>
             <p>Thoughtfully built. Always evolving.</p>
           </div>
