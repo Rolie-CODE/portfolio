@@ -138,6 +138,21 @@ try {
     "Project card opens its detail route",
   );
   await navigate("/");
+  const isDark = 'document.documentElement.classList.contains("dark")';
+  const startedDark = await evaluate(isDark);
+  await evaluate('document.querySelector(".theme-toggle").click()');
+  await pause(150);
+  assert(
+    (await evaluate(isDark)) !== startedDark,
+    "Theme toggle switches between light and dark",
+  );
+  await navigate("/projects");
+  assert(
+    (await evaluate(isDark)) !== startedDark,
+    "Theme choice persists after reload",
+  );
+  await evaluate('document.querySelector(".theme-toggle").click()');
+  await navigate("/");
   await evaluate(
     'document.querySelector(".portrait-button").focus(); document.querySelector(".portrait-button").click()',
   );
