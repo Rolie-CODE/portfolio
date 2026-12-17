@@ -93,10 +93,16 @@ const jobs: Job[] = [
 ];
 
 const skills: [group: string, items: string[]][] = [
-  ["Languages", ["Rust", "PHP", "TypeScript", "Go", "Java", "C#", "C++"]],
-  ["Frameworks", ["Axum", "Salvo", "Laravel", "React", "AdonisJS"]],
+  ["Languages", ["Rust", "PHP", "TypeScript", "Python", "C++", "Lua", "Dart"]],
+  [
+    "Frameworks",
+    ["React", "Vue", "Flutter", "GPUI", "Laravel", "Axum", "Luxid"],
+  ],
   ["Databases", ["PostgreSQL", "MySQL", "SQLite"]],
-  ["Tools", ["Arch Linux", "macOS", "Neovim", "Git and GitHub", "Obsidian"]],
+  [
+    "Tools",
+    ["Git", "GitHub", "Postman", "Neovim", "Arch Linux", "macOS", "Obsidian"],
+  ],
 ];
 
 const education = [
