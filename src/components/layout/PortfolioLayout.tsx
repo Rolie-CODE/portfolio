@@ -9,7 +9,6 @@ const navigation = [
   ["/", "About"],
   ["/projects", "Projects"],
   ["/resume", "Resume"],
-  ["/wall", "Guestbook"],
 ];
 
 export function PortfolioLayout() {

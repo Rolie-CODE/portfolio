@@ -71,11 +71,11 @@ const NotFound = () => {
           <a href="/projects" className="text-accent-text hover:underline">
             projects
           </a>{" "}
-          or say hi on the{" "}
-          <a href="/wall" className="text-accent-text hover:underline">
-            message wall
+          or{" "}
+          <a href="/resume" className="text-accent-text hover:underline">
+            resume
           </a>
-          !
+          .
         </motion.p>
       </div>
     </motion.div>

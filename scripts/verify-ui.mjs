@@ -1,5 +1,5 @@
 // Run against a local Vite server and Chrome started with --remote-debugging-port=9222.
-// Requires Node 22+. Only reads pages and exercises local UI; never posts guestbook data.
+// Requires Node 22+. Only reads pages and exercises local UI.
 import fs from "node:fs/promises";
 const base = process.env.PORTFOLIO_URL || "http://localhost:8081";
 const debug = process.env.CHROME_DEBUG_URL || "http://127.0.0.1:9222";
@@ -87,7 +87,6 @@ try {
       "/projects/3",
       "/projects/4",
       "/resume",
-      "/wall",
       "/missing",
     ]) {
       await navigate(route);
@@ -214,14 +213,6 @@ try {
       'document.activeElement.getAttribute("aria-label") === "Enlarge OsXLand screenshot"',
     ),
     "Project gallery restores focus",
-  );
-  await navigate("/wall");
-  await pause(1200);
-  console.log(
-    "Guestbook state:",
-    await evaluate(
-      'document.querySelector("[role=alert]")?.innerText || "Messages loaded or loading"',
-    ),
   );
   await navigate("/resume");
   // Dev servers answer missing files with index.html, so check the type too.
