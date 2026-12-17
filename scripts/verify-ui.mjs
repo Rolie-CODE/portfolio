@@ -83,6 +83,9 @@ try {
       "/",
       "/projects",
       "/projects/1",
+      "/projects/2",
+      "/projects/3",
+      "/projects/4",
       "/resume",
       "/blog",
       "/wall",
@@ -118,7 +121,7 @@ try {
   await pause(150);
   assert(
     await evaluate(
-      'document.querySelectorAll(".collection-card").length === 1 && !location.search',
+      'document.querySelectorAll(".collection-card").length === 4 && !location.search',
     ),
     "Clear search restores projects and URL",
   );
