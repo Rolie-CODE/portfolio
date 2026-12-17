@@ -56,7 +56,7 @@ export function About() {
     <>
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-copy">
-          <p className="eyebrow">Full-stack developer & systems programmer</p>
+          <p className="eyebrow">Software Engineer & Systems Programmer</p>
           <h1 id="hero-title">
             Ideas into code.
             <br />
