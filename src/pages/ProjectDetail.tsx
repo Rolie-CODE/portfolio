@@ -54,7 +54,6 @@ There is no settings window. You describe your desktop in a short Xenith program
     images: [osxlandDesktop, osxlandNotch, osxlandTiling, osxlandConfig],
     technologies: ["Swift", "SwiftUI", "AppKit", "Accessibility API", "Xenith"],
     timeline: "Since December 2026",
-    status: "Building",
     languages: ["Swift", "Xenith"],
     liveUrl: "https://osxland-web.vercel.app",
     githubUrl: "https://github.com/jhayonline/OsXLand",
@@ -93,7 +92,6 @@ Behind the shop there is an admin for orders, products, and stock. It is a worki
     ],
     technologies: ["Next.js", "React", "TypeScript", "WebGL", "Tailwind CSS", "Motion"],
     timeline: "December 2026",
-    status: "Live",
     languages: ["TypeScript", "GLSL"],
     liveUrl: "https://clothing-brand-zeta-five.vercel.app",
     githubUrl: "",
@@ -135,7 +133,6 @@ Migrations, validation, permissions, caching, email, background jobs, and file s
       "TypeScript",
     ],
     timeline: "Since December 2026",
-    status: "Building",
     languages: ["Lua", "Shell"],
     liveUrl: "https://luxid.dev",
     githubUrl: "https://github.com/jhayonline/luxid",
@@ -168,7 +165,6 @@ The moving parts are there to explain something. As you scroll through Services,
     images: [marathonHome, marathonRoutes, marathonWorkflow],
     technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Canvas"],
     timeline: "December 2026",
-    status: "Live",
     languages: ["TypeScript"],
     liveUrl: "https://themarathonplus-com.vercel.app",
     githubUrl: "",
@@ -190,12 +186,6 @@ The moving parts are there to explain something. As you scroll through Services,
       "Separate pages for services, marketing, products, and media.",
     ],
   },
-};
-
-const statusColors = {
-  Live: "bg-green-600 text-white",
-  Built: "bg-cyan-600 text-white",
-  Building: "bg-yellow-600 text-white",
 };
 
 const containerVariants = {
@@ -282,11 +272,7 @@ export default function ProjectDetail() {
               {project.description}
             </p>
           </div>
-          <Badge
-            className={`${statusColors[project.status as keyof typeof statusColors]} self-start sm:self-auto`}
-          >
-            {project.status}
-          </Badge>
+          <Badge className="self-start">Live</Badge>
         </div>
 
         {/* Quick Info */}

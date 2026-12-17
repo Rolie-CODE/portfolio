@@ -13,7 +13,6 @@ export const projects = [
     image: osxland,
     technologies: ["Swift", "SwiftUI", "AppKit", "Xenith"],
     timeline: "Since December 2026",
-    status: "Building",
     languages: ["Swift", "Xenith"],
     liveUrl: "https://osxland-web.vercel.app",
     githubUrl: "https://github.com/jhayonline/OsXLand",
@@ -27,7 +26,6 @@ export const projects = [
     image: ryokai,
     technologies: ["Next.js", "React", "TypeScript", "WebGL"],
     timeline: "December 2026",
-    status: "Live",
     languages: ["TypeScript", "GLSL"],
     liveUrl: "https://clothing-brand-zeta-five.vercel.app",
     // The repository is private.
@@ -42,7 +40,6 @@ export const projects = [
     image: luxid,
     technologies: ["Lua", "LuaJIT", "OpenResty", "SQLite"],
     timeline: "Since December 2026",
-    status: "Building",
     languages: ["Lua", "Shell"],
     liveUrl: "https://luxid.dev",
     githubUrl: "https://github.com/jhayonline/luxid",
@@ -56,7 +53,6 @@ export const projects = [
     image: marathon,
     technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     timeline: "December 2026",
-    status: "Live",
     languages: ["TypeScript"],
     liveUrl: "https://themarathonplus-com.vercel.app",
     // There is no public repository.

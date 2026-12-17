@@ -72,7 +72,7 @@ export default function Projects() {
               />
               <span className="live-label">
                 <span />
-                {project.status}
+                Live
               </span>
               <span className="image-action">
                 <ArrowUpRight size={22} />
