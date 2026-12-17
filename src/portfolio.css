@@ -378,7 +378,7 @@ button:disabled {
 }
 .hero h1 {
   font-family: var(--portfolio-display);
-  font-size: clamp(36px, 3.7vw, 52px);
+  font-size: clamp(36px, 4.2vw, 60px);
   line-height: 1.12;
   font-weight: 600;
   letter-spacing: -2px;

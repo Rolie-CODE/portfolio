@@ -78,8 +78,6 @@ export function About() {
         <div className="hero-copy">
           <p className="eyebrow">Software Engineer & Systems Programmer</p>
           <h1 id="hero-title">
-            I’m as good as you’ve heard.
-            <br />
             Your favourite engineer to&nbsp;work&nbsp;with.
             <br />
             <span>Scroll down.</span>
