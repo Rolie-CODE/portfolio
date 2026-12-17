@@ -1,6 +1,7 @@
 import osxland from "@/assets/osxland-desktop.webp";
 import ryokai from "@/assets/ryokai-rack.webp";
 import luxid from "@/assets/luxid-home.webp";
+import marathon from "@/assets/marathon-home.webp";
 
 export const projects = [
   {
@@ -45,5 +46,20 @@ export const projects = [
     languages: ["Lua", "Shell"],
     liveUrl: "https://luxid.dev",
     githubUrl: "https://github.com/jhayonline/luxid",
+  },
+  {
+    id: 4,
+    name: "Marathon Plus",
+    category: "COMPANY WEBSITE",
+    description:
+      "The website for a technology and media company in Accra. It sorts what they do into four clear routes, and lets you watch how each one works.",
+    image: marathon,
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+    timeline: "December 2026",
+    status: "Live",
+    languages: ["TypeScript"],
+    liveUrl: "https://themarathonplus-com.vercel.app",
+    // There is no public repository.
+    githubUrl: "",
   },
 ];

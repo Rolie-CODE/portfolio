@@ -38,6 +38,9 @@ import luxidHome from "@/assets/luxid-home.webp";
 import luxidTodo from "@/assets/luxid-todo.webp";
 import luxidRouting from "@/assets/luxid-routing.webp";
 import luxidModels from "@/assets/luxid-models.webp";
+import marathonHome from "@/assets/marathon-home.webp";
+import marathonRoutes from "@/assets/marathon-routes.webp";
+import marathonWorkflow from "@/assets/marathon-workflow.webp";
 
 const projectsData = {
   "1": {
@@ -152,6 +155,39 @@ Migrations, validation, permissions, caching, email, background jobs, and file s
       "Sign-in, permissions, and request validation.",
       "Caching, email, file storage, and scheduled background jobs.",
       "A command line tool that creates apps, generates code, and runs migrations and tests.",
+    ],
+  },
+  "4": {
+    id: 4,
+    name: "Marathon Plus",
+    description:
+      "The website for a technology and media company in Accra. It sorts what they do into four clear routes, and lets you watch how each one works.",
+    detailedDescription: `Marathon Plus builds software and AI systems for businesses, makes campaigns for brands, and is developing original films and animation. The site gives each of those its own page: Services, Marketing, Products, and Media.
+
+The moving parts are there to explain something. As you scroll through Services, a company handbook turns into a voice lesson, a knowledge check, and a practice conversation inside SimbaLM, the company's own training product. The people and figures on screen are samples.`,
+    images: [marathonHome, marathonRoutes, marathonWorkflow],
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Canvas"],
+    timeline: "December 2026",
+    status: "Live",
+    languages: ["TypeScript"],
+    liveUrl: "https://themarathonplus-com.vercel.app",
+    githubUrl: "",
+    teamSize: "1 developer",
+    challenges: [
+      "One company offers four very different things, and a visitor has to tell them apart quickly.",
+      "The hero globe is made of thousands of beads that all move on their own.",
+      "Long scroll animations can shut out people who prefer less motion.",
+    ],
+    solutions: [
+      "Gave each route a card that shows what it makes: a system map, an edit timeline, a product list, and a film slate.",
+      "Drew the beads on a 2D canvas from pre-rendered spheres, and ran all the motion from one shared animation loop.",
+      "Followed the system's reduced motion setting, and put a motion switch in the header.",
+    ],
+    features: [
+      "A globe of beads that move aside as your pointer crosses it.",
+      "A step-by-step scene that plays out as you scroll.",
+      "A sample app you can try in different brand colours.",
+      "Separate pages for services, marketing, products, and media.",
     ],
   },
 };
