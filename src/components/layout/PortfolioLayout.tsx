@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
 import { MotionConfig } from "framer-motion";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import "@/portfolio.css";
 
 const navigation = [
@@ -50,9 +51,12 @@ export function PortfolioLayout() {
               </NavLink>
             ))}
           </nav>
-          <a className="header-contact" href="mailto:jhay@luxid.dev">
-            Let’s talk <ArrowUpRight size={16} />
-          </a>
+          <div className="header-actions">
+            <ThemeToggle />
+            <a className="header-contact" href="mailto:jhay@luxid.dev">
+              Let’s talk <ArrowUpRight size={16} />
+            </a>
+          </div>
         </header>
         <main
           id="main-content"
