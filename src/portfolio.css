@@ -1281,6 +1281,21 @@ body:has(.portfolio-shell) {
   margin-bottom: 14px;
   text-wrap: balance;
 }
+.job-heading h2 a {
+  text-decoration: underline;
+  text-decoration-color: var(--portfolio-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  transition: color 0.2s;
+}
+.job-heading h2 a:hover {
+  color: var(--portfolio-accent-text);
+}
+.job-heading h2 svg {
+  display: inline;
+  margin-left: 6px;
+  color: var(--portfolio-accent-text);
+}
 .job-heading p,
 .resume-education p {
   font-size: 16px;

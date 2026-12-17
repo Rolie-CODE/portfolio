@@ -1,7 +1,8 @@
-import { Download } from "lucide-react";
+import { ArrowUpRight, Download } from "lucide-react";
 
 type Job = {
   company: string;
+  url: string;
   title: string;
   dates: string[];
   summary: string;
@@ -11,6 +12,7 @@ type Job = {
 const jobs: Job[] = [
   {
     company: "GLICO Health Insurance",
+    url: "https://glicohealth.com",
     title: "Software Engineer",
     dates: ["15 Nov 2026 to present"],
     summary: "Full-time contract, based in Accra, Ghana.",
@@ -18,6 +20,7 @@ const jobs: Job[] = [
   },
   {
     company: "ChopBox",
+    url: "https://chopboxonline.com",
     title: "Software Engineer",
     dates: [
       "15 Nov 2026 to present, part-time",
@@ -46,6 +49,7 @@ const jobs: Job[] = [
   },
   {
     company: "SLINTTech",
+    url: "https://slinttech.org",
     title: "Software Engineer",
     dates: ["Jan 2024 to present, remote"],
     summary:
@@ -71,6 +75,7 @@ const jobs: Job[] = [
   },
   {
     company: "DrAnaDental",
+    url: "https://dr-ana.netlify.app",
     title: "Full-Stack Software Engineer",
     dates: ["Aug 2025, freelance"],
     summary: "A production-ready website for a dental clinic.",
@@ -146,7 +151,12 @@ export default function Resume() {
         {jobs.map((job) => (
           <article className="job" key={job.company}>
             <div className="job-heading">
-              <h2>{job.company}</h2>
+              <h2>
+                <a href={job.url} target="_blank" rel="noreferrer">
+                  {job.company}
+                  <ArrowUpRight size={22} aria-hidden="true" />
+                </a>
+              </h2>
               <p>{job.title}</p>
               {job.dates.map((line) => (
                 <p className="job-dates" key={line}>
