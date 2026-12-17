@@ -118,11 +118,11 @@ try {
   await pause(150);
   assert(
     await evaluate(
-      'document.querySelectorAll(".collection-card").length === 7 && !location.search',
+      'document.querySelectorAll(".collection-card").length === 1 && !location.search',
     ),
     "Clear search restores projects and URL",
   );
-  await navigate("/projects?q=rust");
+  await navigate("/projects?q=swift");
   assert(
     await evaluate(
       'document.querySelectorAll(".collection-card").length === 1',
@@ -132,7 +132,7 @@ try {
   await evaluate('document.querySelector(".collection-title a").click()');
   await pause(350);
   assert(
-    await evaluate('location.pathname === "/projects/2"'),
+    await evaluate('location.pathname === "/projects/1"'),
     "Project card opens its detail route",
   );
   await navigate("/blog");
@@ -183,9 +183,9 @@ try {
     ),
     "Escape closes gallery and restores focus",
   );
-  await navigate("/projects/2");
+  await navigate("/projects/1");
   await evaluate(
-    `document.querySelector('[aria-label="Enlarge PhoeniX Mall screenshot"]').click()`,
+    `document.querySelector('[aria-label="Enlarge OsXLand screenshot"]').click()`,
   );
   await pause(200);
   assert(
@@ -201,7 +201,7 @@ try {
   await pause(250);
   assert(
     await evaluate(
-      'document.activeElement.getAttribute("aria-label") === "Enlarge PhoeniX Mall screenshot"',
+      'document.activeElement.getAttribute("aria-label") === "Enlarge OsXLand screenshot"',
     ),
     "Project gallery restores focus",
   );
