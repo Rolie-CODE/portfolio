@@ -2,18 +2,18 @@
 
 ## Direction
 
-A personal software studio for prospective collaborators and employers. Lead with Samuel, his craft, and real projects. Preserve the existing dark navy, cyan, and blue identity. Use a generous editorial composition with a portrait and an understated technical annotation, then a project-led story.
+A personal software studio for prospective collaborators and employers. Lead with Samuel, his craft, and real projects. Use a black and white identity with a gold accent, in light and dark themes. Use a generous editorial composition with a portrait and an understated technical annotation, then a project-led story.
 
 ## Visual system
 
-- Canvas: #0f131a (existing background token); deeper framing #0b0e13.
-- Surface: #131922; elevated #18202b; borders #283244.
-- Brand cyan: #1fdfff (existing primary); supporting blue #33bbff (existing secondary).
-- Text: #f2f2f2; muted #a0a5ae.
+- Light: white canvas, near-black text, light gray panels. Dark: near-black canvas (#0a0a0a), off-white text, charcoal panels. All neutrals are pure gray.
+- Gold fill: `--primary`, always with dark text (`--primary-foreground`) on top.
+- Gold text: `--accent-text`, darker in light mode and brighter in dark mode so it stays readable. Use it for gold text, icons, and focus rings.
+- Theme: follows the system setting until the visitor uses the header toggle; next-themes stores the choice.
 - Display: Trebuchet MS, sans-serif, tight tracking and large scale.
 - Body: system sans-serif. Utility labels: ui-monospace.
 - Layout: centered 1200px canvas, horizontal navigation, natural page scroll. Hero split between copy and portrait; smaller screens stack it. Rounded media panels, restrained borders, generous section spacing.
-- Signature: portrait set in a cyan technical frame, with a small 'human behind the code' caption. Real imagery and real work carry the design.
+- Signature: portrait set in a gold technical frame, with a small 'human behind the code' caption. Real imagery and real work carry the design.
 
 ## Behavior
 
