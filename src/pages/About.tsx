@@ -8,12 +8,9 @@ import {
   Monitor,
   Terminal,
   MapPin,
-  Plus,
 } from "lucide-react";
 import portrait from "@/assets/me.jpg";
 import { projects } from "@/data/projects";
-import { useMediaGallery } from "@/hooks/useMediaGallery";
-import { MediaGallery } from "@/components/MediaGallery";
 
 const services = [
   {
@@ -51,7 +48,6 @@ const services = [
 ];
 
 export function About() {
-  const gallery = useMediaGallery();
   return (
     <>
       <section className="hero" aria-labelledby="hero-title">
@@ -86,11 +82,7 @@ export function About() {
         <div className="hero-visual">
           <div className="portrait-corner corner-top" aria-hidden="true" />
           <div className="portrait-corner corner-bottom" aria-hidden="true" />
-          <button
-            className="portrait-button"
-            onClick={() => gallery.openModal()}
-            aria-label="Open Samuel’s photo and video gallery"
-          >
+          <div className="portrait">
             <img
               src={portrait}
               alt="Samuel Tagoe at Accra Technical University"
@@ -101,11 +93,8 @@ export function About() {
                 THE HUMAN BEHIND THE CODE
                 <span className="portrait-name">Samuel Tagoe</span>
               </span>
-              <span className="portrait-plus">
-                <Plus size={20} />
-              </span>
             </span>
-          </button>
+          </div>
           <div className="portrait-note">
             <span className="note-dot" /> A little curiosity. A lot of code.
           </div>
@@ -250,7 +239,6 @@ export function About() {
           jhay@luxid.dev <ArrowUpRight size={15} />
         </a>
       </section>
-      <MediaGallery {...gallery} />
     </>
   );
 }

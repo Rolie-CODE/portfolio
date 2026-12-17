@@ -152,45 +152,11 @@ try {
   );
   await evaluate('document.querySelector(".theme-toggle").click()');
   await navigate("/");
-  await evaluate(
-    'document.querySelector(".portrait-button").focus(); document.querySelector(".portrait-button").click()',
-  );
-  await pause(300);
-  assert(
-    await evaluate('!!document.querySelector("[role=dialog]")'),
-    "Gallery opens a semantic dialog",
-  );
-  await evaluate(`document.querySelector('[aria-label="Next media"]').click()`);
-  await pause(100);
   assert(
     await evaluate(
-      'document.querySelector(".gallery-controls").textContent.includes("2 / 8")',
+      '!!document.querySelector(".portrait img") && !document.querySelector(".portrait button, button .portrait")',
     ),
-    "Gallery advances media",
-  );
-  for (let i = 0; i < 16; i++)
-    await cdp("Input.dispatchKeyEvent", {
-      type: "keyDown",
-      key: "Tab",
-      code: "Tab",
-      windowsVirtualKeyCode: 9,
-    });
-  assert(
-    await evaluate('!!document.activeElement.closest("[role=dialog]")'),
-    "Gallery traps keyboard focus",
-  );
-  await cdp("Input.dispatchKeyEvent", {
-    type: "keyDown",
-    key: "Escape",
-    code: "Escape",
-    windowsVirtualKeyCode: 27,
-  });
-  await pause(300);
-  assert(
-    await evaluate(
-      '!document.querySelector("[role=dialog]") && document.activeElement.classList.contains("portrait-button")',
-    ),
-    "Escape closes gallery and restores focus",
+    "Portrait is a single static picture",
   );
   await navigate("/projects/1");
   await evaluate(
@@ -201,6 +167,17 @@ try {
     await evaluate('!!document.querySelector("[role=dialog]")'),
     "Project screenshots open accessibly",
   );
+  for (let i = 0; i < 16; i++)
+    await cdp("Input.dispatchKeyEvent", {
+      type: "keyDown",
+      key: "Tab",
+      code: "Tab",
+      windowsVirtualKeyCode: 9,
+    });
+  assert(
+    await evaluate('!!document.activeElement.closest("[role=dialog]")'),
+    "Project screenshots trap keyboard focus",
+  );
   await cdp("Input.dispatchKeyEvent", {
     type: "keyDown",
     key: "Escape",
@@ -210,9 +187,9 @@ try {
   await pause(250);
   assert(
     await evaluate(
-      'document.activeElement.getAttribute("aria-label") === "Enlarge OsXLand screenshot"',
+      '!document.querySelector("[role=dialog]") && document.activeElement.getAttribute("aria-label") === "Enlarge OsXLand screenshot"',
     ),
-    "Project gallery restores focus",
+    "Escape closes project screenshots and restores focus",
   );
   await navigate("/resume");
   // Dev servers answer missing files with index.html, so check the type too.
