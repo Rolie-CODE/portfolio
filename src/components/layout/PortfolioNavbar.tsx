@@ -4,7 +4,6 @@ import {
   User,
   FileText,
   FolderOpen,
-  MessageSquare,
   Menu,
   X,
   MapPin,
@@ -38,11 +37,6 @@ const navigationItems = [
     name: 'Projects',
     path: '/projects',
     icon: FolderOpen
-  },
-  {
-    name: 'Wall',
-    path: '/wall',
-    icon: MessageSquare
   }
 ];
 

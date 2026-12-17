@@ -3,15 +3,13 @@ import { motion } from 'framer-motion';
 import {
   User,
   FileText,
-  FolderOpen,
-  MessageSquare
+  FolderOpen
 } from 'lucide-react';
 
 const navigationItems = [
   { name: 'About', path: '/', icon: User },
   { name: 'Resume', path: '/resume', icon: FileText },
-  { name: 'Projects', path: '/projects', icon: FolderOpen },
-  { name: 'Wall', path: '/wall', icon: MessageSquare }
+  { name: 'Projects', path: '/projects', icon: FolderOpen }
 ];
 
 export function PortfolioDesktopTabs() {

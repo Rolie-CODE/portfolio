@@ -2,16 +2,14 @@ import { NavLink, useLocation } from 'react-router-dom';
 import {
   User,
   FileText,
-  FolderOpen,
-  MessageSquare
+  FolderOpen
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const navigationItems = [
   { name: 'About', path: '/', icon: User },
   { name: 'Resume', path: '/resume', icon: FileText },
-  { name: 'Projects', path: '/projects', icon: FolderOpen },
-  { name: 'Wall', path: '/wall', icon: MessageSquare }
+  { name: 'Projects', path: '/projects', icon: FolderOpen }
 ];
 
 export function PortfolioTabs() {
