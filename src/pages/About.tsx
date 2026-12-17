@@ -47,6 +47,20 @@ const services = [
   },
 ];
 
+const contactLinks = [
+  {
+    label: "Email",
+    value: "jhayonline.dev@gmail.com",
+    href: "mailto:jhayonline.dev@gmail.com",
+  },
+  {
+    label: "WhatsApp",
+    value: "+233 54 023 7212",
+    href: "https://wa.me/233540237212",
+  },
+  { label: "Call", value: "+233 53 242 3078", href: "tel:+233532423078" },
+];
+
 export function About() {
   return (
     <>
@@ -235,9 +249,22 @@ export function About() {
         >
           <ArrowUpRight size={45} strokeWidth={1.3} />
         </a>
-        <a className="contact-email" href="mailto:jhayonline.dev@gmail.com">
-          jhayonline.dev@gmail.com <ArrowUpRight size={15} />
-        </a>
+        <ul className="contact-links">
+          {contactLinks.map(({ label, value, href }) => (
+            <li key={label}>
+              <span>{label}</span>
+              <a
+                href={href}
+                {...(href.startsWith("https") && {
+                  target: "_blank",
+                  rel: "noreferrer",
+                })}
+              >
+                {value}
+              </a>
+            </li>
+          ))}
+        </ul>
       </section>
     </>
   );

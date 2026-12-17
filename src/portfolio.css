@@ -735,7 +735,8 @@ button:disabled {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 48px 52px 80px;
+  flex-wrap: wrap;
+  padding: 48px 52px 40px;
   border: 1px solid hsl(var(--primary) / 0.4);
   border-radius: 12px;
   background:
@@ -771,16 +772,30 @@ button:disabled {
 .contact-orb:hover {
   transform: rotate(45deg);
 }
-.contact-email {
-  position: absolute;
-  bottom: 30px;
-  right: 52px;
-  display: flex;
-  gap: 16px;
-  font-size: 12px;
-  align-items: center;
+.contact-panel > div {
+  flex: 1;
+  min-width: 0;
 }
-.contact-email:hover {
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  flex-basis: 100%;
+  gap: 16px 56px;
+  margin-top: 36px;
+}
+.contact-links span {
+  display: block;
+  font-size: 13px;
+  color: var(--portfolio-muted);
+}
+.contact-links a {
+  display: inline-block;
+  padding: 6px 0;
+  font-size: 16px;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+.contact-links a:hover {
   color: var(--portfolio-accent-text);
 }
 @media (min-width: 1400px) {
@@ -904,7 +919,7 @@ button:disabled {
     font-size: 35px;
   }
   .contact-panel {
-    padding: 30px 24px 72px;
+    padding: 30px 24px 26px;
   }
   .contact-panel .eyebrow {
     font-size: 8px;
@@ -927,9 +942,9 @@ button:disabled {
   .contact-orb svg {
     width: 30px;
   }
-  .contact-email {
-    left: 24px;
-    right: auto;
+  .contact-links {
+    flex-direction: column;
+    margin-top: 28px;
   }
 }
 body:has(.portfolio-shell) {
