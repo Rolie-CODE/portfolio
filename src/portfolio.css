@@ -784,9 +784,15 @@ button:disabled {
   margin-top: 36px;
 }
 .contact-links span {
-  display: block;
-  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
   color: var(--portfolio-muted);
+}
+.contact-links svg {
+  flex-shrink: 0;
+  color: var(--portfolio-accent-text);
 }
 .contact-links a {
   display: inline-block;

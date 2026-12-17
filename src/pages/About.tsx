@@ -7,8 +7,11 @@ import {
   Database,
   Monitor,
   Terminal,
+  Mail,
   MapPin,
+  Phone,
 } from "lucide-react";
+import { SiWhatsapp } from "react-icons/si";
 import portrait from "@/assets/me.jpg";
 import { projects } from "@/data/projects";
 
@@ -49,16 +52,23 @@ const services = [
 
 const contactLinks = [
   {
+    icon: Mail,
     label: "Email",
     value: "jhayonline.dev@gmail.com",
     href: "mailto:jhayonline.dev@gmail.com",
   },
   {
+    icon: SiWhatsapp,
     label: "WhatsApp",
     value: "+233 54 023 7212",
     href: "https://wa.me/233540237212",
   },
-  { label: "Call", value: "+233 53 242 3078", href: "tel:+233532423078" },
+  {
+    icon: Phone,
+    label: "Call",
+    value: "+233 53 242 3078",
+    href: "tel:+233532423078",
+  },
 ];
 
 export function About() {
@@ -250,9 +260,12 @@ export function About() {
           <ArrowUpRight size={45} strokeWidth={1.3} />
         </a>
         <ul className="contact-links">
-          {contactLinks.map(({ label, value, href }) => (
+          {contactLinks.map(({ icon: Icon, label, value, href }) => (
             <li key={label}>
-              <span>{label}</span>
+              <span>
+                <Icon size={18} aria-hidden="true" />
+                {label}
+              </span>
               <a
                 href={href}
                 {...(href.startsWith("https") && {
