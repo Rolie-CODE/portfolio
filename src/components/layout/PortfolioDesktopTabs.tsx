@@ -4,7 +4,6 @@ import {
   User,
   FileText,
   FolderOpen,
-  PenTool,
   MessageSquare
 } from 'lucide-react';
 
@@ -12,7 +11,6 @@ const navigationItems = [
   { name: 'About', path: '/', icon: User },
   { name: 'Resume', path: '/resume', icon: FileText },
   { name: 'Projects', path: '/projects', icon: FolderOpen },
-  { name: 'Blog', path: '/blog', icon: PenTool },
   { name: 'Wall', path: '/wall', icon: MessageSquare }
 ];
 

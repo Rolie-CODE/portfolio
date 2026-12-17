@@ -4,7 +4,6 @@ import {
   User,
   FileText,
   FolderOpen,
-  PenTool,
   MessageSquare,
   Menu,
   X,
@@ -39,11 +38,6 @@ const navigationItems = [
     name: 'Projects',
     path: '/projects',
     icon: FolderOpen
-  },
-  {
-    name: 'Blog',
-    path: '/blog',
-    icon: PenTool
   },
   {
     name: 'Wall',
