@@ -29,9 +29,9 @@ export function PortfolioLayout() {
           Skip to content
         </a>
         <header className="site-header">
-          <Link to="/" className="wordmark" aria-label="Samuel Tagoe, home">
+          <Link to="/" className="wordmark" aria-label="Roland Yeboah Tenkorang, home">
             <span>
-              Samuel Tagoe
+              Roland Yeboah Tenkorang
               <span className="wordmark-caption">SOFTWARE ENGINEER</span>
             </span>
           </Link>
@@ -64,7 +64,7 @@ export function PortfolioLayout() {
         <footer className="site-footer">
           <div>
             <Link to="/" className="footer-name">
-              Samuel Tagoe <span>.</span>
+              Roland Yeboah Tenkorang <span>.</span>
             </Link>
             <p>Thoughtfully built. Always evolving.</p>
           </div>
@@ -85,7 +85,7 @@ export function PortfolioLayout() {
             >
               <Linkedin size={18} />
             </a>
-            <a href="mailto:jhayonline.dev@gmail.com" aria-label="Email Samuel">
+            <a href="mailto:jhayonline.dev@gmail.com" aria-label="Email Roland">
               <Mail size={18} />
             </a>
           </div>
