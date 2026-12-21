@@ -10,7 +10,7 @@ import {
   Mail,
   MapPin,
 } from "lucide-react";
-import portrait from "@/assets/me.jpg";
+import portrait from "@/assets/me.png";
 import { projects } from "@/data/projects";
 
 const services = [
@@ -95,7 +95,7 @@ export function About() {
           <div className="portrait">
             <img
               src={portrait}
-              alt="Roland Yeboah Tenkorang at Accra Technical University"
+              alt="Portrait of Roland Yeboah Tenkorang"
               fetchPriority="high"
             />
             <span className="portrait-caption">
