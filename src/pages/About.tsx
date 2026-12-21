@@ -3,10 +3,10 @@ import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
-  Code2,
+  BarChart3,
+  BrainCircuit,
   Database,
-  Monitor,
-  Terminal,
+  Smartphone,
   Mail,
   MapPin,
 } from "lucide-react";
@@ -15,36 +15,36 @@ import { projects } from "@/data/projects";
 
 const services = [
   {
-    icon: Code2,
-    title: "Interfaces that feel right.",
-    label: "Frontend development",
-    description:
-      "Fast, accessible web experiences with care in every interaction.",
-    stack: "React · TypeScript · Tailwind CSS",
-  },
-  {
     icon: Database,
     title: "Built on solid foundations.",
     label: "Backend development",
     description:
-      "Reliable APIs, thoughtful data models, and systems that work together.",
-    stack: "PHP · Go · PostgreSQL",
+      "Reliable APIs, thoughtful data models, and servers that keep working.",
+    stack: "Python · FastAPI · Django",
   },
   {
-    icon: Terminal,
-    title: "Closer to the machine.",
-    label: "Systems programming",
+    icon: BarChart3,
+    title: "Answers hidden in the data.",
+    label: "Data analysis",
     description:
-      "Exploring how software works, from language design to low-level systems.",
-    stack: "Rust · C++ · Python",
+      "Cleaning, exploring, and explaining data so it can guide real decisions.",
+    stack: "Python · NumPy · pandas · SQL",
   },
   {
-    icon: Monitor,
-    title: "Beyond the browser.",
-    label: "Desktop applications",
+    icon: BrainCircuit,
+    title: "Models that do real work.",
+    label: "Machine learning",
     description:
-      "Practical tools that bring a seamless experience to the desktop.",
-    stack: "Cross-platform software",
+      "Training, evaluating, and deploying models behind APIs people can use.",
+    stack: "scikit-learn · FastAPI · Uvicorn",
+  },
+  {
+    icon: Smartphone,
+    title: "In your pocket.",
+    label: "Mobile applications",
+    description:
+      "Mobile apps that connect to the APIs and models behind them.",
+    stack: "React Native · Expo",
   },
 ];
 
@@ -62,7 +62,7 @@ export function About() {
     <>
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-copy">
-          <p className="eyebrow">Software Engineer & Systems Programmer</p>
+          <p className="eyebrow">Backend Developer & Data Analyst</p>
           <h1 id="hero-title">
             Your favourite engineer to&nbsp;work&nbsp;with.
             <br />
@@ -70,9 +70,8 @@ export function About() {
           </h1>
           <p className="hero-intro">Hey, I’m Roland</p>
           <p className="hero-description">
-            A software engineer in Accra, Ghana. I build thoughtful digital
-            experiences and the systems behind them—with curiosity, care, and a
-            love for solving real problems.
+            A computer science student in Accra, Ghana. I build backend APIs and
+            machine learning models, and use data to solve real problems.
           </p>
           <div className="hero-actions">
             <Link to="/projects" className="primary-link">
@@ -113,13 +112,13 @@ export function About() {
       <div className="craft-strip">
         <span className="craft-label">FROM INTERFACE TO INFRASTRUCTURE</span>
         <div>
-          <span>Rust</span>
-          <span>PHP</span>
-          <span>TypeScript</span>
           <span>Python</span>
-          <span>C++</span>
-          <span>Lua</span>
           <span>SQL</span>
+          <span>FastAPI</span>
+          <span>Django</span>
+          <span>NumPy</span>
+          <span>JavaScript</span>
+          <span>React Native</span>
         </div>
         <a href="#selected-work" aria-label="Scroll to selected work">
           <ArrowDown size={17} />
@@ -214,14 +213,14 @@ export function About() {
         </div>
         <div>
           <p>
-            I’m Samuel Tagoe, also known as Jhay. I’m studying Computer Science
-            at Accra Technical University and building AlgoriX, the tech startup
-            I founded.
+            I’m Roland Yeboah Tenkorang. I’m studying Computer Science at the
+            University of Ghana, with a growing focus on data analysis, backend
+            engineering, and machine learning.
           </p>
           <p>
-            I enjoy getting under the surface of things—whether that’s creating
-            a programming language, building a framework, or figuring out how to
-            make someone’s everyday work a little easier.
+            I enjoy turning data into answers—whether that’s predicting a
+            footballer’s market value, building the API behind an app, or
+            helping a team run its day-to-day work a little better.
           </p>
           <Link to="/resume" className="text-link">
             The journey so far <ArrowUpRight size={16} />
