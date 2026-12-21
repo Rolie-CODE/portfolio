@@ -49,7 +49,7 @@ export function PortfolioLayout() {
           </nav>
           <div className="header-actions">
             <ThemeToggle />
-            <a className="header-contact" href="mailto:jhayonline.dev@gmail.com">
+            <a className="header-contact" href="mailto:rolandtenkoko@gmail.com">
               Let’s talk <ArrowUpRight size={16} />
             </a>
           </div>
@@ -70,7 +70,7 @@ export function PortfolioLayout() {
           </div>
           <div className="footer-socials">
             <a
-              href="https://github.com/jhayonline"
+              href="https://github.com/Rolie-CODE"
               target="_blank"
               rel="noreferrer"
               aria-label="GitHub"
@@ -78,14 +78,14 @@ export function PortfolioLayout() {
               <Github size={18} />
             </a>
             <a
-              href="https://www.linkedin.com/in/samuel-tagoe-9116472b4/"
+              href="https://www.linkedin.com/in/roland-tenkorang-925945348/"
               target="_blank"
               rel="noreferrer"
               aria-label="LinkedIn"
             >
               <Linkedin size={18} />
             </a>
-            <a href="mailto:jhayonline.dev@gmail.com" aria-label="Email Roland">
+            <a href="mailto:rolandtenkoko@gmail.com" aria-label="Email Roland">
               <Mail size={18} />
             </a>
           </div>

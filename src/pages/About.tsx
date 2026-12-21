@@ -9,9 +9,7 @@ import {
   Terminal,
   Mail,
   MapPin,
-  Phone,
 } from "lucide-react";
-import { SiWhatsapp } from "react-icons/si";
 import portrait from "@/assets/me.jpg";
 import { projects } from "@/data/projects";
 
@@ -54,20 +52,8 @@ const contactLinks = [
   {
     icon: Mail,
     label: "Email",
-    value: "jhayonline.dev@gmail.com",
-    href: "mailto:jhayonline.dev@gmail.com",
-  },
-  {
-    icon: SiWhatsapp,
-    label: "WhatsApp",
-    value: "+233 54 023 7212",
-    href: "https://wa.me/233540237212",
-  },
-  {
-    icon: Phone,
-    label: "Call",
-    value: "+233 53 242 3078",
-    href: "tel:+233532423078",
+    value: "rolandtenkoko@gmail.com",
+    href: "mailto:rolandtenkoko@gmail.com",
   },
 ];
 
@@ -92,7 +78,7 @@ export function About() {
             <Link to="/projects" className="primary-link">
               Explore my work <ArrowUpRight size={17} />
             </Link>
-            <a href="mailto:jhayonline.dev@gmail.com" className="secondary-link">
+            <a href="mailto:rolandtenkoko@gmail.com" className="secondary-link">
               Let’s talk <ArrowRight size={16} />
             </a>
           </div>
@@ -253,7 +239,7 @@ export function About() {
           <p>Let’s turn it into something people love to use.</p>
         </div>
         <a
-          href="mailto:jhayonline.dev@gmail.com"
+          href="mailto:rolandtenkoko@gmail.com"
           className="contact-orb"
           aria-label="Email Roland to discuss your project"
         >
