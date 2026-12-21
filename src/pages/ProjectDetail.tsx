@@ -21,165 +21,72 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 
-import osxlandDesktop from "@/assets/osxland-desktop.webp";
-import osxlandNotch from "@/assets/osxland-notch.webp";
-import osxlandTiling from "@/assets/osxland-tiling.webp";
-import osxlandConfig from "@/assets/osxland-config.webp";
-import ryokaiRack from "@/assets/ryokai-rack.webp";
-import ryokaiCloseup from "@/assets/ryokai-closeup.webp";
-import ryokaiDetails from "@/assets/ryokai-details.webp";
-import ryokaiOrders from "@/assets/ryokai-orders.webp";
-import ryokaiStock from "@/assets/ryokai-stock.webp";
-import luxidHome from "@/assets/luxid-home.webp";
-import luxidTodo from "@/assets/luxid-todo.webp";
-import luxidRouting from "@/assets/luxid-routing.webp";
-import luxidModels from "@/assets/luxid-models.webp";
-import marathonHome from "@/assets/marathon-home.webp";
-import marathonRoutes from "@/assets/marathon-routes.webp";
-import marathonWorkflow from "@/assets/marathon-workflow.webp";
+import passTheAuxRoom from "@/assets/passtheaux-room.png";
+import transferWindowDocs from "@/assets/transfer-window-docs.png";
 
 const projectsData = {
   "1": {
     id: 1,
-    name: "OsXLand",
+    name: "Pass the Aux",
     description:
-      "A desktop environment for macOS, set up in code. It tiles your windows, gives you ten workspaces, and puts the notch to work.",
-    detailedDescription: `OsXLand brings the ideas of Hyprland to the Mac. Windows arrange themselves as you open them, every workspace is one key away, and the notch shows what is playing, your day, timers, and new screenshots.
+      "A music sharing platform where users get to experience music from the perspectives of others.",
+    detailedDescription: `Pass the Aux pairs you with an anonymous stranger. You each send a song, listen to the other's pick, rate it out of ten, and talk about it in a chat that resets with every match.
 
-There is no settings window. You describe your desktop in a short Xenith program, save it, and OsXLand reloads it. It is free and open source, and System Integrity Protection stays on.`,
-    images: [osxlandDesktop, osxlandNotch, osxlandTiling, osxlandConfig],
-    technologies: ["Swift", "SwiftUI", "AppKit", "Accessibility API", "Xenith"],
-    timeline: "Since December 2026",
-    languages: ["Swift", "Xenith"],
-    liveUrl: "https://osxland-web.vercel.app",
-    githubUrl: "https://github.com/jhayonline/OsXLand",
+Songs play in full through Spotify. When you are done, you can move on to the next stranger and hear something new.`,
+    images: [passTheAuxRoom],
+    technologies: ["Node.js", "Express", "Socket.IO", "JavaScript", "HTML", "CSS"],
+    timeline: "December 2026",
+    languages: ["JavaScript", "HTML"],
+    liveUrl: "https://songswap-8cg2.onrender.com/",
+    githubUrl: "https://github.com/Rolie-CODE/songswap",
     teamSize: "1 developer",
     challenges: [
-      "macOS has no public way to move windows between its own Spaces.",
-      "Apps set their own minimum sizes, so a window can refuse the space it is given.",
-      "A typo in a config file should never leave you without a working desktop.",
+      "Phones drop the connection when you switch to Spotify to listen.",
+      "An anonymous chat open to anyone invites spam and abuse.",
+      "A rating means little if it is given before the song has been heard.",
     ],
     solutions: [
-      "Gave OsXLand its own workspaces, which move windows out of view until you switch back.",
-      "Read each window back after a layout, remember the sizes it refuses, and plan around them.",
-      "Check the whole program before applying it, show the line and column in the notch, and keep the last good config.",
+      "Keep each match open for two minutes after a disconnect, so you can come back to it.",
+      "Limit how fast people can chat and skip, and only accept connections from the site itself.",
+      "Unlock the rating after twenty seconds of listening.",
     ],
     features: [
-      "Dwindle tiling, where each new window splits the one you are on.",
-      "Ten workspaces, scratchpads, and support for several monitors.",
-      "A notch with a media player, calendar, timers, screenshots, and a file tray.",
-      "A typed config that reloads when you save it.",
+      "Instant pairing with an anonymous stranger.",
+      "Ratings from 1 to 10 with quick tags like Fresh find and Banger.",
+      "A live chat for each match.",
+      "Full songs through Spotify.",
     ],
   },
   "2": {
     id: 2,
-    name: "Ryokai Studios",
+    name: "Transfer Window Prediction",
     description:
-      "A clothing store you browse like a real rack. Slide the clothes along the rail, turn them round, and look at the stitching before you buy.",
-    detailedDescription: `Ryokai Studios is a concept store for a clothing brand. The clothes hang on a steel rail, swing when you touch them, and turn to face you. Open one and it fills the screen, where you can drag it round or go in close on the details.
+      "A machine learning and API service designed to estimate football (soccer) player market valuations (€) based on on-pitch performance statistics.",
+    detailedDescription: `Transfer Window Prediction estimates what a footballer is worth in euros from what they do on the pitch: goals, assists, minutes played, and yellow and red cards.
 
-Behind the shop there is an admin for orders, products, and stock. It is a working demo: the clothes and orders are samples, no payment is taken, and everything you change stays in your own browser.`,
-    images: [
-      ryokaiRack,
-      ryokaiCloseup,
-      ryokaiDetails,
-      ryokaiOrders,
-      ryokaiStock,
-    ],
-    technologies: ["Next.js", "React", "TypeScript", "WebGL", "Tailwind CSS", "Motion"],
-    timeline: "December 2026",
-    languages: ["TypeScript", "GLSL"],
-    liveUrl: "https://clothing-brand-zeta-five.vercel.app",
-    githubUrl: "",
+A regression model trained on historical appearances and market values does the estimating, and a FastAPI service answers requests for one player or a whole squad at once.`,
+    images: [transferWindowDocs],
+    technologies: ["Python", "scikit-learn", "pandas", "FastAPI", "Pydantic", "Uvicorn"],
+    timeline: "September 2026",
+    languages: ["Python", "Jupyter Notebook"],
+    liveUrl: "https://transfer-window-prediction.onrender.com/docs",
+    githubUrl: "https://github.com/Rolie-CODE/Transfer-Window-Prediction",
     teamSize: "1 developer",
     challenges: [
-      "Flat photos of clothes look stiff the moment you try to move them.",
-      "A close-up should be quick to open, but also have a link you can share.",
-      "The shop and the admin have to agree on prices, stock, and orders without a server.",
+      "Market values and match appearances are recorded at different times.",
+      "A model is only useful if others can reach it.",
+      "Bad input should never produce a confident-looking valuation.",
     ],
     solutions: [
-      "Drew the photos on a WebGL cloth mesh with its own swing and turn physics, and kept plain images for browsers without it.",
-      "Gave every garment its own address, so opening one, going back, refreshing, and sharing all work.",
-      "Put both on one store in the browser, so an order takes its pieces out of stock and shows up in the admin straight away.",
+      "Join each appearance to the most recent market value before it.",
+      "Serve the model through a FastAPI service with interactive documentation.",
+      "Validate every request with Pydantic before it reaches the model.",
     ],
     features: [
-      "A rack you can swipe, with clothes that sway and turn.",
-      "A page for every item, with zoomed details and measurements by size.",
-      "Cart, favourites, checkout, and customer accounts.",
-      "An admin for packing orders, editing products, and counting stock.",
-    ],
-  },
-  "3": {
-    id: 3,
-    name: "Luxid",
-    description:
-      "A backend framework for building JSON APIs in Lua. Write the controller, define the model, and the routing, sign-in, and tests are already connected.",
-    detailedDescription: `Luxid is a backend framework written in Lua, running on LuaJIT and OpenResty. Each controller owns its routes, so you can follow a request from the URL to the model and back to the JSON response.
-
-Migrations, validation, permissions, caching, email, background jobs, and file storage come with it. The site teaches it from the first request, with a beginner Todo API and an advanced Ecommerce API to build. Luxid is an early preview and still in active development.`,
-    images: [luxidHome, luxidTodo, luxidRouting, luxidModels],
-    technologies: [
-      "Lua",
-      "LuaJIT",
-      "OpenResty",
-      "SQLite",
-      "PostgreSQL",
-      "MySQL",
-      "React",
-      "TypeScript",
-    ],
-    timeline: "Since December 2026",
-    languages: ["Lua", "Shell"],
-    liveUrl: "https://luxid.dev",
-    githubUrl: "https://github.com/jhayonline/luxid",
-    teamSize: "1 developer",
-    challenges: [
-      "The same app has to run inside a web server and from the command line, where different database drivers are available.",
-      "Upgrading the framework should not touch the code you wrote.",
-      "An error should help you while you build, but give nothing away in production.",
-    ],
-    solutions: [
-      "Put one database layer in front of SQLite, PostgreSQL, and MySQL, and let it pick the right driver for where it is running.",
-      "Kept each framework release in its own folder inside the app, so an upgrade switches a single link.",
-      "Explain the error and the next step in development, and hide the internals in production.",
-    ],
-    features: [
-      "Controllers that hold their own routes, and typed Active Record models.",
-      "Sign-in, permissions, and request validation.",
-      "Caching, email, file storage, and scheduled background jobs.",
-      "A command line tool that creates apps, generates code, and runs migrations and tests.",
-    ],
-  },
-  "4": {
-    id: 4,
-    name: "Marathon Plus",
-    description:
-      "The website for a technology and media company in Accra. It sorts what they do into four clear routes, and lets you watch how each one works.",
-    detailedDescription: `Marathon Plus builds software and AI systems for businesses, makes campaigns for brands, and is developing original films and animation. The site gives each of those its own page: Services, Marketing, Products, and Media.
-
-The moving parts are there to explain something. As you scroll through Services, a company handbook turns into a voice lesson, a knowledge check, and a practice conversation inside SimbaLM, the company's own training product. The people and figures on screen are samples.`,
-    images: [marathonHome, marathonRoutes, marathonWorkflow],
-    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Canvas"],
-    timeline: "December 2026",
-    languages: ["TypeScript"],
-    liveUrl: "https://themarathonplus-com.vercel.app",
-    githubUrl: "",
-    teamSize: "1 developer",
-    challenges: [
-      "One company offers four very different things, and a visitor has to tell them apart quickly.",
-      "The hero globe is made of thousands of beads that all move on their own.",
-      "Long scroll animations can shut out people who prefer less motion.",
-    ],
-    solutions: [
-      "Gave each route a card that shows what it makes: a system map, an edit timeline, a product list, and a film slate.",
-      "Drew the beads on a 2D canvas from pre-rendered spheres, and ran all the motion from one shared animation loop.",
-      "Followed the system's reduced motion setting, and put a motion switch in the header.",
-    ],
-    features: [
-      "A globe of beads that move aside as your pointer crosses it.",
-      "A step-by-step scene that plays out as you scroll.",
-      "A sample app you can try in different brand colours.",
-      "Separate pages for services, marketing, products, and media.",
+      "Valuations from five on-pitch statistics.",
+      "Single-player and batch predictions.",
+      "Model information and health check endpoints.",
+      "Interactive API documentation.",
     ],
   },
 };

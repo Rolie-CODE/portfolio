@@ -82,8 +82,6 @@ try {
       "/projects",
       "/projects/1",
       "/projects/2",
-      "/projects/3",
-      "/projects/4",
       "/resume",
       "/missing",
     ]) {
@@ -117,11 +115,11 @@ try {
   await pause(150);
   assert(
     await evaluate(
-      'document.querySelectorAll(".collection-card").length === 4 && !location.search',
+      'document.querySelectorAll(".collection-card").length === 2 && !location.search',
     ),
     "Clear search restores projects and URL",
   );
-  await navigate("/projects?q=swift");
+  await navigate("/projects?q=socket");
   assert(
     await evaluate(
       'document.querySelectorAll(".collection-card").length === 1',
@@ -158,7 +156,7 @@ try {
   );
   await navigate("/projects/1");
   await evaluate(
-    `document.querySelector('[aria-label="Enlarge OsXLand screenshot"]').click()`,
+    `document.querySelector('[aria-label="Enlarge Pass the Aux screenshot"]').click()`,
   );
   await pause(200);
   assert(
@@ -185,7 +183,7 @@ try {
   await pause(250);
   assert(
     await evaluate(
-      '!document.querySelector("[role=dialog]") && document.activeElement.getAttribute("aria-label") === "Enlarge OsXLand screenshot"',
+      '!document.querySelector("[role=dialog]") && document.activeElement.getAttribute("aria-label") === "Enlarge Pass the Aux screenshot"',
     ),
     "Escape closes project screenshots and restores focus",
   );
