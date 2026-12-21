@@ -1,8 +1,8 @@
-# Samuel Tagoe — portfolio design
+# Roland Yeboah Tenkorang — portfolio design
 
 ## Direction
 
-A personal software studio for prospective collaborators and employers. Lead with Samuel, his craft, and real projects. Use a black and white identity with a gold accent, in light and dark themes. Use a generous editorial composition with a portrait and an understated technical annotation, then a project-led story.
+A personal software studio for prospective collaborators and employers. Lead with Roland, his craft, and real projects. Use a black and white identity with a gold accent, in light and dark themes. Use a generous editorial composition with a portrait and an understated technical annotation, then a project-led story.
 
 ## Visual system
 

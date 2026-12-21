@@ -188,13 +188,16 @@ try {
     "Escape closes project screenshots and restores focus",
   );
   await navigate("/resume");
-  const cv = await fetch(
-    await evaluate('document.querySelector("a[download]").href'),
+  const cvHref = await evaluate(
+    'document.querySelector("a[download]")?.href || ""',
   );
-  assert(
-    cv.ok && cv.headers.get("content-type")?.includes("application/pdf"),
-    "Resume PDF is available",
-  );
+  if (cvHref) {
+    const cv = await fetch(cvHref);
+    assert(
+      cv.ok && cv.headers.get("content-type")?.includes("application/pdf"),
+      "Resume PDF is available",
+    );
+  }
   await cdp("Emulation.setEmulatedMedia", {
     features: [{ name: "prefers-reduced-motion", value: "no-preference" }],
   });

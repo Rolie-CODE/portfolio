@@ -1,8 +1,8 @@
-import { ArrowUpRight, Download } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 type Job = {
   company: string;
-  url: string;
+  url?: string;
   title: string;
   dates: string[];
   summary: string;
@@ -11,130 +11,92 @@ type Job = {
 
 const jobs: Job[] = [
   {
-    company: "GLICO Health Insurance",
-    url: "https://glicohealth.com",
-    title: "Software Engineer",
-    dates: ["15 Nov 2026 to present"],
-    summary: "Full-time contract, based in Accra, Ghana.",
-    work: [],
+    company: "Nova Create Hub",
+    title: "Backend Developer Intern",
+    dates: ["Sep 2026 to present, Accra"],
+    summary: "Backend work on Nova Create Hub's web applications.",
+    work: [
+      ["APIs", "Built backend APIs for Nova Create Hub web applications."],
+      ["Debugging", "Debugged server code and fixed data handling issues."],
+      [
+        "Documentation",
+        "Updated backend documentation for team handoff and review.",
+      ],
+    ],
   },
   {
-    company: "ChopBox",
-    url: "https://chopboxonline.com",
-    title: "Software Engineer",
-    dates: [
-      "15 Nov 2026 to present, part-time",
-      "Aug to 12 Nov 2026, full-time",
-    ],
+    company: "Passa",
+    title: "Operations Lead",
+    dates: ["Aug 2026 to present, Accra"],
     summary:
-      "A WhatsApp commerce platform that takes a customer from search to quote to paid order in conversation. Four services in Go and Laravel, built on Meta’s Cloud API. Now remote.",
+      "Leading a team to make sure operational processes and procedures are followed efficiently and effectively.",
     work: [
       [
-        "Catalogue and pricing",
-        "One source of truth for 14,600+ products and 16,000+ vendor offers. Customer-facing clients never receive vendor cost.",
+        "Daily operations",
+        "Coordinated daily operations across Passa teams and workstreams.",
       ],
+      ["Quality", "Supported quality checks and handled service issues."],
       [
-        "Payments",
-        "Paystack and MTN Mobile Money behind one idempotent ledger.",
-      ],
-      [
-        "Product rules",
-        "An engine that decides which products are fit to sell. Each rule runs in both SQL and PHP, with tests asserting that they agree.",
-      ],
-      [
-        "Competitor prices",
-        "A scraper that answers customer price objections with live market data.",
+        "Training",
+        "Trained staff on Passa procedures, policies, and service standards.",
       ],
     ],
   },
   {
-    company: "SLINTTech",
-    url: "https://slinttech.org",
-    title: "Software Engineer",
-    dates: ["Jan 2024 to present, remote"],
-    summary:
-      "A global ed-tech platform for mentorship, career pathways, and skill-based learning.",
+    company: "Career Ghana",
+    title: "Python Developer Intern",
+    dates: ["Sep 2026 to Oct 2026, Accra"],
+    summary: "Python tools that help people plan their careers.",
     work: [
       [
-        "Full stack",
-        "Built and shipped it, from the PostgreSQL schema to the production React dashboard.",
+        "Career path prediction",
+        "Developed a model that helps users make informed career planning decisions.",
       ],
       [
-        "One Rust service",
-        "Replaced 47 TypeScript serverless functions using Salvo and SeaORM, which removed per-request cold starts and gave every request one shared connection pool.",
+        "Resume keyword checker",
+        "Built a checker that aligns resumes with the keywords job applications look for.",
       ],
-      [
-        "Access control",
-        "JWT authentication with admin, mentor, and mentee roles guarding all 47 endpoints.",
-      ],
-      [
-        "Payments, uploads, and email",
-        "Paystack memberships, signed Cloudinary contract uploads, and Brevo email on an async queue, so delivery never blocks a request.",
-      ],
-    ],
-  },
-  {
-    company: "DrAnaDental",
-    url: "https://dr-ana.netlify.app",
-    title: "Full-Stack Software Engineer",
-    dates: ["Aug 2025, freelance"],
-    summary: "A production-ready website for a dental clinic.",
-    work: [
-      [
-        "Appointments",
-        "A booking interface with form handling and validation.",
-      ],
-      [
-        "Service catalogue",
-        "Clear sections for general, cosmetic, and restorative care.",
-      ],
+      ["Career quiz", "Designed a CLI career quiz to guide users."],
     ],
   },
 ];
 
 const skills: [group: string, items: string[]][] = [
-  ["Languages", ["Rust", "PHP", "TypeScript", "Python", "C++", "Lua", "Dart"]],
+  ["Languages", ["Python", "SQL", "JavaScript"]],
+  ["Frameworks", ["FastAPI", "Django", "Uvicorn", "React Native", "Expo"]],
   [
-    "Frameworks",
-    ["React", "Vue", "Flutter", "GPUI", "Laravel", "Axum", "Luxid"],
+    "Data & ML",
+    [
+      "NumPy",
+      "Data preprocessing",
+      "Model training & evaluation",
+      "ML pipelines",
+      "Model deployment",
+    ],
   ],
-  ["Databases", ["PostgreSQL", "MySQL", "SQLite"]],
   [
-    "Tools",
-    ["Git", "GitHub", "Postman", "Neovim", "Arch Linux", "macOS", "Obsidian"],
+    "Practices",
+    [
+      "REST API integration",
+      "Database management",
+      "Technical documentation",
+      "Team leadership",
+    ],
   ],
 ];
 
 const education = [
   {
-    institution: "Accra Technical University",
+    institution: "University of Ghana",
     degree: "BSc Computer Science",
-    period: "2024 to 2027 (expected), Accra",
-    achievements: [
-      "Was personally appointed by the HOD of Computer Science to re-build the iCAMPUS system",
-      "Active member of Computer Science Society",
-      "Participant in a 2024 Web3 hackathon",
-    ],
+    period: "Accra",
+    achievements: [] as string[],
   },
   {
-    institution: "Amasaman Senior High Technical School (AMASTECH)",
-    degree: "West African Senior School Certificate Examination (WASSCE)",
-    period: "2019 to 2022, Accra",
-    achievements: [
-      "Graduated with a 3 year study in General Arts program",
-      "Co-Founder of IT Club",
-      "Represented and captained my school in the 2022 annual basketball competitions",
-    ],
-  },
-  {
-    institution: "Radiantway Preparatory School",
-    degree: "Basic Education Certificate Examination (BECE)",
-    period: "2016 to 2019, Accra",
-    achievements: [
-      "Honoured as the best performing student in Mathematics, ICT and English Language",
-      "Served as a School Protocol Prefect for a year",
-      "Participated in inter-school games competitions (Soccer)",
-    ],
+    institution: "Achimota School",
+    degree: "High School Diploma",
+    period: "Completed Oct 2024, Achimota",
+    achievements: [] as string[],
   },
 ];
 
@@ -142,14 +104,12 @@ export default function Resume() {
   return (
     <div className="resume-page">
       <header className="resume-header">
-        <h1>Software engineer at GLICO Health Insurance.</h1>
+        <h1>Backend developer intern at Nova Create Hub.</h1>
         <div>
           <p>
-            3+ years building web products and the backend systems behind them.
+            Computer Science student seeking data analyst internships and
+            apprenticeships.
           </p>
-          <a href="/Samuel_Tagoe_CV.pdf" download className="primary-link">
-            Download CV <Download size={16} />
-          </a>
         </div>
       </header>
 
@@ -158,10 +118,14 @@ export default function Resume() {
           <article className="job" key={job.company}>
             <div className="job-heading">
               <h2>
-                <a href={job.url} target="_blank" rel="noreferrer">
-                  {job.company}
-                  <ArrowUpRight size={22} aria-hidden="true" />
-                </a>
+                {job.url ? (
+                  <a href={job.url} target="_blank" rel="noreferrer">
+                    {job.company}
+                    <ArrowUpRight size={22} aria-hidden="true" />
+                  </a>
+                ) : (
+                  job.company
+                )}
               </h2>
               <p className="job-title">{job.title}</p>
               {job.dates.map((line) => (
@@ -207,11 +171,13 @@ export default function Resume() {
               <h3>{school.institution}</h3>
               <p>{school.degree}</p>
               <p className="job-dates">{school.period}</p>
-              <ul>
-                {school.achievements.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
+              {school.achievements.length > 0 && (
+                <ul>
+                  {school.achievements.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              )}
             </li>
           ))}
         </ul>
