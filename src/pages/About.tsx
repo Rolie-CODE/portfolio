@@ -82,7 +82,7 @@ export function About() {
             <br />
             <span>Scroll down.</span>
           </h1>
-          <p className="hero-intro">Hey, I’m Samuel</p>
+          <p className="hero-intro">Hey, I’m Roland</p>
           <p className="hero-description">
             A software engineer in Accra, Ghana. I build thoughtful digital
             experiences and the systems behind them—with curiosity, care, and a
@@ -109,13 +109,13 @@ export function About() {
           <div className="portrait">
             <img
               src={portrait}
-              alt="Samuel Tagoe at Accra Technical University"
+              alt="Roland Yeboah Tenkorang at Accra Technical University"
               fetchPriority="high"
             />
             <span className="portrait-caption">
               <span>
                 THE HUMAN BEHIND THE CODE
-                <span className="portrait-name">Samuel Tagoe</span>
+                <span className="portrait-name">Roland Yeboah Tenkorang</span>
               </span>
             </span>
           </div>
@@ -255,7 +255,7 @@ export function About() {
         <a
           href="mailto:jhayonline.dev@gmail.com"
           className="contact-orb"
-          aria-label="Email Samuel to discuss your project"
+          aria-label="Email Roland to discuss your project"
         >
           <ArrowUpRight size={45} strokeWidth={1.3} />
         </a>
