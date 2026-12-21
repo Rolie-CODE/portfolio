@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Download } from "lucide-react";
 
 type Job = {
   company: string;
@@ -110,6 +110,9 @@ export default function Resume() {
             Computer Science student seeking data analyst internships and
             apprenticeships.
           </p>
+          <a href="/Roland_Tenkorang_CV.pdf" download className="primary-link">
+            Download CV <Download size={16} />
+          </a>
         </div>
       </header>
 
