@@ -52,6 +52,16 @@ const assert = (condition, description) => {
 };
 const navigate = async (path) => {
   await cdp("Page.navigate", { url: `${base}${path}` });
+  // Wait for the app to render (slow machines can take several seconds).
+  for (let waited = 0; waited < 15000; waited += 250) {
+    await pause(250);
+    const ready = await cdp("Runtime.evaluate", {
+      expression:
+        'document.readyState === "complete" && !!document.querySelector("#root main, #root h1")',
+      returnByValue: true,
+    }).catch(() => null);
+    if (ready?.result?.value) break;
+  }
   await pause(850);
 };
 const screenshot = async (name) => {
