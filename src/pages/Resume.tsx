@@ -104,8 +104,11 @@ export default function Resume() {
   return (
     <div className="resume-page">
       <header className="resume-header">
-        <h1>Backend developer intern at Nova Create Hub.</h1>
         <div>
+          <p className="eyebrow">Resume</p>
+          <h1>Backend developer intern at Nova Create Hub.</h1>
+        </div>
+        <div className="resume-header-aside">
           <p>
             Computer Science student seeking data analyst internships and
             apprenticeships.
@@ -116,61 +119,76 @@ export default function Resume() {
         </div>
       </header>
 
-      <section aria-label="Experience">
-        {jobs.map((job) => (
-          <article className="job" key={job.company}>
-            <div className="job-heading">
-              <h2>
-                {job.url ? (
-                  <a href={job.url} target="_blank" rel="noreferrer">
-                    {job.company}
-                    <ArrowUpRight size={22} aria-hidden="true" />
-                  </a>
-                ) : (
-                  job.company
+      <section className="resume-section" aria-labelledby="experience-title">
+        <h2 id="experience-title" className="resume-section-title">
+          Experience
+        </h2>
+        <ol className="timeline">
+          {jobs.map((job) => (
+            <li className="job" key={job.company}>
+              <div className="job-when">
+                {job.dates.map((line) => (
+                  <p className="job-dates" key={line}>
+                    {line}
+                  </p>
+                ))}
+              </div>
+              <article className="job-card">
+                <header className="job-heading">
+                  <h3>
+                    {job.url ? (
+                      <a href={job.url} target="_blank" rel="noreferrer">
+                        {job.company}
+                        <ArrowUpRight size={20} aria-hidden="true" />
+                      </a>
+                    ) : (
+                      job.company
+                    )}
+                  </h3>
+                  <p className="job-title">{job.title}</p>
+                </header>
+                <p className="job-summary">{job.summary}</p>
+                {job.work.length > 0 && (
+                  <ul className="job-work">
+                    {job.work.map(([title, detail]) => (
+                      <li key={title}>
+                        <h4>{title}</h4>
+                        <p>{detail}</p>
+                      </li>
+                    ))}
+                  </ul>
                 )}
-              </h2>
-              <p className="job-title">{job.title}</p>
-              {job.dates.map((line) => (
-                <p className="job-dates" key={line}>
-                  {line}
-                </p>
-              ))}
-            </div>
-            <p className="job-summary">{job.summary}</p>
-            {job.work.length > 0 && (
-              <ul className="job-work">
-                {job.work.map(([title, detail]) => (
-                  <li key={title}>
-                    <h3>{title}</h3>
-                    <p>{detail}</p>
-                  </li>
+              </article>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="resume-section" aria-labelledby="skills-title">
+        <h2 id="skills-title" className="resume-section-title">
+          Skills
+        </h2>
+        <div className="skill-groups">
+          {skills.map(([group, items]) => (
+            <div className="skill-group" key={group}>
+              <h3>{group}</h3>
+              <ul>
+                {items.map((item) => (
+                  <li key={item}>{item}</li>
                 ))}
               </ul>
-            )}
-          </article>
-        ))}
-      </section>
-
-      <section className="resume-skills">
-        <h2>Skills</h2>
-        <dl>
-          {skills.map(([group, items]) => (
-            <div key={group}>
-              <dt>{group}</dt>
-              {items.map((item) => (
-                <dd key={item}>{item}</dd>
-              ))}
             </div>
           ))}
-        </dl>
+        </div>
       </section>
 
-      <section className="resume-education">
-        <h2>Education</h2>
-        <ul>
+      <section className="resume-section" aria-labelledby="education-title">
+        <h2 id="education-title" className="resume-section-title">
+          Education
+        </h2>
+        <ul className="education-list">
           {education.map((school) => (
-            <li key={school.institution}>
+            <li className="education-card" key={school.institution}>
               <h3>{school.institution}</h3>
               <p>{school.degree}</p>
               <p className="job-dates">{school.period}</p>
