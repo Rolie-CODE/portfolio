@@ -1,5 +1,6 @@
 import passTheAux from "@/assets/passtheaux-room.png";
 import transferWindow from "@/assets/transfer-window-docs.png";
+import convex from "@/assets/convex-card.png";
 
 export const projects = [
   {
@@ -27,5 +28,18 @@ export const projects = [
     languages: ["Python", "Jupyter Notebook"],
     liveUrl: "https://transfer-window-prediction.onrender.com/docs",
     githubUrl: "https://github.com/Rolie-CODE/Transfer-Window-Prediction",
+  },
+  {
+    id: 3,
+    name: "ConVex",
+    category: "STUDY REWARDS APP",
+    description:
+      "A mobile-first study app that rewards students for focused, verified study sessions with Knowledge Points they can redeem for mobile money.",
+    image: convex,
+    technologies: ["React", "TypeScript", "FastAPI", "PostgreSQL"],
+    timeline: "July to September 2026",
+    languages: ["Python", "TypeScript"],
+    liveUrl: "https://convex-xi-seven.vercel.app/",
+    githubUrl: "https://github.com/Con2ave/Convex-",
   },
 ];
