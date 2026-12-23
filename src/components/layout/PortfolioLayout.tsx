@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { Suspense, useEffect, useRef } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
 import { MotionConfig } from "framer-motion";
@@ -61,7 +61,9 @@ export function PortfolioLayout() {
           tabIndex={-1}
           className={pathname === "/" ? "home-content" : "inner-content"}
         >
-          <Outlet />
+          <Suspense fallback={<div className="page-loading" aria-busy="true" />}>
+            <Outlet />
+          </Suspense>
         </main>
         <footer className="site-footer">
           <div>
