@@ -10,7 +10,7 @@ import {
   Mail,
   MapPin,
 } from "lucide-react";
-import portrait from "@/assets/me.png";
+import portrait from "@/assets/me.webp";
 import { projects } from "@/data/projects";
 
 const services = [
