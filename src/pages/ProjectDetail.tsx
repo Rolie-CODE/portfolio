@@ -23,6 +23,7 @@ import {
 
 import passTheAuxRoom from "@/assets/passtheaux-room.png";
 import transferWindowDocs from "@/assets/transfer-window-docs.png";
+import convexCard from "@/assets/convex-card.png";
 
 const projectsData = {
   "1": {
@@ -87,6 +88,47 @@ A regression model trained on historical appearances and market values does the 
       "Single-player and batch predictions.",
       "Model information and health check endpoints.",
       "Interactive API documentation.",
+    ],
+  },
+  "3": {
+    id: 3,
+    name: "ConVex",
+    description:
+      "A mobile-first study app that rewards students for focused, verified study sessions with Knowledge Points they can redeem for mobile money.",
+    detailedDescription: `ConVex turns studying into something students are rewarded for. Start a session, stay focused, and every verified minute earns Knowledge Points (KP), with bonuses for keeping a streak.
+
+Points can be redeemed for Ghana mobile money. Guided sessions take a PDF or notes and generate a comprehension quiz, and leaderboards let friends compare points and streaks.`,
+    images: [convexCard],
+    technologies: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "FastAPI",
+      "SQLAlchemy",
+      "PostgreSQL",
+      "Paystack",
+      "Gemini",
+    ],
+    timeline: "July to September 2026",
+    languages: ["Python", "TypeScript"],
+    liveUrl: "https://convex-xi-seven.vercel.app/",
+    githubUrl: "https://github.com/Con2ave/Convex-",
+    teamSize: "1 developer",
+    challenges: [
+      "Rewards are only fair if the study time behind them is real.",
+      "Points that turn into money must never be counted twice.",
+      "A quiz should test the material the student actually studied.",
+    ],
+    solutions: [
+      "Track each session with heartbeats and anti-cheat checks, and cap verified minutes per day and week.",
+      "Record every point in a ledger and verify payments on the server.",
+      "Generate each guided-session quiz from the uploaded material with Gemini.",
+    ],
+    features: [
+      "Verified study sessions with pause, resume, and summaries.",
+      "Knowledge Points, streak bonuses, and leaderboards.",
+      "Mobile-money redemption and Paystack subscriptions.",
+      "Guided sessions with AI-generated quizzes, and Google sign-in.",
     ],
   },
 };
