@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 405 522" role="img" aria-label="Roland Tenkorang logo">
+  <rect width="405" height="522" fill="#ffd21f"/>
+  <clipPath id="r-clip"><rect x="68.176" y="81" width="274.5" height="360"/></clipPath>
+  <g clip-path="url(#r-clip)" fill="none" stroke="#16140f" stroke-width="54" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4">
+    <path d="M95.176 81V441M158.176 103.5L275.176 193.5L158.176 283.5M205.426 292.5L340.426 495"/>
+  </g>
+</svg>

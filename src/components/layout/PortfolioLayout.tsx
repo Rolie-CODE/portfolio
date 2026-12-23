@@ -4,6 +4,7 @@ import { ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
 import { MotionConfig } from "framer-motion";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import "@/portfolio.css";
+import logo from "@/assets/logo.svg";
 
 const navigation = [
   ["/", "About"],
@@ -30,6 +31,7 @@ export function PortfolioLayout() {
         </a>
         <header className="site-header">
           <Link to="/" className="wordmark" aria-label="Roland Yeboah Tenkorang, home">
+            <img src={logo} alt="" className="wordmark-logo" width={31} height={40} />
             <span>
               Roland Yeboah Tenkorang
               <span className="wordmark-caption">SOFTWARE ENGINEER</span>

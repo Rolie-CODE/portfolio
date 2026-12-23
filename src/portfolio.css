@@ -63,6 +63,12 @@ button:disabled {
   font-weight: 650;
   letter-spacing: -0.3px;
 }
+.wordmark-logo {
+  flex: none;
+  width: 31px;
+  height: 40px;
+  border-radius: 5px;
+}
 .footer-name span {
   color: var(--portfolio-accent-text);
 }
@@ -330,6 +336,19 @@ button:disabled {
   }
   .inner-content {
     padding-top: 30px;
+  }
+}
+@media (max-width: 480px) {
+  .wordmark {
+    gap: 10px;
+  }
+  .wordmark-logo {
+    width: 27px;
+    height: 35px;
+  }
+  .wordmark > span {
+    max-width: 7.5em;
+    line-height: 1.25;
   }
 }
 @media (max-width: 380px) {
