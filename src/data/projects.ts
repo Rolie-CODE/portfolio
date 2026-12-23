@@ -1,6 +1,6 @@
-import passTheAuxRoom from "@/assets/passtheaux-room.png";
-import transferWindowDocs from "@/assets/transfer-window-docs.png";
-import convexCard from "@/assets/convex-card.png";
+import passTheAuxRoom from "@/assets/passtheaux-room.webp";
+import transferWindowDocs from "@/assets/transfer-window-docs.webp";
+import convexCard from "@/assets/convex-card.webp";
 
 export type Project = {
   id: number;
