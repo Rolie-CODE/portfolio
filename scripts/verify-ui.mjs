@@ -191,11 +191,13 @@ try {
     code: "Escape",
     windowsVirtualKeyCode: 27,
   });
-  await pause(250);
+  const closedAndFocused =
+    '!document.querySelector("[role=dialog]") && document.activeElement.getAttribute("aria-label") === "Enlarge Pass the Aux screenshot"';
+  // The close animation can take a while on a slow machine.
+  for (let waited = 0; waited < 3000 && !(await evaluate(closedAndFocused)); waited += 100)
+    await pause(100);
   assert(
-    await evaluate(
-      '!document.querySelector("[role=dialog]") && document.activeElement.getAttribute("aria-label") === "Enlarge Pass the Aux screenshot"',
-    ),
+    await evaluate(closedAndFocused),
     "Escape closes project screenshots and restores focus",
   );
   await navigate("/resume");
