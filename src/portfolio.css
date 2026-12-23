@@ -1520,3 +1520,6 @@ body:has(.portfolio-shell) {
 textarea {
   resize: none;
 }
+
+/* Holds the page height while a lazily loaded page arrives, so the footer does not jump up. */
+.page-loading{min-height:70vh}
