@@ -66,7 +66,7 @@ export default function Projects() {
               aria-label={`Explore ${project.name}`}
             >
               <img
-                src={project.image}
+                src={project.images[0]}
                 alt={`${project.name} preview`}
                 loading="lazy"
               />
@@ -96,7 +96,7 @@ export default function Projects() {
               </div>
               <p>{project.description}</p>
               <div className="technology-tags">
-                {project.technologies.slice(0, 4).map((tech) => (
+                {project.keyTechnologies.map((tech) => (
                   <span key={tech}>{tech}</span>
                 ))}
               </div>

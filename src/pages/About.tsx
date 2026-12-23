@@ -152,7 +152,7 @@ export function About() {
                   <ArrowUpRight size={12} />
                 </div>
                 <img
-                  src={project.image}
+                  src={project.images[0]}
                   alt={`${project.name} website`}
                   loading="lazy"
                 />
@@ -169,7 +169,7 @@ export function About() {
                 </div>
                 <p className="featured-description">{project.description}</p>
                 <div className="technology-tags">
-                  {project.technologies.map((tech) => (
+                  {project.keyTechnologies.map((tech) => (
                     <span key={tech}>{tech}</span>
                   ))}
                 </div>
