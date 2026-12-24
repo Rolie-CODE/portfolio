@@ -1,5 +1,6 @@
 import { ArrowUpRight, Download } from "lucide-react";
 import { usePageMeta } from "@/lib/usePageMeta";
+import { pages } from "@/data/pages";
 
 type Job = {
   company: string;
@@ -102,11 +103,7 @@ const education = [
 ];
 
 export default function Resume() {
-  usePageMeta({
-    title: "Resume",
-    description:
-      "Experience, skills and education of Roland Yeboah Tenkorang: backend developer intern at Nova Create Hub and computer science student at the University of Ghana.",
-  });
+  usePageMeta(pages.resume);
 
   return (
     <div className="resume-page">

@@ -1,15 +1,10 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import { DEFAULT_SHARE_IMAGE, SITE_URL, fullTitle, type PageInfo } from "@/data/pages";
 
-export const SITE_URL = "https://roland-portfolio.onrender.com";
-export const SITE_NAME = "Roland Yeboah Tenkorang";
-
-type PageMeta = {
-  /** Page-specific title; the site name is appended. Omit on the home page. */
-  title?: string;
-  description: string;
-  /** Keep the page out of search results (used by the 404 page). */
-  noindex?: boolean;
+type PageMeta = PageInfo & {
+  /** Site-relative share image; defaults to the home page image. */
+  image?: string;
 };
 
 function setMeta(attr: "name" | "property", key: string, content: string) {
@@ -22,23 +17,28 @@ function setMeta(attr: "name" | "property", key: string, content: string) {
   tag.content = content;
 }
 
-/** Gives each route its own title, description and canonical URL. */
-export function usePageMeta({ title, description, noindex = false }: PageMeta) {
+/**
+ * Gives each route its own title, description, share image and canonical URL.
+ * The same values are written into each page's HTML at build time by
+ * scripts/prerender-meta.mjs, so keep the text in src/data/pages.ts.
+ */
+export function usePageMeta({ title, description, noindex = false, image = DEFAULT_SHARE_IMAGE }: PageMeta) {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const fullTitle = title
-      ? `${title} | ${SITE_NAME}`
-      : `${SITE_NAME} - Backend Developer & Data Analyst`;
-    const url = SITE_URL + pathname;
+    const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+    const url = SITE_URL + path;
+    const pageTitle = fullTitle(title);
 
-    document.title = fullTitle;
+    document.title = pageTitle;
     setMeta("name", "description", description);
-    setMeta("property", "og:title", fullTitle);
+    setMeta("property", "og:title", pageTitle);
     setMeta("property", "og:description", description);
     setMeta("property", "og:url", url);
-    setMeta("name", "twitter:title", fullTitle);
+    setMeta("property", "og:image", SITE_URL + image);
+    setMeta("name", "twitter:title", pageTitle);
     setMeta("name", "twitter:description", description);
+    setMeta("name", "twitter:image", SITE_URL + image);
 
     let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonical) {
@@ -51,5 +51,5 @@ export function usePageMeta({ title, description, noindex = false }: PageMeta) {
     if (!noindex) return;
     setMeta("name", "robots", "noindex");
     return () => document.head.querySelector('meta[name="robots"]')?.remove();
-  }, [title, description, noindex, pathname]);
+  }, [title, description, noindex, image, pathname]);
 }
