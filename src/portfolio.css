@@ -1521,5 +1521,6 @@ textarea {
   resize: none;
 }
 
-/* Holds the page height while a lazily loaded page arrives, so the footer does not jump up. */
-.page-loading{min-height:70vh}
+/* While a lazily loaded page arrives, keep the footer below the screen so it never visibly jumps. */
+/* main > div beats the ".inner-content > div { min-height: auto }" rule above. */
+main > div.page-loading{min-height:100vh}
