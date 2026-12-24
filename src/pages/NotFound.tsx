@@ -1,3 +1,4 @@
+import { usePageMeta } from "@/lib/usePageMeta";
 import { motion } from "framer-motion";
 import { useLocation } from "react-router-dom";
 import { useEffect } from "react";
@@ -6,6 +7,11 @@ import { ArrowLeft, Home } from "lucide-react";
 
 const NotFound = () => {
   const location = useLocation();
+  usePageMeta({
+    title: "Page not found",
+    description: "This page does not exist.",
+    noindex: true,
+  });
 
   useEffect(() => {
     console.error(

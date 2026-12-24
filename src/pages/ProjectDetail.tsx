@@ -1,3 +1,4 @@
+import { usePageMeta } from "@/lib/usePageMeta";
 import { motion } from "framer-motion";
 import { useParams, useNavigate } from "react-router-dom";
 import { useRef, useState } from "react";
@@ -50,6 +51,12 @@ export default function ProjectDetail() {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const project = id ? getProject(id) : undefined;
+
+  usePageMeta(
+    project
+      ? { title: project.name, description: project.description }
+      : { title: "Project not found", description: "This project does not exist.", noindex: true },
+  );
 
   if (!project) {
     return (
