@@ -1,9 +1,15 @@
+import { usePageMeta } from "@/lib/usePageMeta";
 import { Link, useSearchParams } from "react-router-dom";
 import { useRef } from "react";
 import { ArrowUpRight, Search, X, Github, Code2 } from "lucide-react";
 import { projects } from "@/data/projects";
 
 export default function Projects() {
+  usePageMeta({
+    title: "Projects",
+    description:
+      "Projects by Roland Yeboah Tenkorang: Pass the Aux, Transfer Window Prediction and ConVex, built with Python, FastAPI, Node.js and React.",
+  });
   const [params, setParams] = useSearchParams();
   const search = params.get("q") || "";
   const input = useRef<HTMLInputElement>(null);
