@@ -34,7 +34,7 @@ export function PortfolioLayout() {
             <img src={logo} alt="" className="wordmark-logo" width={31} height={40} />
             <span>
               Roland Yeboah Tenkorang
-              <span className="wordmark-caption">SOFTWARE ENGINEER</span>
+              <span className="wordmark-caption">BACKEND &amp; DATA</span>
             </span>
           </Link>
           <nav aria-label="Main navigation" className="site-nav">

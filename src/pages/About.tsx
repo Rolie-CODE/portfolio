@@ -70,9 +70,9 @@ export function About() {
         <div className="hero-copy">
           <p className="eyebrow">Backend Developer & Data Analyst</p>
           <h1 id="hero-title">
-            Your favourite engineer to&nbsp;work&nbsp;with.
+            I build the systems behind the&nbsp;screen.
             <br />
-            <span>Scroll down.</span>
+            <span>Then I make the data&nbsp;talk.</span>
           </h1>
           <p className="hero-intro">Hey, I’m Roland</p>
           <p className="hero-description">
@@ -91,7 +91,7 @@ export function About() {
             <span>
               <MapPin size={13} /> Accra, Ghana
             </span>
-            <span>Building with purpose</span>
+            <span>University of Ghana</span>
           </div>
         </div>
         <div className="hero-visual">
@@ -188,12 +188,12 @@ export function About() {
         <div className="section-heading">
           <div>
             <p className="eyebrow">What I bring</p>
-            <h2>The details make the difference.</h2>
+            <h2>Strong foundations. Useful answers.</h2>
           </div>
           <p className="section-aside">
-            From the first interaction
+            From the database
             <br />
-            to the last line of code.
+            to the dashboard.
           </p>
         </div>
         <div className="expertise-grid">
@@ -241,7 +241,10 @@ export function About() {
             <br />
             in mind<span>?</span>
           </h2>
-          <p>Let’s turn it into something people love to use.</p>
+          <p>
+            Whether it’s an API, a dataset or an internship, I’d love to hear
+            about it.
+          </p>
         </div>
         <a
           href="mailto:rolandtenkoko@gmail.com"
