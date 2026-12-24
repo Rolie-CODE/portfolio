@@ -1,4 +1,5 @@
 import { usePageMeta } from "@/lib/usePageMeta";
+import { pages } from "@/data/pages";
 import { Link } from "react-router-dom";
 import {
   ArrowDown,
@@ -59,10 +60,7 @@ const contactLinks = [
 ];
 
 export function About() {
-  usePageMeta({
-    description:
-      "Roland Yeboah Tenkorang is a computer science student in Accra, Ghana, building backend APIs, machine learning models and data-driven tools with Python, FastAPI and SQL.",
-  });
+  usePageMeta(pages.home);
 
   return (
     <>

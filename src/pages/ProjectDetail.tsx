@@ -1,4 +1,5 @@
 import { usePageMeta } from "@/lib/usePageMeta";
+import { pages, projectShareImage } from "@/data/pages";
 import { motion } from "framer-motion";
 import { useParams, useNavigate } from "react-router-dom";
 import { useRef, useState } from "react";
@@ -54,8 +55,8 @@ export default function ProjectDetail() {
 
   usePageMeta(
     project
-      ? { title: project.name, description: project.description }
-      : { title: "Project not found", description: "This project does not exist.", noindex: true },
+      ? { title: project.name, description: project.description, image: projectShareImage(project.id) }
+      : pages.projectNotFound,
   );
 
   if (!project) {
